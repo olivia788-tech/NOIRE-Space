@@ -362,7 +362,7 @@
         <div class="header-actions">
           <button class="icon-btn" onclick="openChat(ANON_ID)" title="Anonymous Chat (Acak)">🎭</button>
           <button class="icon-btn" onclick="openSearchUser()" title="Cari Teman">🔍</button>
-<button class="icon-btn" onclick="openModal('addFriendModal')" title="Tambah via ID">+</button>
+          <button class="icon-btn" onclick="openModal('addFriendModal')" title="Tambah via ID">+</button>
           <button class="icon-btn" onclick="openCreateGroupModal()" title="Buat Grup Baru">👥</button>
           <button class="icon-btn" onclick="toggleSpotify()" title="Spotify Mini-Player">🎵</button>
           <button class="icon-btn" onclick="openSettings()" title="Pengaturan">⚙️</button>
@@ -473,7 +473,6 @@
     </main>
   </div>
 
-  <!-- Modal Tambah Teman -->
   <!-- Modal Search User -->
   <div class="modal-bg" id="searchUserModal">
     <div class="modal">
@@ -485,6 +484,8 @@
       </div>
     </div>
   </div>
+
+  <!-- Modal Tambah Teman -->
   <div class="modal-bg" id="addFriendModal">
     <div class="modal">
       <h3>Tambah Teman</h3>
@@ -642,14 +643,13 @@
     </div>
   </div>
 
-  <!-- Modal Setting (Profil, Blokir, AI) -->
+  <!-- Modal Setting (Hanya Profil & Blokir) -->
   <div class="modal-bg" id="settingsModal">
     <div class="modal">
       <h3>Pengaturan NOIRÉ</h3>
       <div class="tabs">
         <button class="tab-btn active" id="tabBtn-profil" onclick="switchSettingTab('profil')">Profil</button>
         <button class="tab-btn" id="tabBtn-blokir" onclick="switchSettingTab('blokir')">Blokir</button>
-        <button class="tab-btn" id="tabBtn-ai" onclick="switchSettingTab('ai')">NOIRÉ AI</button>
       </div>
 
       <div class="tab-panel active" id="tabPanel-profil">
@@ -677,20 +677,6 @@
         <div id="blockedListContainer" style="margin-bottom:14px;"></div>
         <div style="display:flex; justify-content:flex-end;">
           <button class="btn-secondary" onclick="closeModal('settingsModal')">Tutup</button>
-        </div>
-      </div>
-
-      <div class="tab-panel" id="tabPanel-ai">
-        <label style="font-size:12px; color:var(--text-muted);">Gemini API Key</label>
-        <input type="password" id="apiKeyInput" class="input-field" placeholder="Tempel API Key (AIza...)" />
-        <p style="font-size:11px; color:var(--text-muted); margin:-6px 0 12px;">
-          Ambil gratis di <a href="https://aistudio.google.com/apikey" target="_blank" style="color:var(--accent);">Google AI Studio</a>.
-        </p>
-        <label style="font-size:12px; color:var(--text-muted);">Gaya Ngobrol AI</label>
-        <textarea id="aiPersonaInput" class="input-field" rows="3"></textarea>
-        <div style="display:flex; justify-content:flex-end; gap:8px;">
-          <button class="btn-secondary" onclick="closeModal('settingsModal')">Batal</button>
-          <button class="btn-primary" onclick="saveAiSettings()">Simpan AI</button>
         </div>
       </div>
     </div>
@@ -732,9 +718,9 @@
     const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
     const AI_ID = "NOIRE_AI";
     const ANON_ID = "NOIRE_ANON";
+    const WORKER_URL = "https://noire.olivolivia38.workers.dev";
 
     let myProfile = JSON.parse(localStorage.getItem("noireUserProfile") || "null");
-    let geminiKey = localStorage.getItem("noireGeminiKey") || "";
     let aiPersona = localStorage.getItem("noireAiPersona") || "Kamu adalah NOIRÉ AI, teman ngobrol yang santai, asik, blak-blakan, dan tidak kaku. Pakai bahasa Indonesia sehari-hari yang natural.";
     let contacts = JSON.parse(localStorage.getItem("noireContacts") || "{}");
     let groups = JSON.parse(localStorage.getItem("noireGroups") || "{}");
@@ -842,6 +828,7 @@
     }
 
     function updateMyProfileUI() {
+      if (!myProfile) return;
       document.getElementById("myUsernameDisplay").textContent = myProfile.username;
       document.getElementById("myIdDisplay").textContent = "ID: " + myProfile.id;
       renderAvatarEl(document.getElementById("myAvatarDisplay"), myProfile.avatar || myProfile.username[0]);
@@ -856,6 +843,7 @@
     }
 
     function copyMyId() {
+      if (!myProfile) return;
       navigator.clipboard.writeText(myProfile.id);
       alert("ID kamu (" + myProfile.id + ") berhasil disalin!");
     }
@@ -902,7 +890,7 @@
     }
 
     function tryConnectAnonSlot(slot) {
-      if (anonState !== "searching") return;
+      if (anonState !== "searching" || !peer) return;
       if (slot > 5) {
         hostAnonSlot(1);
         return;
@@ -1135,6 +1123,7 @@
 
     /* ================= PEERJS ================= */
     function initPeer() {
+      if (!myProfile) return;
       peer = new Peer(myProfile.id);
       peer.on("connection", function (conn) {
         if (blockedIds.includes(conn.peer)) { conn.close(); return; }
@@ -1216,7 +1205,7 @@
     }
 
     function sendToPeer(peerId, payload) {
-      if (peerId === myProfile.id) return;
+      if (!myProfile || !peer || peerId === myProfile.id) return;
       let conn = dataConnections[peerId];
       if (!conn || !conn.open) {
         conn = peer.connect(peerId);
@@ -1243,6 +1232,7 @@
     }
 
     function addFriend() {
+      if (!myProfile || !peer) return;
       const fid = document.getElementById("friendIdInput").value.trim().toUpperCase();
       if (!fid || fid === myProfile.id) return alert("ID tidak valid!");
       if (blockedIds.includes(fid)) return alert("ID ini ada di daftar blokir kamu. Buka blokir dulu di Pengaturan.");
@@ -1266,6 +1256,7 @@
     }
 
     function createGroup() {
+      if (!myProfile) return;
       const gName = document.getElementById("groupNameInput").value.trim();
       if (!gName) return alert("Isi nama grup dulu!");
       const selected = getSelectedPrivacyIds("groupMembersList");
@@ -1365,6 +1356,7 @@
     }
 
     function renderStories() {
+      if (!myProfile) return;
       checkExpiries();
       const container = document.getElementById("storiesList");
       container.innerHTML = "";
@@ -1408,6 +1400,7 @@
 
     /* ================= NOTES ALA IG ================= */
     function renderNotes() {
+      if (!myProfile) return;
       checkExpiries();
       const container = document.getElementById("notesList");
       container.innerHTML = "";
@@ -1567,7 +1560,7 @@
       const aiItem = document.createElement("div");
       aiItem.className = "chat-item" + (activeChatId === AI_ID ? " active" : "");
       aiItem.onclick = function () { openChat(AI_ID); };
-      aiItem.innerHTML = '<div class="avatar">✦</div><div class="chat-meta"><div class="chat-name-row"><span class="chat-name">NOIRÉ AI</span><span class="badge-ai">AI</span></div><div class="chat-preview">' + (geminiKey ? "Siap ngobrol kapan aja!" : "Isi API Key di ⚙️ → NOIRÉ AI") + '</div></div>';
+      aiItem.innerHTML = '<div class="avatar">✦</div><div class="chat-meta"><div class="chat-name-row"><span class="chat-name">NOIRÉ AI</span><span class="badge-ai">AI</span></div><div class="chat-preview">' + escapeHtml(getPreviewText(AI_ID) || "Siap ngobrol kapan aja!") + '</div></div>';
       list.appendChild(aiItem);
 
       // Anonymous Chat
@@ -1751,39 +1744,37 @@
       }
     }
 
-    const WORKER_URL = "https://noire.olivolivia38.workers.dev"; // Sesuaikan dengan URL Cloudflare kamu
+    async function askGeminiAI(userText) {
+      document.getElementById("activeStatus").textContent = "● NOIRÉ AI sedang mengetik...";
 
-async function askGeminiAI(userText) {
-  document.getElementById("activeStatus").textContent = "● NOIRÉ AI sedang mengetik...";
-  
-  try {
-    const res = await fetch(WORKER_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: aiPersona }] },
-        contents: [{ role: "user", parts: [{ text: userText }] }],
-        generationConfig: {
-          maxOutputTokens: 300,
-          temperature: 0.7
+      try {
+        const res = await fetch(WORKER_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: aiPersona }] },
+            contents: [{ role: "user", parts: [{ text: userText }] }],
+            generationConfig: {
+              maxOutputTokens: 300,
+              temperature: 0.7
+            }
+          })
+        });
+
+        const data = await res.json();
+
+        if (data.error) {
+          pushMessage(AI_ID, { sender: "them", type: "chat", text: "⚠️ Error AI: " + data.error.message, time: getTimeNow() });
+        } else {
+          const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "Hmm, aku bingung mau jawab apa.";
+          pushMessage(AI_ID, { sender: "them", type: "chat", text: reply, time: getTimeNow() });
         }
-      })
-    });
+      } catch (e) {
+        pushMessage(AI_ID, { sender: "them", type: "chat", text: "Gagal terhubung ke server AI: " + e.message, time: getTimeNow() });
+      }
 
-    const data = await res.json();
-
-    if (data.error) {
-      pushMessage(AI_ID, { sender: "them", type: "chat", text: "⚠️ Error AI: " + data.error.message, time: getTimeNow() });
-    } else {
-      const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "Hmm, aku bingung mau jawab apa.";
-      pushMessage(AI_ID, { sender: "them", type: "chat", text: reply, time: getTimeNow() });
+      document.getElementById("activeStatus").textContent = "● Online — Selalu fast respon";
     }
-  } catch (e) {
-    pushMessage(AI_ID, { sender: "them", type: "chat", text: "Gagal terhubung ke server AI: " + e.message, time: getTimeNow() });
-  }
-  
-  document.getElementById("activeStatus").textContent = "● Online — Selalu fast respon";
-}
 
     function clearCurrentChat() {
       if (!confirm("Hapus semua riwayat chat di sini?")) return;
@@ -1905,17 +1896,16 @@ async function askGeminiAI(userText) {
 
     /* ================= SETTINGS ================= */
     function openSettings(tabName) {
+      if (!myProfile) return;
       tempAvatarData = myProfile.avatar;
       document.getElementById("editUsernameInput").value = myProfile.username;
-      document.getElementById("apiKeyInput").value = geminiKey;
-      document.getElementById("aiPersonaInput").value = aiPersona;
       renderBlockedList();
       switchSettingTab(tabName || "profil");
       openModal("settingsModal");
     }
 
     function switchSettingTab(tab) {
-      ["profil", "blokir", "ai"].forEach(function (t) {
+      ["profil", "blokir"].forEach(function (t) {
         document.getElementById("tabBtn-" + t).classList.toggle("active", t === tab);
         document.getElementById("tabPanel-" + t).classList.toggle("active", t === tab);
       });
@@ -1944,6 +1934,7 @@ async function askGeminiAI(userText) {
     }
 
     function saveProfileSettings() {
+      if (!myProfile) return;
       const newName = document.getElementById("editUsernameInput").value.trim();
       if (!newName) return alert("Username tidak boleh kosong!");
       myProfile.username = newName.slice(0, 20);
@@ -2005,19 +1996,9 @@ async function askGeminiAI(userText) {
       renderNotes();
     }
 
-    function saveAiSettings() {
-      geminiKey = document.getElementById("apiKeyInput").value.trim();
-      aiPersona = document.getElementById("aiPersonaInput").value.trim() || aiPersona;
-      safeSaveStorage("noireGeminiKey", geminiKey);
-      safeSaveStorage("noireAiPersona", aiPersona);
-      renderChatList();
-      closeModal("settingsModal");
-      alert("Setting NOIRÉ AI berhasil disimpan!");
-    }
-
     /* ================= CALLING ================= */
     async function startCall(isVideo) {
-      if (activeChatId === AI_ID || activeChatId === ANON_ID || groups[activeChatId]) return;
+      if (!peer || activeChatId === AI_ID || activeChatId === ANON_ID || groups[activeChatId]) return;
       try {
         localStream = await navigator.mediaDevices.getUserMedia({ video: isVideo, audio: true });
         showCallUI("Memanggil " + (contacts[activeChatId]?.username || activeChatId) + "...");
@@ -2052,7 +2033,8 @@ async function askGeminiAI(userText) {
     function escapeHtml(str) {
       return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
-  // ===== FITUR SEARCH TEMAN =====
+
+    // ===== FITUR SEARCH TEMAN =====
     let searchTimeout = null;
     function debounceSearch() {
       clearTimeout(searchTimeout);
@@ -2079,31 +2061,31 @@ async function askGeminiAI(userText) {
       try {
         const res = await supabase.rpc("search_users", { query: q });
         if (res.error) throw res.error;
-        
-        const results = (res.data || []).filter(function(u) { 
-            return u.id !== myProfile.id && !blockedIds.includes(u.id); 
+
+        const myId = myProfile ? myProfile.id : "";
+        const results = (res.data || []).filter(function(u) {
+          return u.id !== myId && !blockedIds.includes(u.id);
         });
 
         if (results.length === 0) {
           box.innerHTML = '<p style="font-size:12px; color:var(--text-muted); text-align:center; padding:12px;">Tidak ada user ditemukan 😔</p>';
           return;
         }
-        
+
         box.innerHTML = "";
         results.forEach(function(u) {
           const row = document.createElement("div");
           row.className = "blocked-row";
           row.style.cursor = "pointer";
-          
+
           const avatarStr = u.avatar || u.username[0];
           const htmlStr = '<div style="display:flex; align-items:center; gap:10px; flex:1;">' +
-                          '<div class="avatar" style="width:34px; height:34px; font-size:13px;">' + avatarStr + '</div>' +
+                          '<div class="avatar" style="width:34px; height:34px; font-size:13px;">' + escapeHtml(avatarStr) + '</div>' +
                           '<div><div style="font-weight:600; font-size:13px;">' + escapeHtml(u.username) + '</div>' +
-                          '<div style="font-size:10px; color:var(--text-muted);">' + u.id + '</div></div></div>' +
+                          '<div style="font-size:10px; color:var(--text-muted);">' + escapeHtml(u.id) + '</div></div></div>' +
                           '<button class="btn-primary" style="padding:5px 12px; font-size:11px;">Chat</button>';
-                          
+
           row.innerHTML = htmlStr;
-          
           row.onclick = function () { connectToUser(u.id, u.username); };
           box.appendChild(row);
         });
