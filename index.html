@@ -1735,39 +1735,35 @@
       }
     }
 
-    async function askGeminiAI(userText) {
-      if (!geminiKey) {
-        pushMessage(AI_ID, { sender: "them", type: "chat", text: "API Key Gemini belum diisi. Klik ⚙️ → tab NOIRÉ AI buat masukin API Key ya!", time: getTimeNow() });
-        return;
-      }
-      document.getElementById("activeStatus").textContent = "● NOIRÉ AI sedang mengetik...";
-      try {
-        const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent?key=" + encodeURIComponent(geminiKey), {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: aiPersona }] },
-            contents: [{ role: "user", parts: [{ text: userText }] }],
-            safetySettings: [
-              { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_NONE" },
-              { category: "HARM_CATEGORY_HATE_SPEECH", threshold: "BLOCK_NONE" },
-              { category: "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold: "BLOCK_NONE" },
-              { category: "HARM_CATEGORY_DANGEROUS_CONTENT", threshold: "BLOCK_NONE" }
-            ]
-          })
-        });
-        const data = await res.json();
-        if (data.error) {
-          pushMessage(AI_ID, { sender: "them", type: "chat", text: "Error API: " + data.error.message, time: getTimeNow() });
-        } else {
-          const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "Hmm, aku bingung mau jawab apa.";
-          pushMessage(AI_ID, { sender: "them", type: "chat", text: reply, time: getTimeNow() });
-        }
-      } catch (e) {
-        pushMessage(AI_ID, { sender: "them", type: "chat", text: "Gagal terhubung ke server Gemini.", time: getTimeNow() });
-      }
-      document.getElementById("activeStatus").textContent = "● Online — Selalu fast respon";
+    const WORKER_URL = "https://noire.olivolivia38.workers.dev"; // Sesuaikan dengan URL Cloudflare kamu
+
+async function askGeminiAI(userText) {
+  document.getElementById("activeStatus").textContent = "● NOIRÉ AI sedang mengetik...";
+  
+  try {
+    const res = await fetch(WORKER_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: aiPersona }] },
+        contents: [{ role: "user", parts: [{ text: userText }] }]
+      })
+    });
+
+    const data = await res.json();
+
+    if (data.error) {
+      pushMessage(AI_ID, { sender: "them", type: "chat", text: "⚠️ Error AI: " + data.error.message, time: getTimeNow() });
+    } else {
+      const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "Hmm, aku bingung mau jawab apa.";
+      pushMessage(AI_ID, { sender: "them", type: "chat", text: reply, time: getTimeNow() });
     }
+  } catch (e) {
+    pushMessage(AI_ID, { sender: "them", type: "chat", text: "Gagal terhubung ke server AI: " + e.message, time: getTimeNow() });
+  }
+  
+  document.getElementById("activeStatus").textContent = "● Online — Selalu fast respon";
+}
 
     function clearCurrentChat() {
       if (!confirm("Hapus semua riwayat chat di sini?")) return;
