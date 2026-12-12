@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NOIRÉ — Chat, Anon, Story, Group, Quiz & AI</title>
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
       --bg-main: #0e0e11;
@@ -360,7 +361,8 @@
         <div class="brand">NOIRÉ</div>
         <div class="header-actions">
           <button class="icon-btn" onclick="openChat(ANON_ID)" title="Anonymous Chat (Acak)">🎭</button>
-          <button class="icon-btn" onclick="openModal('addFriendModal')" title="Tambah Teman">+</button>
+          <button class="icon-btn" onclick="openSearchUser()" title="Cari Teman">🔍</button>
+<button class="icon-btn" onclick="openModal('addFriendModal')" title="Tambah via ID">+</button>
           <button class="icon-btn" onclick="openCreateGroupModal()" title="Buat Grup Baru">👥</button>
           <button class="icon-btn" onclick="toggleSpotify()" title="Spotify Mini-Player">🎵</button>
           <button class="icon-btn" onclick="openSettings()" title="Pengaturan">⚙️</button>
@@ -472,6 +474,17 @@
   </div>
 
   <!-- Modal Tambah Teman -->
+  <!-- Modal Search User -->
+  <div class="modal-bg" id="searchUserModal">
+    <div class="modal">
+      <h3>🔍 Cari Teman</h3>
+      <input type="text" id="searchUserInput" class="input-field" placeholder="Ketik username..." oninput="debounceSearch()" />
+      <div id="searchResults" style="max-height:300px; overflow-y:auto;"></div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+        <button class="btn-secondary" onclick="closeModal('searchUserModal')">Tutup</button>
+      </div>
+    </div>
+  </div>
   <div class="modal-bg" id="addFriendModal">
     <div class="modal">
       <h3>Tambah Teman</h3>
@@ -714,6 +727,9 @@
   </div>
 
   <script>
+    const SUPABASE_URL = "https://ufplgpxoznwtyyylmjxw.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_0KnajItU1KETaPaBiSmGlg_L9ZEkEUG";
+    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
     const AI_ID = "NOIRE_AI";
     const ANON_ID = "NOIRE_ANON";
 
@@ -2035,6 +2051,65 @@ async function askGeminiAI(userText) {
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
     function escapeHtml(str) {
       return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+  // ===== FITUR SEARCH TEMAN =====
+    let searchTimeout = null;
+    function debounceSearch() {
+      clearTimeout(searchTimeout);
+      searchTimeout = setTimeout(doSearchUser, 400);
+    }
+
+    function openSearchUser() {
+      document.getElementById("searchUserInput").value = "";
+      document.getElementById("searchResults").innerHTML = '<p style="font-size:12px; color:var(--text-muted); text-align:center; padding:12px;">Ketik username untuk mencari...</p>';
+      openModal("searchUserModal");
+      setTimeout(() => document.getElementById("searchUserInput").focus(), 100);
+    }
+
+    async function doSearchUser() {
+      const q = document.getElementById("searchUserInput").value.trim();
+      const box = document.getElementById("searchResults");
+
+      if (q.length < 2) {
+        box.innerHTML = '<p style="font-size:12px; color:var(--text-muted); text-align:center; padding:12px;">Minimal 2 huruf...</p>';
+        return;
+      }
+      box.innerHTML = '<p style="font-size:12px; color:var(--text-muted); text-align:center; padding:12px;">Mencari...</p>';
+
+      try {
+        const { data, error } = await supabase.rpc("search_users", { query: q });
+        if (error) throw error;
+        const results = (data || []).filter(u => u.id !== myProfile.id && !blockedIds.includes(u.id));
+        if (results.length === 0) {
+          box.innerHTML = '<p style="font-size:12px; color:var(--text-muted); text-align:center; padding:12px;">Tidak ada user ditemukan 😔</p>';
+          return;
+        }
+        box.innerHTML = "";
+        results.forEach(u => {
+          const row = document.createElement("div");
+          row.className = "blocked-row";
+          row.style.cursor = "pointer";
+          row.innerHTML = <div style="display:flex; align-items:center; gap:10px; flex:1;"><div class="avatar" style="width:34px; height:34px; font-size:13px;">${u.avatar || u.username[0]}</div><div><div style="font-weight:600; font-size:13px;">${escapeHtml(u.username)}</div><div style="font-size:10px; color:var(--text-muted);">${u.id}</div></div></div><button class="btn-primary" style="padding:5px 12px; font-size:11px;">Chat</button>;
+          row.onclick = function () { connectToUser(u.id, u.username); };
+          box.appendChild(row);
+        });
+      } catch (e) {
+        box.innerHTML = '<p style="font-size:12px; color:var(--danger); text-align:center; padding:12px;">Error: ' + escapeHtml(e.message) + '</p>';
+      }
+    }
+
+    function connectToUser(fid, uname) {
+      closeModal("searchUserModal");
+      if (contacts[fid]) { openChat(fid); return; }
+      document.getElementById("friendIdInput").value = fid;
+      addFriend();
+      if (uname) {
+        contacts[fid] = contacts[fid] || { id: fid, username: fid, avatar: "👤" };
+        contacts[fid].username = uname;
+        safeSaveStorage("noireContacts", JSON.stringify(contacts));
+        renderChatList();
+        if (activeChatId === fid) openChat(fid);
+      }
     }
   </script>
 </body>
