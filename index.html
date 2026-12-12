@@ -1746,7 +1746,11 @@ async function askGeminiAI(userText) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: aiPersona }] },
-        contents: [{ role: "user", parts: [{ text: userText }] }]
+        contents: [{ role: "user", parts: [{ text: userText }] }],
+        generationConfig: {
+          maxOutputTokens: 300,
+          temperature: 0.7
+        }
       })
     });
 
