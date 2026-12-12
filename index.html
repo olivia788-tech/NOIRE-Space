@@ -2063,7 +2063,7 @@ async function askGeminiAI(userText) {
       document.getElementById("searchUserInput").value = "";
       document.getElementById("searchResults").innerHTML = '<p style="font-size:12px; color:var(--text-muted); text-align:center; padding:12px;">Ketik username untuk mencari...</p>';
       openModal("searchUserModal");
-      setTimeout(() => document.getElementById("searchUserInput").focus(), 100);
+      setTimeout(function() { document.getElementById("searchUserInput").focus(); }, 100);
     }
 
     async function doSearchUser() {
@@ -2077,19 +2077,33 @@ async function askGeminiAI(userText) {
       box.innerHTML = '<p style="font-size:12px; color:var(--text-muted); text-align:center; padding:12px;">Mencari...</p>';
 
       try {
-        const { data, error } = await supabase.rpc("search_users", { query: q });
-        if (error) throw error;
-        const results = (data || []).filter(u => u.id !== myProfile.id && !blockedIds.includes(u.id));
+        const res = await supabase.rpc("search_users", { query: q });
+        if (res.error) throw res.error;
+        
+        const results = (res.data || []).filter(function(u) { 
+            return u.id !== myProfile.id && !blockedIds.includes(u.id); 
+        });
+
         if (results.length === 0) {
           box.innerHTML = '<p style="font-size:12px; color:var(--text-muted); text-align:center; padding:12px;">Tidak ada user ditemukan 😔</p>';
           return;
         }
+        
         box.innerHTML = "";
-        results.forEach(u => {
+        results.forEach(function(u) {
           const row = document.createElement("div");
           row.className = "blocked-row";
           row.style.cursor = "pointer";
-          row.innerHTML = <div style="display:flex; align-items:center; gap:10px; flex:1;"><div class="avatar" style="width:34px; height:34px; font-size:13px;">${u.avatar || u.username[0]}</div><div><div style="font-weight:600; font-size:13px;">${escapeHtml(u.username)}</div><div style="font-size:10px; color:var(--text-muted);">${u.id}</div></div></div><button class="btn-primary" style="padding:5px 12px; font-size:11px;">Chat</button>;
+          
+          const avatarStr = u.avatar || u.username[0];
+          const htmlStr = '<div style="display:flex; align-items:center; gap:10px; flex:1;">' +
+                          '<div class="avatar" style="width:34px; height:34px; font-size:13px;">' + avatarStr + '</div>' +
+                          '<div><div style="font-weight:600; font-size:13px;">' + escapeHtml(u.username) + '</div>' +
+                          '<div style="font-size:10px; color:var(--text-muted);">' + u.id + '</div></div></div>' +
+                          '<button class="btn-primary" style="padding:5px 12px; font-size:11px;">Chat</button>';
+                          
+          row.innerHTML = htmlStr;
+          
           row.onclick = function () { connectToUser(u.id, u.username); };
           box.appendChild(row);
         });
