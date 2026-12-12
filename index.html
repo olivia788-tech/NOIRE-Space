@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NOIRÉ — Chat, Anon, Story, Group, Quiz & AI</title>
+  <title>NOIRÉ — Chat, Call, Music & AI</title>
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <style>
     :root {
@@ -21,7 +21,6 @@
       --bubble-them-text: #f3f3f6;
       --border: #2c2c38;
       --danger: #ff4d6d;
-      --success: #00b894;
     }
 
     body.theme-wa {
@@ -87,17 +86,17 @@
     .login-box h1 { letter-spacing: 5px; color: var(--accent); margin-bottom: 8px; }
     .login-box p { color: var(--text-muted); font-size: 13px; margin-bottom: 22px; }
     .input-field {
-      width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--border);
+      width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
       background: var(--bg-card); color: var(--text-main); outline: none; font-size: 14px; margin-bottom: 12px;
     }
     .btn-primary {
-      background: var(--accent); color: var(--accent-text); border: none; padding: 10px 16px;
-      border-radius: 12px; font-weight: 600; cursor: pointer; font-size: 13px; transition: 0.2s;
+      background: var(--accent); color: var(--accent-text); border: none; padding: 11px 18px;
+      border-radius: 12px; font-weight: 600; cursor: pointer; font-size: 14px; transition: 0.2s;
     }
     .btn-primary:hover { opacity: 0.9; }
     .btn-secondary {
       background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border);
-      padding: 9px 14px; border-radius: 12px; cursor: pointer; font-size: 13px;
+      padding: 10px 16px; border-radius: 12px; cursor: pointer; font-size: 13px;
     }
     .btn-danger {
       background: var(--danger); color: #fff; border: none; padding: 8px 14px;
@@ -107,17 +106,17 @@
     /* Layout */
     .app-container { display: flex; width: 100%; height: 100vh; }
     .sidebar {
-      width: 350px; background: var(--bg-sidebar); border-right: 1px solid var(--border);
+      width: 340px; background: var(--bg-sidebar); border-right: 1px solid var(--border);
       display: flex; flex-direction: column; flex-shrink: 0;
     }
     .sidebar-header {
-      padding: 14px 16px; display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 18px; display: flex; align-items: center; justify-content: space-between;
       border-bottom: 1px solid var(--border);
     }
-    .brand { font-size: 19px; font-weight: 800; letter-spacing: 4px; color: var(--accent); cursor: pointer; user-select: none; }
-    .header-actions { display: flex; gap: 5px; }
+    .brand { font-size: 20px; font-weight: 800; letter-spacing: 4px; color: var(--accent); }
+    .header-actions { display: flex; gap: 8px; }
     .icon-btn {
-      width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border);
+      width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border);
       background: var(--bg-card); color: var(--text-main); cursor: pointer;
       display: flex; align-items: center; justify-content: center; font-size: 15px; transition: 0.2s;
       flex-shrink: 0;
@@ -128,8 +127,8 @@
 
     /* Profile Card */
     .profile-bar {
-      padding: 10px 14px; display: flex; align-items: center; justify-content: space-between;
-      background: var(--bg-card); margin: 10px 12px 6px; border-radius: 14px; gap: 8px;
+      padding: 12px 16px; display: flex; align-items: center; justify-content: space-between;
+      background: var(--bg-card); margin: 10px 14px 6px; border-radius: 14px; gap: 10px;
     }
     .profile-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .avatar {
@@ -138,41 +137,36 @@
       flex-shrink: 0; overflow: hidden; object-fit: cover;
     }
     .avatar img { width: 100%; height: 100%; object-fit: cover; }
-    .avatar.story-ring {
-      border: 2.5px solid #ff2e63; padding: 2px; background: var(--bg-sidebar);
-      box-shadow: 0 0 8px rgba(255, 46, 99, 0.5);
-    }
     .profile-info { min-width: 0; }
     .profile-name { font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .profile-id { font-size: 11px; color: var(--accent); font-family: monospace; }
     .copy-id-btn {
       background: var(--bg-hover); color: var(--text-main); border: 1px solid var(--border);
-      padding: 5px 9px; border-radius: 8px; font-size: 11px; cursor: pointer; font-weight: 600;
+      padding: 6px 10px; border-radius: 8px; font-size: 11px; cursor: pointer; font-weight: 600;
     }
 
-    /* Stories & Notes Bar */
-    .strip-section { padding: 8px 12px; border-bottom: 1px solid var(--border); }
-    .strip-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-    .strip-title { font-size: 10px; color: var(--text-muted); font-weight: 700; letter-spacing: 0.8px; }
-    .strip-list { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; }
-    .strip-list::-webkit-scrollbar { height: 4px; }
-    .strip-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+    /* Notes Bar (ala IG) */
+    .notes-section { padding: 8px 14px; border-bottom: 1px solid var(--border); }
+    .notes-title { font-size: 11px; color: var(--text-muted); margin-bottom: 8px; font-weight: 600; letter-spacing: 0.5px; }
+    .notes-list { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 4px; }
+    .notes-list::-webkit-scrollbar { height: 4px; }
+    .notes-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
     .note-item {
-      display: flex; flex-direction: column; align-items: center; width: 68px; flex-shrink: 0; cursor: pointer; position: relative;
+      display: flex; flex-direction: column; align-items: center; width: 72px; flex-shrink: 0; cursor: pointer; position: relative;
     }
     .note-bubble {
       background: var(--bg-card); border: 1px solid var(--border); color: var(--text-main);
-      font-size: 10px; padding: 3px 6px; border-radius: 10px; max-width: 68px;
+      font-size: 10px; padding: 4px 7px; border-radius: 10px; max-width: 72px;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 4px;
-      text-align: center;
+      text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.2);
     }
     .note-bubble.voice-note { border-color: var(--accent); color: var(--accent); font-weight: 600; }
-    .note-name { font-size: 11px; color: var(--text-muted); margin-top: 3px; max-width: 66px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .note-name { font-size: 11px; color: var(--text-muted); margin-top: 4px; max-width: 68px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
     /* Chat List */
     .chat-list { flex: 1; overflow-y: auto; padding: 8px 10px; }
     .chat-item {
-      display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px;
+      display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 14px;
       cursor: pointer; transition: 0.15s; margin-bottom: 4px;
     }
     .chat-item:hover, .chat-item.active { background: var(--bg-hover); }
@@ -180,14 +174,12 @@
     .chat-name-row { display: flex; justify-content: space-between; align-items: center; }
     .chat-name { font-weight: 600; font-size: 14px; }
     .badge-ai { background: var(--accent); color: var(--accent-text); font-size: 10px; padding: 2px 6px; border-radius: 6px; font-weight: 700; }
-    .badge-grp { background: #6c5ce7; color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 6px; font-weight: 700; }
-    .badge-anon { background: #ff2e63; color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 6px; font-weight: 700; }
-    .chat-preview { font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; min-height: 15px; }
+    .chat-preview { font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
 
     /* Spotify Mini Player */
     .spotify-box {
-      margin: 6px 12px; background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 8px; display: none; flex-direction: column; gap: 6px;
+      margin: 8px 12px; background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 10px; display: none; flex-direction: column; gap: 8px;
     }
     .spotify-box.open { display: flex; }
     .spotify-top { display: flex; gap: 6px; }
@@ -222,11 +214,6 @@
     }
     .chat-header-left { display: flex; align-items: center; gap: 12px; }
     .chat-status { font-size: 12px; color: #4ade80; }
-    .anon-banner {
-      background: var(--bg-card); border-bottom: 1px solid var(--border);
-      padding: 10px 18px; display: none; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px;
-    }
-    .anon-banner.open { display: flex; }
     .messages { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
     .msg {
       max-width: 72%; padding: 10px 14px; border-radius: 16px; font-size: 14px; line-height: 1.45;
@@ -234,11 +221,6 @@
     }
     .msg.me { align-self: flex-end; background: var(--bubble-me); color: var(--bubble-me-text); border-bottom-right-radius: 4px; }
     .msg.them { align-self: flex-start; background: var(--bubble-them); color: var(--bubble-them-text); border-bottom-left-radius: 4px; }
-    .msg.system-msg {
-      align-self: center; background: var(--bg-card); color: var(--text-muted);
-      font-size: 12px; padding: 6px 14px; border-radius: 20px; max-width: 90%; text-align: center;
-    }
-    .msg-sender-name { font-size: 11px; font-weight: 700; color: var(--accent); margin-bottom: 3px; }
     .msg.sticker-msg { background: transparent !important; padding: 2px; }
     .msg.sticker-msg img { width: 150px; height: 150px; object-fit: contain; border-radius: 12px; }
     .msg img.chat-photo { max-width: 260px; max-height: 260px; border-radius: 10px; display: block; margin-bottom: 4px; }
@@ -252,15 +234,15 @@
 
     /* Input & Sticker Drawer */
     .input-bar {
-      padding: 12px 16px; border-top: 1px solid var(--border); background: var(--bg-sidebar);
+      padding: 14px 18px; border-top: 1px solid var(--border); background: var(--bg-sidebar);
       display: flex; gap: 8px; align-items: center;
     }
     .input-bar input[type="text"] {
-      flex: 1; padding: 11px 16px; border-radius: 24px; border: 1px solid var(--border);
+      flex: 1; padding: 12px 16px; border-radius: 24px; border: 1px solid var(--border);
       background: var(--bg-card); color: var(--text-main); outline: none; font-size: 14px;
     }
     .sticker-drawer {
-      position: absolute; bottom: 68px; left: 16px; width: 320px; max-height: 280px;
+      position: absolute; bottom: 72px; left: 18px; width: 320px; max-height: 280px;
       background: var(--bg-sidebar); border: 1px solid var(--border); border-radius: 16px;
       padding: 12px; display: none; flex-direction: column; gap: 10px; z-index: 50;
       box-shadow: 0 10px 30px rgba(0,0,0,0.45);
@@ -275,7 +257,7 @@
 
     /* Modals */
     .modal-bg {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.78); z-index: 200;
+      position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 200;
       display: none; align-items: center; justify-content: center; backdrop-filter: blur(4px);
     }
     .modal-bg.open { display: flex; }
@@ -287,7 +269,7 @@
     .tabs { display: flex; gap: 6px; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
     .tab-btn {
       flex: 1; padding: 8px; border-radius: 10px; border: none; background: var(--bg-card);
-      color: var(--text-muted); cursor: pointer; font-weight: 600; font-size: 12px;
+      color: var(--text-muted); cursor: pointer; font-weight: 600; font-size: 13px;
     }
     .tab-btn.active { background: var(--accent); color: var(--accent-text); }
     .tab-panel { display: none; }
@@ -299,32 +281,10 @@
       border: 2px solid transparent;
     }
     .preset-opt:hover { border-color: var(--accent); }
-    .blocked-row, .check-row {
+    .blocked-row {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 8px 12px; background: var(--bg-card); border-radius: 10px; margin-bottom: 6px; font-size: 13px;
+      padding: 8px 12px; background: var(--bg-card); border-radius: 10px; margin-bottom: 8px; font-size: 13px;
     }
-    .privacy-list { max-height: 120px; overflow-y: auto; margin-bottom: 12px; display: none; }
-    .privacy-list.open { display: block; }
-
-    /* Story Viewer */
-    .story-media { width: 100%; max-height: 360px; object-fit: contain; border-radius: 12px; background: #000; margin-bottom: 10px; }
-
-    /* Quiz Game */
-    .quiz-card {
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 16px; margin-bottom: 12px;
-    }
-    .quiz-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--accent); margin-bottom: 8px; font-weight: 700; }
-    .quiz-question { font-size: 15px; font-weight: 600; line-height: 1.45; margin-bottom: 14px; }
-    .quiz-options { display: flex; flex-direction: column; gap: 8px; }
-    .quiz-opt-btn {
-      width: 100%; text-align: left; padding: 10px 14px; border-radius: 10px;
-      background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border);
-      cursor: pointer; font-size: 13px; transition: 0.15s;
-    }
-    .quiz-opt-btn:hover { border-color: var(--accent); background: var(--bg-hover); }
-    .quiz-opt-btn.correct { background: var(--success); color: #fff; border-color: var(--success); }
-    .quiz-opt-btn.wrong { background: var(--danger); color: #fff; border-color: var(--danger); }
 
     /* Call Overlay */
     #callOverlay {
@@ -347,7 +307,7 @@
   <div id="loginOverlay">
     <div class="login-box">
       <h1>NOIRÉ</h1>
-      <p>Chat privat & Anonymous tanpa nomor HP. Story, Notes, Grup, Asah Otak, Musik & AI.</p>
+      <p>Chat privat tanpa nomor HP & email. Bebas musik, stiker hype, voice note, dan AI.</p>
       <input type="text" id="loginUsername" class="input-field" placeholder="Masukkan username kamu..." maxlength="20" />
       <button class="btn-primary" style="width:100%" onclick="initAccount()">Masuk & Buat ID</button>
     </div>
@@ -357,11 +317,9 @@
   <div class="app-container">
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
-        <div class="brand" onclick="handleDevBrandClick()">NOIRÉ</div>
+        <div class="brand">NOIRÉ</div>
         <div class="header-actions">
-          <button class="icon-btn" onclick="openChat(ANON_ID)" title="Anonymous Chat (Acak)">🎭</button>
           <button class="icon-btn" onclick="openModal('addFriendModal')" title="Tambah Teman">+</button>
-          <button class="icon-btn" onclick="openCreateGroupModal()" title="Buat Grup Baru">👥</button>
           <button class="icon-btn" onclick="toggleSpotify()" title="Spotify Mini-Player">🎵</button>
           <button class="icon-btn" onclick="openSettings()" title="Pengaturan">⚙️</button>
         </div>
@@ -375,25 +333,16 @@
             <div class="profile-id" id="myIdDisplay">ID: ...</div>
           </div>
         </div>
-        <div style="display:flex; gap:5px; flex-shrink:0;">
+        <div style="display:flex; gap:6px; flex-shrink:0;">
           <button class="copy-id-btn" onclick="openSettings('profil')" title="Edit Profil">✏️</button>
           <button class="copy-id-btn" onclick="copyMyId()">Salin ID</button>
         </div>
       </div>
 
-      <!-- Story ala IG -->
-      <div class="strip-section">
-        <div class="strip-header">
-          <span class="strip-title">STORY</span>
-          <button class="copy-id-btn" style="padding:2px 7px; font-size:10px;" onclick="openStoryUploadModal()">+ Story</button>
-        </div>
-        <div class="strip-list" id="storiesList"></div>
-      </div>
-
-      <!-- Notes ala IG -->
-      <div class="strip-section">
-        <div class="strip-header"><span class="strip-title">NOTES</span></div>
-        <div class="strip-list" id="notesList"></div>
+      <!-- Notes ala IG (Teks & Voice Note) -->
+      <div class="notes-section">
+        <div class="notes-title">NOTES</div>
+        <div class="notes-list" id="notesList"></div>
       </div>
 
       <!-- Chat List -->
@@ -438,15 +387,6 @@
         </div>
       </div>
 
-      <!-- Anonymous Chat Control Banner -->
-      <div class="anon-banner" id="anonBanner">
-        <span id="anonStatusLabel">Klik "Cari Partner" untuk ngobrol acak tanpa ID.</span>
-        <div style="display:flex; gap:6px; flex-shrink:0;">
-          <button class="btn-primary" id="btnAnonFind" style="padding:6px 12px; font-size:12px;" onclick="startAnonMatch()">🔍 Cari Partner</button>
-          <button class="btn-danger" id="btnAnonStop" style="display:none; padding:6px 12px; font-size:12px;" onclick="stopAnonChat()">Akhiri</button>
-        </div>
-      </div>
-
       <div class="messages" id="messagesContainer"></div>
 
       <!-- Sticker Drawer -->
@@ -458,13 +398,13 @@
         <div class="sticker-grid" id="stickerGrid"></div>
       </div>
 
+      <!-- Hidden File Input -->
       <input type="file" id="chatFileInput" style="display:none" onchange="handleChatFile(event)" />
 
       <div class="input-bar">
         <button class="icon-btn" onclick="toggleStickerDrawer()" title="Stiker Hype">✨</button>
         <button class="icon-btn" onclick="document.getElementById('chatFileInput').click()" title="Kirim Foto, Video, atau File">📎</button>
         <button class="icon-btn" id="btnChatVoice" onclick="toggleChatVoiceRecord()" title="Rekam Voice Note">🎤</button>
-        <button class="icon-btn" onclick="openQuizModal()" title="Game Tebak Asah Otak">🎮</button>
         <input type="text" id="messageInput" placeholder="Ketik pesan..." onkeypress="if(event.key==='Enter') sendMessage()" />
         <button class="btn-primary" onclick="sendMessage()">Kirim</button>
       </div>
@@ -483,76 +423,14 @@
     </div>
   </div>
 
-  <!-- Modal Buat Grup -->
-  <div class="modal-bg" id="createGroupModal">
-    <div class="modal">
-      <h3>Buat Grup Baru 👥</h3>
-      <input type="text" id="groupNameInput" class="input-field" placeholder="Nama Grup (misal: Tongkrongan Malam)" maxlength="25" />
-      <label style="font-size:12px; color:var(--text-muted); display:block; margin-bottom:6px;">Pilih Anggota Grup:</label>
-      <div id="groupMembersList" style="max-height:160px; overflow-y:auto; margin-bottom:14px;"></div>
-      <div style="display:flex; justify-content:flex-end; gap:8px;">
-        <button class="btn-secondary" onclick="closeModal('createGroupModal')">Batal</button>
-        <button class="btn-primary" onclick="createGroup()">Buat Grup</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal Upload Story -->
-  <div class="modal-bg" id="storyUploadModal">
-    <div class="modal">
-      <h3>Buat Story ala IG 📸</h3>
-      <label style="font-size:12px; color:var(--text-muted); display:block; margin-bottom:6px;">Pilih Foto atau Video (maks 5 MB):</label>
-      <input type="file" id="storyFileInput" accept="image/*,video/*" class="input-field" onchange="handleStoryFile(event)" />
-      <input type="text" id="storyCaptionInput" class="input-field" placeholder="Tambahkan caption (opsional)..." maxlength="80" />
-
-      <label style="font-size:12px; color:var(--text-muted); display:block; margin-bottom:6px;">Tampil selama:</label>
-      <select id="storyDuration" class="input-field">
-        <option value="1">1 Jam</option>
-        <option value="12">12 Jam</option>
-        <option value="24" selected>24 Jam</option>
-      </select>
-
-      <label style="font-size:12px; color:var(--text-muted); display:block; margin-bottom:6px;">Privasi Story:</label>
-      <select id="storyPrivacyMode" class="input-field" onchange="togglePrivacyList('storyPrivacyList', this.value)">
-        <option value="public">Publik (Semua Teman)</option>
-        <option value="custom">Pilih Teman Tertentu</option>
-      </select>
-      <div id="storyPrivacyList" class="privacy-list"></div>
-
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-        <button class="btn-danger" id="btnDeleteStory" onclick="deleteMyStory()" style="display:none;">Hapus Story</button>
-        <div style="display:flex; gap:8px; margin-left:auto;">
-          <button class="btn-secondary" onclick="closeModal('storyUploadModal')">Batal</button>
-          <button class="btn-primary" onclick="saveMyStory()">Upload Story</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal Lihat Story -->
-  <div class="modal-bg" id="storyViewerModal">
-    <div class="modal">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h3 id="viewerStoryName" style="margin:0;">Story</h3>
-        <span id="viewerStoryBadge" style="font-size:11px; color:var(--text-muted);"></span>
-      </div>
-      <div id="viewerStoryMedia"></div>
-      <p id="viewerStoryCaption" style="font-size:14px; margin-bottom:14px; text-align:center;"></p>
-      <div style="display:flex; justify-content:space-between;">
-        <button class="btn-danger" id="btnViewerDeleteMyStory" style="display:none;" onclick="deleteMyStory(); closeModal('storyViewerModal');">Hapus Story</button>
-        <button class="btn-secondary" style="margin-left:auto;" onclick="closeModal('storyViewerModal')">Tutup</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal Note (Teks, Voice Note & Privasi) -->
+  <!-- Modal Note (Teks & Voice Note) -->
   <div class="modal-bg" id="noteModal">
     <div class="modal">
       <h3>Update Note Kamu</h3>
       <input type="text" id="myNoteInput" class="input-field" placeholder="Tulis note singkat (maks 40 huruf)..." maxlength="40" />
 
       <div style="background:var(--bg-card); padding:10px; border-radius:12px; margin-bottom:12px; border:1px solid var(--border);">
-        <div style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">Atau rekam Voice Note:</div>
+        <div style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">Atau rekam Voice Note untuk Note-mu:</div>
         <div style="display:flex; align-items:center; gap:8px;">
           <button class="btn-secondary" id="btnNoteVoice" onclick="toggleNoteVoiceRecord()">🎙️ Rekam Suara</button>
           <span id="noteVoiceStatus" style="font-size:12px; color:var(--accent);"></span>
@@ -566,14 +444,6 @@
         <option value="12">12 Jam</option>
         <option value="24" selected>24 Jam</option>
       </select>
-
-      <label style="font-size:12px; color:var(--text-muted); display:block; margin-bottom:6px;">Privasi Note:</label>
-      <select id="notePrivacyMode" class="input-field" onchange="togglePrivacyList('notePrivacyList', this.value)">
-        <option value="public">Publik (Semua Teman)</option>
-        <option value="custom">Pilih Teman Tertentu</option>
-      </select>
-      <div id="notePrivacyList" class="privacy-list"></div>
-
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <button class="btn-danger" id="btnDeleteNote" onclick="deleteMyNote()" style="display:none;">Hapus Note</button>
         <div style="display:flex; gap:8px; margin-left:auto;">
@@ -590,41 +460,8 @@
       <h3 id="playNoteTitle">Voice Note</h3>
       <p id="playNoteText" style="font-size:13px; color:var(--text-muted); margin-bottom:12px;"></p>
       <audio id="playNoteAudio" controls style="width:100%; margin-bottom:14px;"></audio>
-      <div style="display:flex; justify-content:flex-end;">
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
         <button class="btn-secondary" onclick="closeModal('playNoteModal')">Tutup</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal Game Asah Otak (Nasional & Internasional) -->
-  <div class="modal-bg" id="quizModal">
-    <div class="modal">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3 style="margin:0;">Asah Otak 🧠</h3>
-        <span style="font-size:12px; font-weight:700; color:var(--accent);">Skor: <span id="quizScoreDisplay">0</span></span>
-      </div>
-
-      <div class="tabs">
-        <button class="tab-btn active" id="qTab-all" onclick="setQuizCategory('all')">Campuran</button>
-        <button class="tab-btn" id="qTab-nasional" onclick="setQuizCategory('nasional')">🇮🇩 Nasional</button>
-        <button class="tab-btn" id="qTab-internasional" onclick="setQuizCategory('internasional')">🌍 Internasional</button>
-      </div>
-
-      <div class="quiz-card">
-        <div class="quiz-meta">
-          <span id="quizCatLabel">NASIONAL</span>
-          <span id="quizFeedback"></span>
-        </div>
-        <div class="quiz-question" id="quizQuestionText">Memuat pertanyaan...</div>
-        <div class="quiz-options" id="quizOptionsBox"></div>
-      </div>
-
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-        <button class="btn-secondary" id="btnSendQuizToChat" onclick="sendQuizToChat()">📤 Mabar di Chat</button>
-        <div style="display:flex; gap:8px; margin-left:auto;">
-          <button class="btn-primary" onclick="nextQuizQuestion()">Soal Berikutnya →</button>
-          <button class="btn-secondary" onclick="closeModal('quizModal')">Tutup</button>
-        </div>
       </div>
     </div>
   </div>
@@ -639,6 +476,7 @@
         <button class="tab-btn" id="tabBtn-ai" onclick="switchSettingTab('ai')">NOIRÉ AI</button>
       </div>
 
+      <!-- Tab Profil -->
       <div class="tab-panel active" id="tabPanel-profil">
         <label style="font-size:12px; color:var(--text-muted);">Username</label>
         <input type="text" id="editUsernameInput" class="input-field" maxlength="20" />
@@ -660,6 +498,7 @@
         </div>
       </div>
 
+      <!-- Tab Blokir -->
       <div class="tab-panel" id="tabPanel-blokir">
         <div id="blockedListContainer" style="margin-bottom:14px;"></div>
         <div style="display:flex; justify-content:flex-end;">
@@ -667,6 +506,7 @@
         </div>
       </div>
 
+      <!-- Tab AI -->
       <div class="tab-panel" id="tabPanel-ai">
         <label style="font-size:12px; color:var(--text-muted);">Gemini API Key</label>
         <input type="password" id="apiKeyInput" class="input-field" placeholder="Tempel API Key (AIza...)" />
@@ -715,42 +555,18 @@
 
   <script>
     const AI_ID = "NOIRE_AI";
-    const ANON_ID = "NOIRE_ANON";
-    const DEV_ID = "NOIRE-788";
-    const IS_LOCAL_DEV = window.location.protocol === "file:" || window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
-
     let myProfile = JSON.parse(localStorage.getItem("noireUserProfile") || "null");
     let geminiKey = localStorage.getItem("noireGeminiKey") || "";
     let aiPersona = localStorage.getItem("noireAiPersona") || "Kamu adalah NOIRÉ AI, teman ngobrol yang santai, asik, blak-blakan, dan tidak kaku. Pakai bahasa Indonesia sehari-hari yang natural.";
     let contacts = JSON.parse(localStorage.getItem("noireContacts") || "{}");
-    let groups = JSON.parse(localStorage.getItem("noireGroups") || "{}");
     let chatHistory = JSON.parse(localStorage.getItem("noireHistory") || "{}");
     let blockedIds = JSON.parse(localStorage.getItem("noireBlocked") || "[]");
     let customStickers = JSON.parse(localStorage.getItem("noireStickers") || "[]");
 
-    // Khusus mode development lokal: otomatis pakai ID NOIRE-788
-    if (IS_LOCAL_DEV && myProfile && myProfile.id !== DEV_ID) {
-      myProfile.id = DEV_ID;
-      localStorage.setItem("noireUserProfile", JSON.stringify(myProfile));
-    }
-
-    // Auto-bersihkan kontak rusak
-    (function sanitizeContacts() {
-      let changed = false;
-      Object.keys(contacts).forEach(function (k) {
-        const c = contacts[k];
-        if (!c || !c.id || !c.username || String(c.username).trim() === "") {
-          delete contacts[k];
-          changed = true;
-        }
-      });
-      if (changed) localStorage.setItem("noireContacts", JSON.stringify(contacts));
-    })();
-
-    let myNote = JSON.parse(localStorage.getItem("noireMyNoteObj") || "null");
-    let myStory = JSON.parse(localStorage.getItem("noireMyStoryObj") || "null");
+    let myNote = localStorage.getItem("noireMyNote") || "";
+    let myNoteAudio = localStorage.getItem("noireMyNoteAudio") || "";
+    let myNoteExpiry = Number(localStorage.getItem("noireMyNoteExpiry") || 0);
     let friendNotes = {};
-    let friendStories = {};
 
     let activeChatId = AI_ID;
     let peer = null;
@@ -759,13 +575,6 @@
     let localStream = null;
     let tempAvatarData = null;
     let stickerUploadedImg = null;
-    let tempStoryFile = null;
-    let devClickCount = 0;
-
-    // Anonymous Chat states
-    let anonLobbyPeer = null;
-    let anonConn = null;
-    let anonState = "idle";
 
     // Voice Recorder states
     let chatRecorder = null;
@@ -773,34 +582,6 @@
     let noteRecorder = null;
     let noteAudioChunks = [];
     let tempNoteAudioData = "";
-
-    // Quiz Bank (Nasional & Internasional)
-    const QUIZ_BANK = [
-      { cat: "nasional", q: "Ibu kota Provinsi Kalimantan Timur adalah...", opts: ["Balikpapan", "Samarinda", "Bontang", "Tarakan"], ans: 1 },
-      { cat: "nasional", q: "Siapakah pencipta lagu kebangsaan Indonesia Raya?", opts: ["Ismail Marzuki", "W.R. Supratman", "Kusbini", "Ibu Sud"], ans: 1 },
-      { cat: "nasional", q: "Danau terbesar di Indonesia yang terletak di Sumatera Utara adalah...", opts: ["Danau Singkarak", "Danau Toba", "Danau Maninjau", "Danau Poso"], ans: 1 },
-      { cat: "nasional", q: "Candi Buddha terbesar di dunia yang berada di Indonesia adalah...", opts: ["Candi Prambanan", "Candi Mendut", "Candi Borobudur", "Candi Muaro Jambi"], ans: 2 },
-      { cat: "nasional", q: "Tanggal berapakah Sumpah Pemuda diperingati setiap tahunnya?", opts: ["17 Agustus", "10 November", "28 Oktober", "20 Mei"], ans: 2 },
-      { cat: "nasional", q: "Gunung tertinggi di Indonesia adalah...", opts: ["Gunung Kerinci", "Gunung Semeru", "Puncak Jaya (Carstensz)", "Gunung Rinjani"], ans: 2 },
-      { cat: "nasional", q: "Rumah adat khas masyarakat Minangkabau disebut...", opts: ["Rumah Joglo", "Rumah Gadang", "Rumah Honai", "Rumah Lamin"], ans: 1 },
-      { cat: "nasional", q: "Hewan endemik khas Pulau Komodo termasuk dalam kelompok...", opts: ["Amfibi", "Mamalia", "Reptil", "Aves"], ans: 2 },
-      { cat: "nasional", q: "Selat yang memisahkan Pulau Jawa dan Pulau Sumatera adalah...", opts: ["Selat Bali", "Selat Sunda", "Selat Makassar", "Selat Malaka"], ans: 1 },
-      { cat: "nasional", q: "Bapak Pendidikan Nasional Indonesia adalah...", opts: ["Mohammad Hatta", "Ki Hajar Dewantara", "R.A. Kartini", "Soedirman"], ans: 1 },
-      { cat: "internasional", q: "Planet manakah yang dijuluki sebagai Planet Merah?", opts: ["Venus", "Mars", "Jupiter", "Saturnus"], ans: 1 },
-      { cat: "internasional", q: "Apa ibu kota negara Jepang?", opts: ["Osaka", "Kyoto", "Tokyo", "Yokohama"], ans: 2 },
-      { cat: "internasional", q: "Sungai terpanjang di dunia yang melintasi Afrika adalah...", opts: ["Sungai Amazon", "Sungai Nil", "Sungai Yangtze", "Sungai Mississippi"], ans: 1 },
-      { cat: "internasional", q: "Mata uang resmi negara Korea Selatan adalah...", opts: ["Yen", "Yuan", "Won", "Baht"], ans: 2 },
-      { cat: "internasional", q: "Negara manakah yang terkenal dengan Menara Eiffel?", opts: ["Italia", "Spanyol", "Prancis", "Jerman"], ans: 2 },
-      { cat: "internasional", q: "Unsur kimia dengan simbol 'Au' adalah...", opts: ["Perak", "Emas", "Tembaga", "Besi"], ans: 1 },
-      { cat: "internasional", q: "Samudra terbesar dan terdalam di dunia adalah...", opts: ["Samudra Atlantik", "Samudra Hindia", "Samudra Pasifik", "Samudra Arktik"], ans: 2 },
-      { cat: "internasional", q: "Siapakah penemu teori relativitas (E = mc²)?", opts: ["Isaac Newton", "Nikola Tesla", "Albert Einstein", "Galileo Galilei"], ans: 2 },
-      { cat: "internasional", q: "Benua manakah yang tidak memiliki penduduk tetap?", opts: ["Australia", "Antartika", "Eropa", "Amerika Selatan"], ans: 1 },
-      { cat: "internasional", q: "Negara dengan luas wilayah terbesar di dunia adalah...", opts: ["Kanada", "Tiongkok", "Amerika Serikat", "Rusia"], ans: 3 }
-    ];
-    let quizCategory = "all";
-    let currentQuiz = null;
-    let quizAnswered = false;
-    let quizScore = 0;
 
     const savedTheme = localStorage.getItem("noireTheme") || "";
     if (savedTheme) document.body.className = savedTheme;
@@ -814,25 +595,11 @@
       try { localStorage.setItem(key, val); } catch (e) { console.warn("Storage penuh:", e); }
     }
 
-    function handleDevBrandClick() {
-      devClickCount++;
-      if (devClickCount >= 5) {
-        devClickCount = 0;
-        if (myProfile && myProfile.id !== DEV_ID) {
-          myProfile.id = DEV_ID;
-          safeSaveStorage("noireUserProfile", JSON.stringify(myProfile));
-          alert("Mode Developer aktif! ID kamu sekarang: " + DEV_ID);
-          location.reload();
-        }
-      }
-    }
-
     function initAccount() {
       const name = document.getElementById("loginUsername").value.trim();
       if (!name) return alert("Isi username dulu ya!");
       const randomNum = Math.floor(1000 + Math.random() * 9000);
-      const assignedId = IS_LOCAL_DEV ? DEV_ID : ("NOIRE-" + randomNum);
-      myProfile = { id: assignedId, username: name.slice(0, 20), avatar: name[0].toUpperCase() };
+      myProfile = { id: "NOIRE-" + randomNum, username: name.slice(0, 20), avatar: name[0].toUpperCase() };
       safeSaveStorage("noireUserProfile", JSON.stringify(myProfile));
       document.getElementById("loginOverlay").style.display = "none";
       bootApp();
@@ -841,7 +608,6 @@
     function bootApp() {
       updateMyProfileUI();
       initDefaultStickers();
-      renderStories();
       renderNotes();
       renderChatList();
       openChat(AI_ID);
@@ -858,7 +624,7 @@
       if (avatarVal && avatarVal.startsWith("data:image")) {
         el.innerHTML = '<img src="' + avatarVal + '" />';
       } else {
-        el.textContent = avatarVal || "👤";
+        el.textContent = avatarVal || "?";
       }
     }
 
@@ -870,274 +636,6 @@
     function setTheme(themeClass) {
       document.body.className = themeClass;
       safeSaveStorage("noireTheme", themeClass);
-    }
-
-    /* ================= ANONYMOUS CHAT ================= */
-    function updateAnonUI() {
-      const label = document.getElementById("anonStatusLabel");
-      const btnFind = document.getElementById("btnAnonFind");
-      const btnStop = document.getElementById("btnAnonStop");
-      if (anonState === "idle") {
-        label.textContent = 'Klik "Cari Partner" untuk ngobrol acak tanpa ID.';
-        btnFind.style.display = "inline-block";
-        btnFind.textContent = "🔍 Cari Partner";
-        btnStop.style.display = "none";
-        if (activeChatId === ANON_ID) document.getElementById("activeStatus").textContent = "Belum terhubung";
-      } else if (anonState === "searching") {
-        label.textContent = "⏳ Mencari partner online yang sedang aktif...";
-        btnFind.style.display = "none";
-        btnStop.style.display = "inline-block";
-        btnStop.textContent = "Batal";
-        if (activeChatId === ANON_ID) document.getElementById("activeStatus").textContent = "Mencari partner...";
-      } else if (anonState === "connected") {
-        label.textContent = "✅ Terhubung dengan Stranger (Anonim)!";
-        btnFind.style.display = "inline-block";
-        btnFind.textContent = "⏭️ Skip / Cari Lagi";
-        btnStop.style.display = "inline-block";
-        btnStop.textContent = "Akhiri";
-        if (activeChatId === ANON_ID) document.getElementById("activeStatus").textContent = "● Terhubung dengan Stranger";
-      }
-    }
-
-    function startAnonMatch() {
-      stopAnonChat(true);
-      anonState = "searching";
-      chatHistory[ANON_ID] = [];
-      pushMessage(ANON_ID, { sender: "system-msg", type: "system", text: "🔍 Mencari partner anonim online...", time: "" });
-      updateAnonUI();
-      tryConnectAnonSlot(1);
-    }
-
-    function tryConnectAnonSlot(slot) {
-      if (anonState !== "searching") return;
-      if (slot > 5) {
-        hostAnonSlot(1);
-        return;
-      }
-      const roomId = "NOIRE-ANON-WAIT-" + slot;
-      const conn = peer.connect(roomId, { reliable: true });
-      let settled = false;
-
-      const timer = setTimeout(function () {
-        if (!settled) {
-          settled = true;
-          try { conn.close(); } catch (e) {}
-          tryConnectAnonSlot(slot + 1);
-        }
-      }, 1500);
-
-      conn.on("open", function () {
-        if (settled) return;
-        settled = true;
-        clearTimeout(timer);
-        conn.send({ type: "anon_join" });
-      });
-
-      conn.on("data", function (data) {
-        if (data.type === "anon_busy") {
-          try { conn.close(); } catch (e) {}
-          tryConnectAnonSlot(slot + 1);
-        } else if (data.type === "anon_ready") {
-          attachAnonConnection(conn);
-        } else {
-          handleAnonIncomingData(data);
-        }
-      });
-
-      conn.on("error", function () {
-        if (!settled) {
-          settled = true;
-          clearTimeout(timer);
-          tryConnectAnonSlot(slot + 1);
-        }
-      });
-    }
-
-    function hostAnonSlot(slot) {
-      if (anonState !== "searching") return;
-      if (slot > 5) {
-        setTimeout(function () { tryConnectAnonSlot(1); }, 2000);
-        return;
-      }
-      const roomId = "NOIRE-ANON-WAIT-" + slot;
-      const lobby = new Peer(roomId);
-      anonLobbyPeer = lobby;
-
-      lobby.on("error", function () {
-        if (anonState === "searching") hostAnonSlot(slot + 1);
-      });
-
-      lobby.on("connection", function (conn) {
-        conn.on("data", function (data) {
-          if (data.type === "anon_join") {
-            if (anonState === "connected") {
-              conn.send({ type: "anon_busy" });
-              setTimeout(function () { conn.close(); }, 300);
-            } else {
-              conn.send({ type: "anon_ready" });
-              attachAnonConnection(conn);
-            }
-          } else {
-            handleAnonIncomingData(data);
-          }
-        });
-      });
-    }
-
-    function attachAnonConnection(conn) {
-      anonConn = conn;
-      anonState = "connected";
-      updateAnonUI();
-      pushMessage(ANON_ID, { sender: "system-msg", type: "system", text: "🎭 Terhubung dengan Stranger! Mulai sapa sekarang.", time: "" });
-
-      conn.on("close", function () {
-        if (anonConn === conn) {
-          anonConn = null;
-          anonState = "idle";
-          updateAnonUI();
-          pushMessage(ANON_ID, { sender: "system-msg", type: "system", text: "Partner telah mengakhiri obrolan.", time: "" });
-        }
-      });
-    }
-
-    function handleAnonIncomingData(data) {
-      if (data.type === "anon_leave") {
-        stopAnonChat(true);
-        pushMessage(ANON_ID, { sender: "system-msg", type: "system", text: "Stranger telah meninggalkan obrolan.", time: "" });
-      } else if (data.type === "quiz_challenge") {
-        receiveQuizChallenge(data.quiz, "Stranger");
-      } else if (["chat", "sticker", "image", "video", "audio", "file"].includes(data.type)) {
-        pushMessage(ANON_ID, {
-          sender: "them",
-          type: data.type,
-          text: data.text,
-          dataUrl: data.dataUrl,
-          fileName: data.fileName,
-          time: data.time
-        });
-      }
-    }
-
-    function stopAnonChat(silent) {
-      if (anonConn) {
-        try { if (!silent) anonConn.send({ type: "anon_leave" }); anonConn.close(); } catch (e) {}
-        anonConn = null;
-      }
-      if (anonLobbyPeer) {
-        try { anonLobbyPeer.destroy(); } catch (e) {}
-        anonLobbyPeer = null;
-      }
-      anonState = "idle";
-      updateAnonUI();
-      if (!silent) {
-        pushMessage(ANON_ID, { sender: "system-msg", type: "system", text: "Kamu mengakhiri obrolan anonim.", time: "" });
-      }
-    }
-
-    /* ================= GAME ASAH OTAK ================= */
-    function openQuizModal() {
-      if (!currentQuiz) nextQuizQuestion();
-      openModal("quizModal");
-    }
-
-    function setQuizCategory(cat) {
-      quizCategory = cat;
-      ["all", "nasional", "internasional"].forEach(function (c) {
-        document.getElementById("qTab-" + c).classList.toggle("active", c === cat);
-      });
-      nextQuizQuestion();
-    }
-
-    function nextQuizQuestion() {
-      const pool = quizCategory === "all" ? QUIZ_BANK : QUIZ_BANK.filter(function (q) { return q.cat === quizCategory; });
-      currentQuiz = pool[Math.floor(Math.random() * pool.length)];
-      quizAnswered = false;
-      renderQuizCard(currentQuiz);
-    }
-
-    function renderQuizCard(qObj) {
-      document.getElementById("quizCatLabel").textContent = qObj.cat === "nasional" ? "🇮🇩 NASIONAL" : "🌍 INTERNASIONAL";
-      document.getElementById("quizFeedback").textContent = "";
-      document.getElementById("quizQuestionText").textContent = qObj.q;
-      const box = document.getElementById("quizOptionsBox");
-      box.innerHTML = "";
-      const letters = ["A", "B", "C", "D"];
-      qObj.opts.forEach(function (opt, idx) {
-        const btn = document.createElement("button");
-        btn.className = "quiz-opt-btn";
-        btn.textContent = letters[idx] + ". " + opt;
-        btn.onclick = function () { answerQuiz(idx, btn); };
-        box.appendChild(btn);
-      });
-    }
-
-    function answerQuiz(idx, btnEl) {
-      if (quizAnswered) return;
-      quizAnswered = true;
-      const buttons = document.querySelectorAll("#quizOptionsBox .quiz-opt-btn");
-      if (idx === currentQuiz.ans) {
-        btnEl.classList.add("correct");
-        quizScore += 10;
-        document.getElementById("quizScoreDisplay").textContent = quizScore;
-        document.getElementById("quizFeedback").textContent = "✅ Benar! (+10)";
-      } else {
-        btnEl.classList.add("wrong");
-        if (buttons[currentQuiz.ans]) buttons[currentQuiz.ans].classList.add("correct");
-        document.getElementById("quizFeedback").textContent = "❌ Salah!";
-      }
-    }
-
-    function sendQuizToChat() {
-      if (!currentQuiz) return;
-      const msgText = "🧠 Tantangan Asah Otak (" + currentQuiz.cat.toUpperCase() + "):\n" + currentQuiz.q;
-      const time = getTimeNow();
-      pushMessage(activeChatId, { sender: "me", type: "chat", text: msgText, time: time });
-      if (activeChatId === ANON_ID && anonConn && anonConn.open) {
-        anonConn.send({ type: "quiz_challenge", quiz: currentQuiz });
-      } else if (activeChatId !== AI_ID && activeChatId !== ANON_ID) {
-        dispatchMessagePayload(activeChatId, { type: "quiz_challenge", quiz: currentQuiz });
-      }
-      closeModal("quizModal");
-    }
-
-    function receiveQuizChallenge(qObj, fromName) {
-      currentQuiz = qObj;
-      quizAnswered = false;
-      renderQuizCard(currentQuiz);
-      pushMessage(activeChatId, { sender: "system-msg", type: "system", text: "🧠 " + fromName + " mengirim soal Asah Otak! Klik 🎮 untuk menjawab.", time: "" });
-    }
-
-    /* ================= PRIVACY HELPER ================= */
-    function populatePrivacyCheckboxes(containerId, selectedArr) {
-      const box = document.getElementById(containerId);
-      const list = Object.values(contacts).filter(function (c) { return c && c.id && !blockedIds.includes(c.id); });
-      if (list.length === 0) {
-        box.innerHTML = '<p style="font-size:12px; color:var(--text-muted); padding:6px;">Belum ada teman yang ditambahkan.</p>';
-        return;
-      }
-      box.innerHTML = "";
-      list.forEach(function (c) {
-        const checked = selectedArr && selectedArr.includes(c.id) ? "checked" : "";
-        const row = document.createElement("label");
-        row.className = "check-row";
-        row.innerHTML = '<span>' + escapeHtml(c.username) + ' (' + c.id + ')</span><input type="checkbox" value="' + c.id + '" ' + checked + ' />';
-        box.appendChild(row);
-      });
-    }
-
-    function togglePrivacyList(containerId, mode) {
-      document.getElementById(containerId).classList.toggle("open", mode === "custom");
-    }
-
-    function getSelectedPrivacyIds(containerId) {
-      const inputs = document.querySelectorAll("#" + containerId + " input[type='checkbox']:checked");
-      return Array.from(inputs).map(function (i) { return i.value; });
-    }
-
-    function canPeerSee(obj, peerId) {
-      if (!obj) return false;
-      if (obj.privacy === "public") return true;
-      return Array.isArray(obj.allowed) && obj.allowed.includes(peerId);
     }
 
     /* ================= PEERJS ================= */
@@ -1170,48 +668,30 @@
     function setupConnection(conn) {
       dataConnections[conn.peer] = conn;
       conn.on("open", function () {
-        checkExpiries();
-        conn.send({
-          type: "hello",
-          username: myProfile.username,
-          avatar: myProfile.avatar,
-          note: canPeerSee(myNote, conn.peer) ? myNote : null,
-          story: canPeerSee(myStory, conn.peer) ? myStory : null
-        });
+        checkMyNoteExpiry();
+        conn.send({ type: "hello", username: myProfile.username, avatar: myProfile.avatar, note: myNote, noteAudio: myNoteAudio });
       });
       conn.on("data", function (data) {
         if (blockedIds.includes(conn.peer)) return;
-
         if (data.type === "hello") {
           contacts[conn.peer] = { id: conn.peer, username: data.username || conn.peer, avatar: data.avatar || "👤" };
           safeSaveStorage("noireContacts", JSON.stringify(contacts));
-          friendNotes[conn.peer] = data.note || null;
-          friendStories[conn.peer] = data.story || null;
-          renderStories();
+          if (data.note !== undefined || data.noteAudio !== undefined) {
+            friendNotes[conn.peer] = { text: data.note || "", audio: data.noteAudio || "" };
+          }
           renderNotes();
           renderChatList();
           if (activeChatId === conn.peer) openChat(conn.peer);
         } else if (data.type === "note") {
-          friendNotes[conn.peer] = data.note || null;
+          friendNotes[conn.peer] = { text: data.note || "", audio: data.noteAudio || "" };
           renderNotes();
-        } else if (data.type === "story") {
-          friendStories[conn.peer] = data.story || null;
-          renderStories();
-        } else if (data.type === "group_sync") {
-          groups[data.group.id] = data.group;
-          safeSaveStorage("noireGroups", JSON.stringify(groups));
-          renderChatList();
-        } else if (data.type === "quiz_challenge") {
-          receiveQuizChallenge(data.quiz, contacts[conn.peer]?.username || conn.peer);
         } else if (["chat", "sticker", "image", "video", "audio", "file"].includes(data.type)) {
-          const targetChat = data.groupId || conn.peer;
-          if (!data.groupId && !contacts[conn.peer]) {
+          if (!contacts[conn.peer]) {
             contacts[conn.peer] = { id: conn.peer, username: conn.peer, avatar: "👤" };
             safeSaveStorage("noireContacts", JSON.stringify(contacts));
           }
-          pushMessage(targetChat, {
+          pushMessage(conn.peer, {
             sender: "them",
-            senderName: data.senderName || contacts[conn.peer]?.username || conn.peer,
             type: data.type,
             text: data.text,
             dataUrl: data.dataUrl,
@@ -1222,30 +702,14 @@
       });
     }
 
-    function sendToPeer(peerId, payload) {
-      if (peerId === myProfile.id) return;
-      let conn = dataConnections[peerId];
+    function sendToPeer(chatId, payload) {
+      let conn = dataConnections[chatId];
       if (!conn || !conn.open) {
-        conn = peer.connect(peerId);
+        conn = peer.connect(chatId);
         setupConnection(conn);
         conn.on("open", function () { conn.send(payload); });
       } else {
         conn.send(payload);
-      }
-    }
-
-    function dispatchMessagePayload(chatId, payload) {
-      if (chatId === ANON_ID) {
-        if (anonConn && anonConn.open) anonConn.send(payload);
-      } else if (groups[chatId]) {
-        const g = groups[chatId];
-        payload.groupId = g.id;
-        payload.senderName = myProfile.username;
-        g.members.forEach(function (mid) {
-          if (mid !== myProfile.id) sendToPeer(mid, payload);
-        });
-      } else if (chatId !== AI_ID) {
-        sendToPeer(chatId, payload);
       }
     }
 
@@ -1265,192 +729,52 @@
       openChat(fid);
     }
 
-    /* ================= GROUP CHAT ================= */
-    function openCreateGroupModal() {
-      document.getElementById("groupNameInput").value = "";
-      populatePrivacyCheckboxes("groupMembersList", []);
-      openModal("createGroupModal");
-    }
-
-    function createGroup() {
-      const gName = document.getElementById("groupNameInput").value.trim();
-      if (!gName) return alert("Isi nama grup dulu!");
-      const selected = getSelectedPrivacyIds("groupMembersList");
-      if (selected.length === 0) return alert("Pilih minimal 1 teman untuk masuk grup!");
-
-      const members = [myProfile.id].concat(selected);
-      const gid = "GRP-" + Math.floor(1000 + Math.random() * 9000);
-      const grp = { id: gid, name: gName.slice(0, 25), members: members };
-      groups[gid] = grp;
-      safeSaveStorage("noireGroups", JSON.stringify(groups));
-
-      selected.forEach(function (mid) {
-        sendToPeer(mid, { type: "group_sync", group: grp });
-      });
-
-      closeModal("createGroupModal");
-      renderChatList();
-      openChat(gid);
-    }
-
-    /* ================= EXPIRY CHECK ================= */
-    function checkExpiries() {
-      const now = Date.now();
-      if (myNote && myNote.expiry && now > myNote.expiry) {
-        myNote = null;
-        localStorage.removeItem("noireMyNoteObj");
-      }
-      if (myStory && myStory.expiry && now > myStory.expiry) {
-        myStory = null;
-        localStorage.removeItem("noireMyStoryObj");
+    /* ================= NOTES ALA IG (TEKS & VOICE) ================= */
+    function checkMyNoteExpiry() {
+      if ((myNote || myNoteAudio) && myNoteExpiry && Date.now() > myNoteExpiry) {
+        myNote = "";
+        myNoteAudio = "";
+        myNoteExpiry = 0;
+        localStorage.removeItem("noireMyNote");
+        localStorage.removeItem("noireMyNoteAudio");
+        localStorage.removeItem("noireMyNoteExpiry");
       }
     }
 
-    /* ================= STORY ALA IG ================= */
-    function openStoryUploadModal() {
-      checkExpiries();
-      tempStoryFile = null;
-      document.getElementById("storyFileInput").value = "";
-      document.getElementById("storyCaptionInput").value = myStory ? (myStory.caption || "") : "";
-      document.getElementById("storyPrivacyMode").value = myStory ? myStory.privacy : "public";
-      populatePrivacyCheckboxes("storyPrivacyList", myStory ? myStory.allowed : []);
-      togglePrivacyList("storyPrivacyList", document.getElementById("storyPrivacyMode").value);
-      document.getElementById("btnDeleteStory").style.display = myStory ? "inline-block" : "none";
-      openModal("storyUploadModal");
-    }
-
-    function handleStoryFile(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      if (file.size > 5 * 1024 * 1024) return alert("Ukuran foto/video maksimal 5 MB!");
-      const reader = new FileReader();
-      reader.onload = function (ev) {
-        tempStoryFile = {
-          mediaType: file.type.startsWith("video/") ? "video" : "image",
-          dataUrl: ev.target.result
-        };
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function saveMyStory() {
-      if (!tempStoryFile && !myStory) return alert("Pilih foto atau video dulu!");
-      const hours = Number(document.getElementById("storyDuration").value || 24);
-      const privacy = document.getElementById("storyPrivacyMode").value;
-      const allowed = privacy === "custom" ? getSelectedPrivacyIds("storyPrivacyList") : [];
-      const caption = document.getElementById("storyCaptionInput").value.trim();
-
-      myStory = {
-        mediaType: tempStoryFile ? tempStoryFile.mediaType : myStory.mediaType,
-        dataUrl: tempStoryFile ? tempStoryFile.dataUrl : myStory.dataUrl,
-        caption: caption,
-        privacy: privacy,
-        allowed: allowed,
-        expiry: Date.now() + hours * 60 * 60 * 1000
-      };
-      safeSaveStorage("noireMyStoryObj", JSON.stringify(myStory));
-      broadcastStory();
-      renderStories();
-      closeModal("storyUploadModal");
-    }
-
-    function deleteMyStory() {
-      myStory = null;
-      localStorage.removeItem("noireMyStoryObj");
-      broadcastStory();
-      renderStories();
-      closeModal("storyUploadModal");
-    }
-
-    function broadcastStory() {
-      Object.keys(dataConnections).forEach(function (pid) {
-        const conn = dataConnections[pid];
-        if (conn && conn.open) {
-          conn.send({ type: "story", story: canPeerSee(myStory, pid) ? myStory : null });
-        }
-      });
-    }
-
-    function renderStories() {
-      checkExpiries();
-      const container = document.getElementById("storiesList");
-      container.innerHTML = "";
-
-      const myDiv = document.createElement("div");
-      myDiv.className = "note-item";
-      myDiv.onclick = function () {
-        if (myStory) viewStory("Story Kamu", myStory, true);
-        else openStoryUploadModal();
-      };
-      myDiv.innerHTML = '<div class="avatar' + (myStory ? ' story-ring' : '') + '" id="storyMyAv"></div><div class="note-name">' + (myStory ? 'Story Kamu' : '+ Story') + '</div>';
-      container.appendChild(myDiv);
-      renderAvatarEl(myDiv.querySelector("#storyMyAv"), myProfile.avatar || myProfile.username[0]);
-
-      Object.keys(friendStories).forEach(function (fid) {
-        const st = friendStories[fid];
-        if (!st || blockedIds.includes(fid)) return;
-        const c = contacts[fid] || { username: fid, avatar: "👤" };
-        const div = document.createElement("div");
-        div.className = "note-item";
-        div.onclick = function () { viewStory(c.username, st, false); };
-        div.innerHTML = '<div class="avatar story-ring"></div><div class="note-name">' + escapeHtml(c.username) + '</div>';
-        renderAvatarEl(div.querySelector(".avatar"), c.avatar);
-        container.appendChild(div);
-      });
-    }
-
-    function viewStory(title, st, isMine) {
-      document.getElementById("viewerStoryName").textContent = title;
-      document.getElementById("viewerStoryBadge").textContent = st.privacy === "custom" ? "🔒 Teman Pilihan" : "🌍 Publik";
-      const mediaBox = document.getElementById("viewerStoryMedia");
-      if (st.mediaType === "video") {
-        mediaBox.innerHTML = '<video class="story-media" src="' + st.dataUrl + '" controls autoplay></video>';
-      } else {
-        mediaBox.innerHTML = '<img class="story-media" src="' + st.dataUrl + '" />';
-      }
-      document.getElementById("viewerStoryCaption").textContent = st.caption || "";
-      document.getElementById("btnViewerDeleteMyStory").style.display = isMine ? "inline-block" : "none";
-      openModal("storyViewerModal");
-    }
-
-    /* ================= NOTES ALA IG ================= */
     function renderNotes() {
-      checkExpiries();
+      checkMyNoteExpiry();
       const container = document.getElementById("notesList");
       container.innerHTML = "";
 
+      // My Note
       const myDiv = document.createElement("div");
       myDiv.className = "note-item";
       myDiv.onclick = function () {
-        checkExpiries();
-        tempNoteAudioData = myNote ? (myNote.audio || "") : "";
-        document.getElementById("myNoteInput").value = myNote ? (myNote.text || "") : "";
-        document.getElementById("notePrivacyMode").value = myNote ? myNote.privacy : "public";
-        populatePrivacyCheckboxes("notePrivacyList", myNote ? myNote.allowed : []);
-        togglePrivacyList("notePrivacyList", document.getElementById("notePrivacyMode").value);
-
+        checkMyNoteExpiry();
+        tempNoteAudioData = myNoteAudio;
+        document.getElementById("myNoteInput").value = myNote;
         const preview = document.getElementById("noteVoicePreview");
-        if (tempNoteAudioData) {
-          preview.src = tempNoteAudioData;
+        if (myNoteAudio) {
+          preview.src = myNoteAudio;
           preview.style.display = "block";
           document.getElementById("noteVoiceStatus").textContent = "Voice Note tersimpan";
         } else {
           preview.style.display = "none";
           document.getElementById("noteVoiceStatus").textContent = "";
         }
-        document.getElementById("btnDeleteNote").style.display = myNote ? "inline-block" : "none";
+        document.getElementById("btnDeleteNote").style.display = (myNote || myNoteAudio) ? "inline-block" : "none";
         openModal("noteModal");
       };
       let myLabel = "+ Note...";
-      if (myNote) {
-        if (myNote.audio && myNote.text) myLabel = "🎙️ " + escapeHtml(myNote.text);
-        else if (myNote.audio) myLabel = "🎙️ Voice";
-        else myLabel = escapeHtml(myNote.text);
-      }
-      myDiv.innerHTML = '<div class="note-bubble' + (myNote && myNote.audio ? ' voice-note' : '') + '">' + myLabel + '</div><div class="avatar" id="noteMyAv"></div><div class="note-name">Kamu</div>';
+      if (myNoteAudio && myNote) myLabel = "🎙️ " + escapeHtml(myNote);
+      else if (myNoteAudio) myLabel = "🎙️ Voice Note";
+      else if (myNote) myLabel = escapeHtml(myNote);
+
+      myDiv.innerHTML = '<div class="note-bubble' + (myNoteAudio ? ' voice-note' : '') + '">' + myLabel + '</div><div class="avatar" id="noteMyAv"></div><div class="note-name">Kamu</div>';
       container.appendChild(myDiv);
       renderAvatarEl(myDiv.querySelector("#noteMyAv"), myProfile.avatar || myProfile.username[0]);
 
+      // Friends Notes
       Object.keys(friendNotes).forEach(function (fid) {
         const fn = friendNotes[fid];
         if (!fn || (!fn.text && !fn.audio) || blockedIds.includes(fid)) return;
@@ -1517,90 +841,66 @@
       if (!text && !tempNoteAudioData) return deleteMyNote();
 
       const hours = Number(document.getElementById("myNoteDuration").value || 24);
-      const privacy = document.getElementById("notePrivacyMode").value;
-      const allowed = privacy === "custom" ? getSelectedPrivacyIds("notePrivacyList") : [];
+      myNote = text;
+      myNoteAudio = tempNoteAudioData;
+      myNoteExpiry = Date.now() + hours * 60 * 60 * 1000;
+      safeSaveStorage("noireMyNote", myNote);
+      safeSaveStorage("noireMyNoteAudio", myNoteAudio);
+      safeSaveStorage("noireMyNoteExpiry", String(myNoteExpiry));
 
-      myNote = {
-        text: text,
-        audio: tempNoteAudioData,
-        privacy: privacy,
-        allowed: allowed,
-        expiry: Date.now() + hours * 60 * 60 * 1000
-      };
-      safeSaveStorage("noireMyNoteObj", JSON.stringify(myNote));
-      broadcastNote();
       renderNotes();
+      Object.values(dataConnections).forEach(function (conn) {
+        if (conn && conn.open) conn.send({ type: "note", note: myNote, noteAudio: myNoteAudio });
+      });
       closeModal("noteModal");
     }
 
     function deleteMyNote() {
-      myNote = null;
+      myNote = "";
+      myNoteAudio = "";
       tempNoteAudioData = "";
-      localStorage.removeItem("noireMyNoteObj");
-      broadcastNote();
+      myNoteExpiry = 0;
+      localStorage.removeItem("noireMyNote");
+      localStorage.removeItem("noireMyNoteAudio");
+      localStorage.removeItem("noireMyNoteExpiry");
+
       renderNotes();
+      Object.values(dataConnections).forEach(function (conn) {
+        if (conn && conn.open) conn.send({ type: "note", note: "", noteAudio: "" });
+      });
       closeModal("noteModal");
     }
 
-    function broadcastNote() {
-      Object.keys(dataConnections).forEach(function (pid) {
-        const conn = dataConnections[pid];
-        if (conn && conn.open) {
-          conn.send({ type: "note", note: canPeerSee(myNote, pid) ? myNote : null });
-        }
-      });
-    }
-
-    setInterval(function () { renderNotes(); renderStories(); }, 60000);
+    setInterval(renderNotes, 60000);
 
     /* ================= CHAT, MEDIA & VOICE NOTE ================= */
-    function getPreviewText(chatId) {
-      const msgs = chatHistory[chatId] || [];
-      if (!msgs.length) return "";
-      const lm = msgs[msgs.length - 1];
-      if (lm.type === "sticker") return "✨ Stiker";
-      if (lm.type === "image") return "📷 Foto";
-      if (lm.type === "video") return "🎬 Video";
-      if (lm.type === "audio") return "🎤 Voice Note";
-      if (lm.type === "file") return "📎 " + (lm.fileName || "File");
-      return lm.text || "";
-    }
-
     function renderChatList() {
       const list = document.getElementById("chatList");
       list.innerHTML = "";
 
-      // NOIRÉ AI
       const aiItem = document.createElement("div");
       aiItem.className = "chat-item" + (activeChatId === AI_ID ? " active" : "");
       aiItem.onclick = function () { openChat(AI_ID); };
       aiItem.innerHTML = '<div class="avatar">✦</div><div class="chat-meta"><div class="chat-name-row"><span class="chat-name">NOIRÉ AI</span><span class="badge-ai">AI</span></div><div class="chat-preview">' + (geminiKey ? "Siap ngobrol kapan aja!" : "Isi API Key di ⚙️ → NOIRÉ AI") + '</div></div>';
       list.appendChild(aiItem);
 
-      // Anonymous Chat
-      const anonItem = document.createElement("div");
-      anonItem.className = "chat-item" + (activeChatId === ANON_ID ? " active" : "");
-      anonItem.onclick = function () { openChat(ANON_ID); };
-      anonItem.innerHTML = '<div class="avatar">🎭</div><div class="chat-meta"><div class="chat-name-row"><span class="chat-name">Anonymous Chat</span><span class="badge-anon">ACAK</span></div><div class="chat-preview">Chat online tanpa perlu ID</div></div>';
-      list.appendChild(anonItem);
-
-      // Groups
-      Object.values(groups).forEach(function (g) {
-        if (!g || !g.id || !g.name) return;
-        const item = document.createElement("div");
-        item.className = "chat-item" + (activeChatId === g.id ? " active" : "");
-        item.onclick = function () { openChat(g.id); };
-        item.innerHTML = '<div class="avatar">👥</div><div class="chat-meta"><div class="chat-name-row"><span class="chat-name">' + escapeHtml(g.name) + '</span><span class="badge-grp">GRUP</span></div><div class="chat-preview">' + escapeHtml(getPreviewText(g.id)) + '</div></div>';
-        list.appendChild(item);
-      });
-
-      // Contacts
       Object.values(contacts).forEach(function (c) {
-        if (!c || !c.id || !c.username || blockedIds.includes(c.id)) return;
+        if (blockedIds.includes(c.id)) return;
+        const msgs = chatHistory[c.id] || [];
+        let last = "Mulai obrolan...";
+        if (msgs.length) {
+          const lm = msgs[msgs.length - 1];
+          if (lm.type === "sticker") last = "✨ Stiker";
+          else if (lm.type === "image") last = "📷 Foto";
+          else if (lm.type === "video") last = "🎬 Video";
+          else if (lm.type === "audio") last = "🎤 Voice Note";
+          else if (lm.type === "file") last = "📎 " + (lm.fileName || "File");
+          else last = lm.text;
+        }
         const item = document.createElement("div");
         item.className = "chat-item" + (activeChatId === c.id ? " active" : "");
         item.onclick = function () { openChat(c.id); };
-        item.innerHTML = '<div class="avatar"></div><div class="chat-meta"><div class="chat-name">' + escapeHtml(c.username) + '</div><div class="chat-preview">' + escapeHtml(getPreviewText(c.id)) + '</div></div>';
+        item.innerHTML = '<div class="avatar"></div><div class="chat-meta"><div class="chat-name">' + escapeHtml(c.username) + '</div><div class="chat-preview">' + escapeHtml(last) + '</div></div>';
         renderAvatarEl(item.querySelector(".avatar"), c.avatar);
         list.appendChild(item);
       });
@@ -1609,26 +909,14 @@
     function openChat(id) {
       activeChatId = id;
       const isAi = id === AI_ID;
-      const isAnon = id === ANON_ID;
-      const isGrp = Boolean(groups[id]);
-
-      document.getElementById("btnVoiceCall").style.display = (!isAi && !isGrp && !isAnon) ? "flex" : "none";
-      document.getElementById("btnVideoCall").style.display = (!isAi && !isGrp && !isAnon) ? "flex" : "none";
-      document.getElementById("btnBlockUser").style.display = (!isAi && !isGrp && !isAnon) ? "flex" : "none";
-      document.getElementById("anonBanner").classList.toggle("open", isAnon);
+      document.getElementById("btnVoiceCall").style.display = isAi ? "none" : "flex";
+      document.getElementById("btnVideoCall").style.display = isAi ? "none" : "flex";
+      document.getElementById("btnBlockUser").style.display = isAi ? "none" : "flex";
 
       if (isAi) {
         renderAvatarEl(document.getElementById("activeAvatar"), "✦");
         document.getElementById("activeName").textContent = "NOIRÉ AI";
         document.getElementById("activeStatus").textContent = "● Online — Selalu fast respon";
-      } else if (isAnon) {
-        renderAvatarEl(document.getElementById("activeAvatar"), "🎭");
-        document.getElementById("activeName").textContent = "Anonymous Chat";
-        updateAnonUI();
-      } else if (isGrp) {
-        renderAvatarEl(document.getElementById("activeAvatar"), "👥");
-        document.getElementById("activeName").textContent = groups[id].name;
-        document.getElementById("activeStatus").textContent = groups[id].members.length + " anggota";
       } else {
         const c = contacts[id] || { username: id, avatar: "👤" };
         renderAvatarEl(document.getElementById("activeAvatar"), c.avatar);
@@ -1643,30 +931,21 @@
       const box = document.getElementById("messagesContainer");
       box.innerHTML = "";
       const msgs = chatHistory[activeChatId] || [];
-      const isGrp = Boolean(groups[activeChatId]);
       msgs.forEach(function (m) {
         const div = document.createElement("div");
-        if (m.type === "system") {
-          div.className = "msg system-msg";
-          div.textContent = m.text;
-          box.appendChild(div);
-          return;
-        }
         div.className = "msg " + m.sender + (m.type === "sticker" ? " sticker-msg" : "");
-        const senderTag = (isGrp && m.sender === "them" && m.senderName) ? '<div class="msg-sender-name">' + escapeHtml(m.senderName) + '</div>' : '';
-
         if (m.type === "sticker") {
-          div.innerHTML = senderTag + '<img src="' + m.dataUrl + '" /><div class="msg-time">' + m.time + '</div>';
+          div.innerHTML = '<img src="' + m.dataUrl + '" /><div class="msg-time">' + m.time + '</div>';
         } else if (m.type === "image") {
-          div.innerHTML = senderTag + '<img class="chat-photo" src="' + m.dataUrl + '" /><div class="msg-time">' + m.time + '</div>';
+          div.innerHTML = '<img class="chat-photo" src="' + m.dataUrl + '" /><div class="msg-time">' + m.time + '</div>';
         } else if (m.type === "video") {
-          div.innerHTML = senderTag + '<video class="chat-video" src="' + m.dataUrl + '" controls></video><div class="msg-time">' + m.time + '</div>';
+          div.innerHTML = '<video class="chat-video" src="' + m.dataUrl + '" controls></video><div class="msg-time">' + m.time + '</div>';
         } else if (m.type === "audio") {
-          div.innerHTML = senderTag + '<audio class="chat-audio" src="' + m.dataUrl + '" controls></audio><div class="msg-time">' + m.time + '</div>';
+          div.innerHTML = '<audio class="chat-audio" src="' + m.dataUrl + '" controls></audio><div class="msg-time">' + m.time + '</div>';
         } else if (m.type === "file") {
-          div.innerHTML = senderTag + '<a class="file-card" href="' + m.dataUrl + '" download="' + escapeHtml(m.fileName || "file") + '"><span>📄</span><span>' + escapeHtml(m.fileName || "Download File") + '</span></a><div class="msg-time">' + m.time + '</div>';
+          div.innerHTML = '<a class="file-card" href="' + m.dataUrl + '" download="' + escapeHtml(m.fileName || "file") + '"><span>📄</span><span>' + escapeHtml(m.fileName || "Download File") + '</span></a><div class="msg-time">' + m.time + '</div>';
         } else {
-          div.innerHTML = senderTag + '<div>' + escapeHtml(m.text).replace(/\n/g, "<br>") + '</div><div class="msg-time">' + m.time + '</div>';
+          div.innerHTML = '<div>' + escapeHtml(m.text).replace(/\n/g, "<br>") + '</div><div class="msg-time">' + m.time + '</div>';
         }
         box.appendChild(div);
       });
@@ -1676,7 +955,7 @@
     function pushMessage(chatId, msgObj) {
       if (!chatHistory[chatId]) chatHistory[chatId] = [];
       chatHistory[chatId].push(msgObj);
-      if (chatId !== ANON_ID) safeSaveStorage("noireHistory", JSON.stringify(chatHistory));
+      safeSaveStorage("noireHistory", JSON.stringify(chatHistory));
       if (activeChatId === chatId) renderMessages();
       renderChatList();
     }
@@ -1690,9 +969,6 @@
       const input = document.getElementById("messageInput");
       const text = input.value.trim();
       if (!text) return;
-      if (activeChatId === ANON_ID && anonState !== "connected") {
-        return alert('Klik "Cari Partner" dulu di atas untuk mulai Anonymous Chat!');
-      }
       input.value = "";
       const time = getTimeNow();
       pushMessage(activeChatId, { sender: "me", type: "chat", text: text, time: time });
@@ -1700,7 +976,7 @@
       if (activeChatId === AI_ID) {
         await askGeminiAI(text);
       } else {
-        dispatchMessagePayload(activeChatId, { type: "chat", text: text, time: time });
+        sendToPeer(activeChatId, { type: "chat", text: text, time: time });
       }
     }
 
@@ -1708,7 +984,9 @@
       const file = e.target.files[0];
       e.target.value = "";
       if (!file) return;
-      if (file.size > 5 * 1024 * 1024) return alert("Ukuran file maksimal 5 MB ya!");
+      if (file.size > 5 * 1024 * 1024) {
+        return alert("Ukuran file maksimal 5 MB ya biar cepat terkirim!");
+      }
       const reader = new FileReader();
       reader.onload = function (ev) {
         const dataUrl = ev.target.result;
@@ -1720,7 +998,7 @@
         const time = getTimeNow();
         const payload = { type: msgType, dataUrl: dataUrl, fileName: file.name, time: time };
         pushMessage(activeChatId, Object.assign({ sender: "me" }, payload));
-        dispatchMessagePayload(activeChatId, payload);
+        if (activeChatId !== AI_ID) sendToPeer(activeChatId, payload);
       };
       reader.readAsDataURL(file);
     }
@@ -1746,7 +1024,7 @@
             const time = getTimeNow();
             const payload = { type: "audio", dataUrl: reader.result, time: time };
             pushMessage(activeChatId, Object.assign({ sender: "me" }, payload));
-            dispatchMessagePayload(activeChatId, payload);
+            if (activeChatId !== AI_ID) sendToPeer(activeChatId, payload);
           };
           reader.readAsDataURL(blob);
         };
@@ -1795,13 +1073,16 @@
     function clearCurrentChat() {
       if (!confirm("Hapus semua riwayat chat di sini?")) return;
       chatHistory[activeChatId] = [];
-      if (activeChatId !== ANON_ID) safeSaveStorage("noireHistory", JSON.stringify(chatHistory));
+      safeSaveStorage("noireHistory", JSON.stringify(chatHistory));
       renderMessages();
       renderChatList();
     }
 
     /* ================= SPOTIFY MINI PLAYER ================= */
-    function toggleSpotify() { document.getElementById("spotifyBox").classList.toggle("open"); }
+    function toggleSpotify() {
+      document.getElementById("spotifyBox").classList.toggle("open");
+    }
+
     function loadSpotify() {
       const url = document.getElementById("spotifyUrlInput").value.trim();
       const match = url.match(/spotify\.com\/(track|playlist|album)\/([a-zA-Z0-9]+)/);
@@ -1836,7 +1117,10 @@
       renderStickerGrid();
     }
 
-    function toggleStickerDrawer() { document.getElementById("stickerDrawer").classList.toggle("open"); }
+    function toggleStickerDrawer() {
+      document.getElementById("stickerDrawer").classList.toggle("open");
+    }
+
     function renderStickerGrid() {
       const grid = document.getElementById("stickerGrid");
       grid.innerHTML = "";
@@ -1853,7 +1137,7 @@
       document.getElementById("stickerDrawer").classList.remove("open");
       const time = getTimeNow();
       pushMessage(activeChatId, { sender: "me", type: "sticker", dataUrl: dataUrl, time: time });
-      dispatchMessagePayload(activeChatId, { type: "sticker", dataUrl: dataUrl, time: time });
+      if (activeChatId !== AI_ID) sendToPeer(activeChatId, { type: "sticker", dataUrl: dataUrl, time: time });
     }
 
     function openStickerMaker() {
@@ -1883,6 +1167,7 @@
       ctx.clearRect(0, 0, c.width, c.height);
       ctx.fillStyle = document.getElementById("stickerBgColor").value;
       ctx.beginPath(); ctx.roundRect(8, 8, 224, 224, 30); ctx.fill();
+
       if (stickerUploadedImg) {
         ctx.save();
         ctx.beginPath(); ctx.roundRect(8, 8, 224, 224, 30); ctx.clip();
@@ -1910,7 +1195,7 @@
       toggleStickerDrawer();
     }
 
-    /* ================= SETTINGS ================= */
+    /* ================= SETTINGS (PROFIL, BLOKIR, AI) ================= */
     function openSettings(tabName) {
       tempAvatarData = myProfile.avatar;
       document.getElementById("editUsernameInput").value = myProfile.username;
@@ -1957,25 +1242,15 @@
       myProfile.avatar = tempAvatarData || myProfile.avatar;
       safeSaveStorage("noireUserProfile", JSON.stringify(myProfile));
       updateMyProfileUI();
-      renderStories();
       renderNotes();
-      Object.keys(dataConnections).forEach(function (pid) {
-        const conn = dataConnections[pid];
-        if (conn && conn.open) {
-          conn.send({
-            type: "hello",
-            username: myProfile.username,
-            avatar: myProfile.avatar,
-            note: canPeerSee(myNote, pid) ? myNote : null,
-            story: canPeerSee(myStory, pid) ? myStory : null
-          });
-        }
+      Object.values(dataConnections).forEach(function (conn) {
+        if (conn && conn.open) conn.send({ type: "hello", username: myProfile.username, avatar: myProfile.avatar, note: myNote, noteAudio: myNoteAudio });
       });
       closeModal("settingsModal");
     }
 
     function blockActiveUser() {
-      if (activeChatId === AI_ID || activeChatId === ANON_ID || groups[activeChatId]) return;
+      if (activeChatId === AI_ID) return;
       if (!confirm("Blokir " + (contacts[activeChatId]?.username || activeChatId) + "?")) return;
       if (!blockedIds.includes(activeChatId)) {
         blockedIds.push(activeChatId);
@@ -1983,7 +1258,6 @@
       }
       if (dataConnections[activeChatId]) dataConnections[activeChatId].close();
       openChat(AI_ID);
-      renderStories();
       renderNotes();
       renderChatList();
     }
@@ -2008,7 +1282,6 @@
       safeSaveStorage("noireBlocked", JSON.stringify(blockedIds));
       renderBlockedList();
       renderChatList();
-      renderStories();
       renderNotes();
     }
 
@@ -2024,7 +1297,7 @@
 
     /* ================= CALLING ================= */
     async function startCall(isVideo) {
-      if (activeChatId === AI_ID || activeChatId === ANON_ID || groups[activeChatId]) return;
+      if (activeChatId === AI_ID) return;
       try {
         localStream = await navigator.mediaDevices.getUserMedia({ video: isVideo, audio: true });
         showCallUI("Memanggil " + (contacts[activeChatId]?.username || activeChatId) + "...");
