@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NOIRÉ — Chat, Call, Music & AI</title>
+  <title>NOIRÉ — Chat, Story, Group, Game & AI</title>
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <style>
     :root {
@@ -74,6 +74,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
     body { background: var(--bg-main); color: var(--text-main); height: 100vh; overflow: hidden; display: flex; }
 
+    /* Login Overlay */
     #loginOverlay {
       position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 999;
       display: flex; align-items: center; justify-content: center; backdrop-filter: blur(8px);
@@ -85,36 +86,37 @@
     .login-box h1 { letter-spacing: 5px; color: var(--accent); margin-bottom: 8px; }
     .login-box p { color: var(--text-muted); font-size: 13px; margin-bottom: 22px; }
     .input-field {
-      width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
+      width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--border);
       background: var(--bg-card); color: var(--text-main); outline: none; font-size: 14px; margin-bottom: 12px;
     }
     .btn-primary {
-      background: var(--accent); color: var(--accent-text); border: none; padding: 11px 18px;
-      border-radius: 12px; font-weight: 600; cursor: pointer; font-size: 14px; transition: 0.2s;
+      background: var(--accent); color: var(--accent-text); border: none; padding: 10px 16px;
+      border-radius: 12px; font-weight: 600; cursor: pointer; font-size: 13px; transition: 0.2s;
     }
     .btn-primary:hover { opacity: 0.9; }
     .btn-secondary {
       background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border);
-      padding: 10px 16px; border-radius: 12px; cursor: pointer; font-size: 13px;
+      padding: 9px 14px; border-radius: 12px; cursor: pointer; font-size: 13px;
     }
     .btn-danger {
       background: var(--danger); color: #fff; border: none; padding: 8px 14px;
       border-radius: 10px; cursor: pointer; font-size: 12px; font-weight: 600;
     }
 
+    /* Layout */
     .app-container { display: flex; width: 100%; height: 100vh; }
     .sidebar {
-      width: 340px; background: var(--bg-sidebar); border-right: 1px solid var(--border);
+      width: 350px; background: var(--bg-sidebar); border-right: 1px solid var(--border);
       display: flex; flex-direction: column; flex-shrink: 0;
     }
     .sidebar-header {
-      padding: 16px 18px; display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 16px; display: flex; align-items: center; justify-content: space-between;
       border-bottom: 1px solid var(--border);
     }
-    .brand { font-size: 20px; font-weight: 800; letter-spacing: 4px; color: var(--accent); }
-    .header-actions { display: flex; gap: 8px; }
+    .brand { font-size: 19px; font-weight: 800; letter-spacing: 4px; color: var(--accent); }
+    .header-actions { display: flex; gap: 6px; }
     .icon-btn {
-      width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border);
+      width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border);
       background: var(--bg-card); color: var(--text-main); cursor: pointer;
       display: flex; align-items: center; justify-content: center; font-size: 15px; transition: 0.2s;
       flex-shrink: 0;
@@ -123,9 +125,10 @@
     .icon-btn.recording { background: var(--danger); color: #fff; border-color: var(--danger); animation: pulse 1s infinite; }
     @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.08); } 100% { transform: scale(1); } }
 
+    /* Profile Card */
     .profile-bar {
-      padding: 12px 16px; display: flex; align-items: center; justify-content: space-between;
-      background: var(--bg-card); margin: 10px 14px 6px; border-radius: 14px; gap: 10px;
+      padding: 10px 14px; display: flex; align-items: center; justify-content: space-between;
+      background: var(--bg-card); margin: 10px 12px 6px; border-radius: 14px; gap: 8px;
     }
     .profile-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .avatar {
@@ -134,34 +137,41 @@
       flex-shrink: 0; overflow: hidden; object-fit: cover;
     }
     .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .avatar.story-ring {
+      border: 2.5px solid #ff2e63; padding: 2px; background: var(--bg-sidebar);
+      box-shadow: 0 0 8px rgba(255, 46, 99, 0.5);
+    }
     .profile-info { min-width: 0; }
     .profile-name { font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .profile-id { font-size: 11px; color: var(--accent); font-family: monospace; }
     .copy-id-btn {
       background: var(--bg-hover); color: var(--text-main); border: 1px solid var(--border);
-      padding: 6px 10px; border-radius: 8px; font-size: 11px; cursor: pointer; font-weight: 600;
+      padding: 5px 9px; border-radius: 8px; font-size: 11px; cursor: pointer; font-weight: 600;
     }
 
-    .notes-section { padding: 8px 14px; border-bottom: 1px solid var(--border); }
-    .notes-title { font-size: 11px; color: var(--text-muted); margin-bottom: 8px; font-weight: 600; letter-spacing: 0.5px; }
-    .notes-list { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 4px; }
-    .notes-list::-webkit-scrollbar { height: 4px; }
-    .notes-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+    /* Stories & Notes Bar */
+    .strip-section { padding: 8px 12px; border-bottom: 1px solid var(--border); }
+    .strip-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .strip-title { font-size: 10px; color: var(--text-muted); font-weight: 700; letter-spacing: 0.8px; }
+    .strip-list { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; }
+    .strip-list::-webkit-scrollbar { height: 4px; }
+    .strip-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
     .note-item {
-      display: flex; flex-direction: column; align-items: center; width: 72px; flex-shrink: 0; cursor: pointer; position: relative;
+      display: flex; flex-direction: column; align-items: center; width: 68px; flex-shrink: 0; cursor: pointer; position: relative;
     }
     .note-bubble {
       background: var(--bg-card); border: 1px solid var(--border); color: var(--text-main);
-      font-size: 10px; padding: 4px 7px; border-radius: 10px; max-width: 72px;
+      font-size: 10px; padding: 3px 6px; border-radius: 10px; max-width: 68px;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 4px;
-      text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      text-align: center;
     }
     .note-bubble.voice-note { border-color: var(--accent); color: var(--accent); font-weight: 600; }
-    .note-name { font-size: 11px; color: var(--text-muted); margin-top: 4px; max-width: 68px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .note-name { font-size: 11px; color: var(--text-muted); margin-top: 3px; max-width: 66px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+    /* Chat List */
     .chat-list { flex: 1; overflow-y: auto; padding: 8px 10px; }
     .chat-item {
-      display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 14px;
+      display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px;
       cursor: pointer; transition: 0.15s; margin-bottom: 4px;
     }
     .chat-item:hover, .chat-item.active { background: var(--bg-hover); }
@@ -169,11 +179,13 @@
     .chat-name-row { display: flex; justify-content: space-between; align-items: center; }
     .chat-name { font-weight: 600; font-size: 14px; }
     .badge-ai { background: var(--accent); color: var(--accent-text); font-size: 10px; padding: 2px 6px; border-radius: 6px; font-weight: 700; }
-    .chat-preview { font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+    .badge-grp { background: #6c5ce7; color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 6px; font-weight: 700; }
+    .chat-preview { font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; min-height: 15px; }
 
+    /* Spotify Mini Player */
     .spotify-box {
-      margin: 8px 12px; background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 10px; display: none; flex-direction: column; gap: 8px;
+      margin: 6px 12px; background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 8px; display: none; flex-direction: column; gap: 6px;
     }
     .spotify-box.open { display: flex; }
     .spotify-top { display: flex; gap: 6px; }
@@ -187,6 +199,7 @@
     }
     #spotifyFrame { width: 100%; height: 80px; border-radius: 10px; border: none; }
 
+    /* Theme Bar */
     .theme-bar {
       padding: 10px 16px; border-top: 1px solid var(--border); display: flex;
       align-items: center; justify-content: space-between; font-size: 12px; color: var(--text-muted);
@@ -199,6 +212,7 @@
     .dot-ig { background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045); }
     .dot-light { background: #ffffff; border-color: #999; }
 
+    /* Main Chat Area */
     .chat-area { flex: 1; display: flex; flex-direction: column; background: var(--bg-main); position: relative; }
     .chat-header {
       padding: 14px 20px; border-bottom: 1px solid var(--border); background: var(--bg-sidebar);
@@ -213,6 +227,7 @@
     }
     .msg.me { align-self: flex-end; background: var(--bubble-me); color: var(--bubble-me-text); border-bottom-right-radius: 4px; }
     .msg.them { align-self: flex-start; background: var(--bubble-them); color: var(--bubble-them-text); border-bottom-left-radius: 4px; }
+    .msg-sender-name { font-size: 11px; font-weight: 700; color: var(--accent); margin-bottom: 3px; }
     .msg.sticker-msg { background: transparent !important; padding: 2px; }
     .msg.sticker-msg img { width: 150px; height: 150px; object-fit: contain; border-radius: 12px; }
     .msg img.chat-photo { max-width: 260px; max-height: 260px; border-radius: 10px; display: block; margin-bottom: 4px; }
@@ -224,16 +239,17 @@
     }
     .msg-time { font-size: 10px; opacity: 0.65; margin-top: 4px; text-align: right; }
 
+    /* Input & Sticker Drawer */
     .input-bar {
-      padding: 14px 18px; border-top: 1px solid var(--border); background: var(--bg-sidebar);
+      padding: 12px 16px; border-top: 1px solid var(--border); background: var(--bg-sidebar);
       display: flex; gap: 8px; align-items: center;
     }
     .input-bar input[type="text"] {
-      flex: 1; padding: 12px 16px; border-radius: 24px; border: 1px solid var(--border);
+      flex: 1; padding: 11px 16px; border-radius: 24px; border: 1px solid var(--border);
       background: var(--bg-card); color: var(--text-main); outline: none; font-size: 14px;
     }
     .sticker-drawer {
-      position: absolute; bottom: 72px; left: 18px; width: 320px; max-height: 280px;
+      position: absolute; bottom: 68px; left: 16px; width: 320px; max-height: 280px;
       background: var(--bg-sidebar); border: 1px solid var(--border); border-radius: 16px;
       padding: 12px; display: none; flex-direction: column; gap: 10px; z-index: 50;
       box-shadow: 0 10px 30px rgba(0,0,0,0.45);
@@ -246,8 +262,9 @@
     }
     .sticker-thumb:hover { transform: scale(1.08); background: var(--bg-hover); }
 
+    /* Modals */
     .modal-bg {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 200;
+      position: fixed; inset: 0; background: rgba(0,0,0,0.78); z-index: 200;
       display: none; align-items: center; justify-content: center; backdrop-filter: blur(4px);
     }
     .modal-bg.open { display: flex; }
@@ -271,11 +288,32 @@
       border: 2px solid transparent;
     }
     .preset-opt:hover { border-color: var(--accent); }
-    .blocked-row {
+    .blocked-row, .check-row {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 8px 12px; background: var(--bg-card); border-radius: 10px; margin-bottom: 8px; font-size: 13px;
+      padding: 8px 12px; background: var(--bg-card); border-radius: 10px; margin-bottom: 6px; font-size: 13px;
     }
+    .privacy-list { max-height: 120px; overflow-y: auto; margin-bottom: 12px; display: none; }
+    .privacy-list.open { display: block; }
 
+    /* Story Viewer */
+    .story-media { width: 100%; max-height: 360px; object-fit: contain; border-radius: 12px; background: #000; margin-bottom: 10px; }
+
+    /* Game Board */
+    .ttt-board { display: grid; grid-template-columns: repeat(3, 80px); gap: 8px; justify-content: center; margin: 14px 0; }
+    .ttt-cell {
+      width: 80px; height: 80px; border-radius: 14px; background: var(--bg-card); border: 1px solid var(--border);
+      font-size: 32px; font-weight: 800; color: var(--accent); cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .ttt-cell:hover { background: var(--bg-hover); }
+    .rps-btns { display: flex; justify-content: center; gap: 14px; margin: 18px 0; }
+    .rps-btn {
+      font-size: 36px; padding: 14px 18px; border-radius: 16px; background: var(--bg-card);
+      border: 1px solid var(--border); cursor: pointer; transition: 0.15s;
+    }
+    .rps-btn:hover { transform: scale(1.1); border-color: var(--accent); }
+
+    /* Call Overlay */
     #callOverlay {
       position: fixed; inset: 0; background: rgba(10,10,14,0.95); z-index: 300;
       display: none; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
@@ -292,21 +330,24 @@
 </head>
 <body>
 
+  <!-- Login -->
   <div id="loginOverlay">
     <div class="login-box">
       <h1>NOIRÉ</h1>
-      <p>Chat privat tanpa nomor HP & email. Bebas musik, stiker hype, voice note, dan AI.</p>
+      <p>Chat privat tanpa nomor HP & email. Story, Notes, Grup, Mabar, Musik & AI.</p>
       <input type="text" id="loginUsername" class="input-field" placeholder="Masukkan username kamu..." maxlength="20" />
       <button class="btn-primary" style="width:100%" onclick="initAccount()">Masuk & Buat ID</button>
     </div>
   </div>
 
+  <!-- Main App -->
   <div class="app-container">
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
         <div class="brand">NOIRÉ</div>
         <div class="header-actions">
           <button class="icon-btn" onclick="openModal('addFriendModal')" title="Tambah Teman">+</button>
+          <button class="icon-btn" onclick="openCreateGroupModal()" title="Buat Grup Baru">👥</button>
           <button class="icon-btn" onclick="toggleSpotify()" title="Spotify Mini-Player">🎵</button>
           <button class="icon-btn" onclick="openSettings()" title="Pengaturan">⚙️</button>
         </div>
@@ -320,19 +361,31 @@
             <div class="profile-id" id="myIdDisplay">ID: ...</div>
           </div>
         </div>
-        <div style="display:flex; gap:6px; flex-shrink:0;">
+        <div style="display:flex; gap:5px; flex-shrink:0;">
           <button class="copy-id-btn" onclick="openSettings('profil')" title="Edit Profil">✏️</button>
           <button class="copy-id-btn" onclick="copyMyId()">Salin ID</button>
         </div>
       </div>
 
-      <div class="notes-section">
-        <div class="notes-title">NOTES</div>
-        <div class="notes-list" id="notesList"></div>
+      <!-- Story ala IG -->
+      <div class="strip-section">
+        <div class="strip-header">
+          <span class="strip-title">STORY</span>
+          <button class="copy-id-btn" style="padding:2px 7px; font-size:10px;" onclick="openStoryUploadModal()">+ Story</button>
+        </div>
+        <div class="strip-list" id="storiesList"></div>
       </div>
 
+      <!-- Notes ala IG -->
+      <div class="strip-section">
+        <div class="strip-header"><span class="strip-title">NOTES</span></div>
+        <div class="strip-list" id="notesList"></div>
+      </div>
+
+      <!-- Chat List -->
       <div class="chat-list" id="chatList"></div>
 
+      <!-- Spotify Mini Player -->
       <div class="spotify-box" id="spotifyBox">
         <div class="spotify-top">
           <input type="text" id="spotifyUrlInput" placeholder="Tempel link lagu/playlist Spotify..." />
@@ -341,6 +394,7 @@
         <iframe id="spotifyFrame" src="https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
       </div>
 
+      <!-- Theme Switcher -->
       <div class="theme-bar">
         <span>Tema</span>
         <div class="theme-dots">
@@ -352,6 +406,7 @@
       </div>
     </aside>
 
+    <!-- Chat Area -->
     <main class="chat-area">
       <div class="chat-header">
         <div class="chat-header-left">
@@ -371,6 +426,7 @@
 
       <div class="messages" id="messagesContainer"></div>
 
+      <!-- Sticker Drawer -->
       <div class="sticker-drawer" id="stickerDrawer">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <strong style="font-size:13px;">Stiker Hype</strong>
@@ -385,17 +441,18 @@
         <button class="icon-btn" onclick="toggleStickerDrawer()" title="Stiker Hype">✨</button>
         <button class="icon-btn" onclick="document.getElementById('chatFileInput').click()" title="Kirim Foto, Video, atau File">📎</button>
         <button class="icon-btn" id="btnChatVoice" onclick="toggleChatVoiceRecord()" title="Rekam Voice Note">🎤</button>
+        <button class="icon-btn" onclick="openGameModal()" title="Mabar Game di Chat">🎮</button>
         <input type="text" id="messageInput" placeholder="Ketik pesan..." onkeypress="if(event.key==='Enter') sendMessage()" />
         <button class="btn-primary" onclick="sendMessage()">Kirim</button>
       </div>
     </main>
   </div>
 
+  <!-- Modal Tambah Teman -->
   <div class="modal-bg" id="addFriendModal">
     <div class="modal">
       <h3>Tambah Teman</h3>
-      <input type="text" id="friendIdInput" class="input-field" placeholder="Masukkan Nomor ID teman (misal: NOIRE-123456)" />
-      <p style="font-size:11px; color:var(--text-muted); margin-bottom:12px;">⚠️ Temanmu HARUS sedang membuka aplikasi NOIRÉ agar bisa terhubung.</p>
+      <input type="text" id="friendIdInput" class="input-field" placeholder="Masukkan Nomor ID teman (misal: NOIRE-1234)" />
       <div style="display:flex; justify-content:flex-end; gap:8px;">
         <button class="btn-secondary" onclick="closeModal('addFriendModal')">Batal</button>
         <button class="btn-primary" onclick="addFriend()">Tambah & Chat</button>
@@ -403,13 +460,76 @@
     </div>
   </div>
 
+  <!-- Modal Buat Grup -->
+  <div class="modal-bg" id="createGroupModal">
+    <div class="modal">
+      <h3>Buat Grup Baru 👥</h3>
+      <input type="text" id="groupNameInput" class="input-field" placeholder="Nama Grup (misal: Tongkrongan Malam)" maxlength="25" />
+      <label style="font-size:12px; color:var(--text-muted); display:block; margin-bottom:6px;">Pilih Anggota Grup:</label>
+      <div id="groupMembersList" style="max-height:160px; overflow-y:auto; margin-bottom:14px;"></div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn-secondary" onclick="closeModal('createGroupModal')">Batal</button>
+        <button class="btn-primary" onclick="createGroup()">Buat Grup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Upload Story -->
+  <div class="modal-bg" id="storyUploadModal">
+    <div class="modal">
+      <h3>Buat Story ala IG 📸</h3>
+      <label style="font-size:12px; color:var(--text-muted); display:block; margin-bottom:6px;">Pilih Foto atau Video (maks 5 MB):</label>
+      <input type="file" id="storyFileInput" accept="image/*,video/*" class="input-field" onchange="handleStoryFile(event)" />
+      <input type="text" id="storyCaptionInput" class="input-field" placeholder="Tambahkan caption (opsional)..." maxlength="80" />
+
+      <label style="font-size:12px; color:var(--text-muted); display:block; margin-bottom:6px;">Tampil selama:</label>
+      <select id="storyDuration" class="input-field">
+        <option value="1">1 Jam</option>
+        <option value="12">12 Jam</option>
+        <option value="24" selected>24 Jam</option>
+      </select>
+
+      <label style="font-size:12px; color:var(--text-muted); display:block; margin-bottom:6px;">Privasi Story:</label>
+      <select id="storyPrivacyMode" class="input-field" onchange="togglePrivacyList('storyPrivacyList', this.value)">
+        <option value="public">Publik (Semua Teman)</option>
+        <option value="custom">Pilih Teman Tertentu</option>
+      </select>
+      <div id="storyPrivacyList" class="privacy-list"></div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <button class="btn-danger" id="btnDeleteStory" onclick="deleteMyStory()" style="display:none;">Hapus Story</button>
+        <div style="display:flex; gap:8px; margin-left:auto;">
+          <button class="btn-secondary" onclick="closeModal('storyUploadModal')">Batal</button>
+          <button class="btn-primary" onclick="saveMyStory()">Upload Story</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Lihat Story -->
+  <div class="modal-bg" id="storyViewerModal">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 id="viewerStoryName" style="margin:0;">Story</h3>
+        <span id="viewerStoryBadge" style="font-size:11px; color:var(--text-muted);"></span>
+      </div>
+      <div id="viewerStoryMedia"></div>
+      <p id="viewerStoryCaption" style="font-size:14px; margin-bottom:14px; text-align:center;"></p>
+      <div style="display:flex; justify-content:space-between;">
+        <button class="btn-danger" id="btnViewerDeleteMyStory" style="display:none;" onclick="deleteMyStory(); closeModal('storyViewerModal');">Hapus Story</button>
+        <button class="btn-secondary" style="margin-left:auto;" onclick="closeModal('storyViewerModal')">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Note (Teks, Voice Note & Privasi) -->
   <div class="modal-bg" id="noteModal">
     <div class="modal">
       <h3>Update Note Kamu</h3>
       <input type="text" id="myNoteInput" class="input-field" placeholder="Tulis note singkat (maks 40 huruf)..." maxlength="40" />
 
       <div style="background:var(--bg-card); padding:10px; border-radius:12px; margin-bottom:12px; border:1px solid var(--border);">
-        <div style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">Atau rekam Voice Note untuk Note-mu:</div>
+        <div style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">Atau rekam Voice Note:</div>
         <div style="display:flex; align-items:center; gap:8px;">
           <button class="btn-secondary" id="btnNoteVoice" onclick="toggleNoteVoiceRecord()">🎙️ Rekam Suara</button>
           <span id="noteVoiceStatus" style="font-size:12px; color:var(--accent);"></span>
@@ -423,6 +543,14 @@
         <option value="12">12 Jam</option>
         <option value="24" selected>24 Jam</option>
       </select>
+
+      <label style="font-size:12px; color:var(--text-muted); display:block; margin-bottom:6px;">Privasi Note:</label>
+      <select id="notePrivacyMode" class="input-field" onchange="togglePrivacyList('notePrivacyList', this.value)">
+        <option value="public">Publik (Semua Teman)</option>
+        <option value="custom">Pilih Teman Tertentu</option>
+      </select>
+      <div id="notePrivacyList" class="privacy-list"></div>
+
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <button class="btn-danger" id="btnDeleteNote" onclick="deleteMyNote()" style="display:none;">Hapus Note</button>
         <div style="display:flex; gap:8px; margin-left:auto;">
@@ -433,17 +561,53 @@
     </div>
   </div>
 
+  <!-- Modal Putar Voice Note Teman -->
   <div class="modal-bg" id="playNoteModal">
     <div class="modal">
       <h3 id="playNoteTitle">Voice Note</h3>
       <p id="playNoteText" style="font-size:13px; color:var(--text-muted); margin-bottom:12px;"></p>
       <audio id="playNoteAudio" controls style="width:100%; margin-bottom:14px;"></audio>
-      <div style="display:flex; justify-content:flex-end; gap:8px;">
+      <div style="display:flex; justify-content:flex-end;">
         <button class="btn-secondary" onclick="closeModal('playNoteModal')">Tutup</button>
       </div>
     </div>
   </div>
 
+  <!-- Modal Mabar Game -->
+  <div class="modal-bg" id="gameModal">
+    <div class="modal">
+      <h3>Mabar Game 🎮</h3>
+      <div class="tabs">
+        <button class="tab-btn active" id="gameTab-ttt" onclick="switchGameTab('ttt')">Tic-Tac-Toe</button>
+        <button class="tab-btn" id="gameTab-rps" onclick="switchGameTab('rps')">Suit (Batu Gunting Kertas)</button>
+      </div>
+
+      <!-- Tic-Tac-Toe -->
+      <div class="tab-panel active" id="gamePanel-ttt">
+        <p id="tttStatus" style="text-align:center; font-size:13px; color:var(--text-muted);">Giliran: X</p>
+        <div class="ttt-board" id="tttBoard"></div>
+        <div style="display:flex; justify-content:center; gap:8px;">
+          <button class="btn-secondary" onclick="resetTTT(true)">Reset Papan</button>
+          <button class="btn-secondary" onclick="closeModal('gameModal')">Tutup</button>
+        </div>
+      </div>
+
+      <!-- Suit -->
+      <div class="tab-panel" id="gamePanel-rps">
+        <p id="rpsStatus" style="text-align:center; font-size:13px; color:var(--text-muted);">Pilih gerakanmu!</p>
+        <div class="rps-btns">
+          <button class="rps-btn" onclick="playRPS('✊')">✊</button>
+          <button class="rps-btn" onclick="playRPS('✌️')">✌️</button>
+          <button class="rps-btn" onclick="playRPS('✋')">✋</button>
+        </div>
+        <div style="display:flex; justify-content:center;">
+          <button class="btn-secondary" onclick="closeModal('gameModal')">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Setting (Profil, Blokir, AI) -->
   <div class="modal-bg" id="settingsModal">
     <div class="modal">
       <h3>Pengaturan NOIRÉ</h3>
@@ -497,6 +661,7 @@
     </div>
   </div>
 
+  <!-- Modal Sticker Maker -->
   <div class="modal-bg" id="stickerMakerModal">
     <div class="modal">
       <h3>Bikin Stiker Hype ✨</h3>
@@ -516,6 +681,7 @@
     </div>
   </div>
 
+  <!-- Call Overlay -->
   <div id="callOverlay">
     <h2 id="callStatusText">Menghubungkan...</h2>
     <div class="video-grid">
@@ -531,14 +697,16 @@
     let geminiKey = localStorage.getItem("noireGeminiKey") || "";
     let aiPersona = localStorage.getItem("noireAiPersona") || "Kamu adalah NOIRÉ AI, teman ngobrol yang santai, asik, blak-blakan, dan tidak kaku. Pakai bahasa Indonesia sehari-hari yang natural.";
     let contacts = JSON.parse(localStorage.getItem("noireContacts") || "{}");
+    let groups = JSON.parse(localStorage.getItem("noireGroups") || "{}");
     let chatHistory = JSON.parse(localStorage.getItem("noireHistory") || "{}");
     let blockedIds = JSON.parse(localStorage.getItem("noireBlocked") || "[]");
     let customStickers = JSON.parse(localStorage.getItem("noireStickers") || "[]");
 
-    let myNote = localStorage.getItem("noireMyNote") || "";
-    let myNoteAudio = localStorage.getItem("noireMyNoteAudio") || "";
-    let myNoteExpiry = Number(localStorage.getItem("noireMyNoteExpiry") || 0);
+    // Notes & Stories
+    let myNote = JSON.parse(localStorage.getItem("noireMyNoteObj") || "null");
+    let myStory = JSON.parse(localStorage.getItem("noireMyStoryObj") || "null");
     let friendNotes = {};
+    let friendStories = {};
 
     let activeChatId = AI_ID;
     let peer = null;
@@ -547,12 +715,20 @@
     let localStream = null;
     let tempAvatarData = null;
     let stickerUploadedImg = null;
+    let tempStoryFile = null;
 
+    // Voice Recorder states
     let chatRecorder = null;
     let chatAudioChunks = [];
     let noteRecorder = null;
     let noteAudioChunks = [];
     let tempNoteAudioData = "";
+
+    // Game states
+    let tttState = Array(9).fill("");
+    let tttTurn = "X";
+    let myRpsMove = "";
+    let oppRpsMove = "";
 
     const savedTheme = localStorage.getItem("noireTheme") || "";
     if (savedTheme) document.body.className = savedTheme;
@@ -569,7 +745,7 @@
     function initAccount() {
       const name = document.getElementById("loginUsername").value.trim();
       if (!name) return alert("Isi username dulu ya!");
-      const randomNum = Math.floor(100000 + Math.random() * 900000);
+      const randomNum = Math.floor(1000 + Math.random() * 9000);
       myProfile = { id: "NOIRE-" + randomNum, username: name.slice(0, 20), avatar: name[0].toUpperCase() };
       safeSaveStorage("noireUserProfile", JSON.stringify(myProfile));
       document.getElementById("loginOverlay").style.display = "none";
@@ -579,6 +755,7 @@
     function bootApp() {
       updateMyProfileUI();
       initDefaultStickers();
+      renderStories();
       renderNotes();
       renderChatList();
       openChat(AI_ID);
@@ -595,7 +772,7 @@
       if (avatarVal && avatarVal.startsWith("data:image")) {
         el.innerHTML = '<img src="' + avatarVal + '" />';
       } else {
-        el.textContent = avatarVal || "?";
+        el.textContent = avatarVal || "👤";
       }
     }
 
@@ -609,38 +786,46 @@
       safeSaveStorage("noireTheme", themeClass);
     }
 
+    /* ================= PRIVACY HELPER ================= */
+    function populatePrivacyCheckboxes(containerId, selectedArr) {
+      const box = document.getElementById(containerId);
+      const list = Object.values(contacts).filter(function (c) { return !blockedIds.includes(c.id); });
+      if (list.length === 0) {
+        box.innerHTML = '<p style="font-size:12px; color:var(--text-muted); padding:6px;">Belum ada teman yang ditambahkan.</p>';
+        return;
+      }
+      box.innerHTML = "";
+      list.forEach(function (c) {
+        const checked = selectedArr && selectedArr.includes(c.id) ? "checked" : "";
+        const row = document.createElement("label");
+        row.className = "check-row";
+        row.innerHTML = '<span>' + escapeHtml(c.username) + ' (' + c.id + ')</span><input type="checkbox" value="' + c.id + '" ' + checked + ' />';
+        box.appendChild(row);
+      });
+    }
+
+    function togglePrivacyList(containerId, mode) {
+      document.getElementById(containerId).classList.toggle("open", mode === "custom");
+    }
+
+    function getSelectedPrivacyIds(containerId) {
+      const inputs = document.querySelectorAll("#" + containerId + " input[type='checkbox']:checked");
+      return Array.from(inputs).map(function (i) { return i.value; });
+    }
+
+    function canPeerSee(obj, peerId) {
+      if (!obj) return false;
+      if (obj.privacy === "public") return true;
+      return Array.isArray(obj.allowed) && obj.allowed.includes(peerId);
+    }
+
+    /* ================= PEERJS ================= */
     function initPeer() {
       peer = new Peer(myProfile.id);
-
-      peer.on("error", function (err) {
-        console.warn("Peer error:", err.type, err);
-
-        if (err.type === "unavailable-id") {
-          alert("ID kamu bentrok dengan user lain. Membuat ID baru otomatis...");
-          const newNum = Math.floor(100000 + Math.random() * 900000);
-          myProfile.id = "NOIRE-" + newNum;
-          safeSaveStorage("noireUserProfile", JSON.stringify(myProfile));
-          updateMyProfileUI();
-          try { peer.destroy(); } catch (e) {}
-          setTimeout(initPeer, 800);
-          return;
-        }
-
-        if (err.type === "peer-unavailable") {
-          alert("Teman dengan ID itu TIDAK ONLINE atau ID-nya salah.\n\nPastikan:\n• ID teman benar\n• Aplikasi NOIRÉ temanmu sedang terbuka");
-          return;
-        }
-
-        if (err.type === "network" || err.type === "server-error") {
-          alert("Koneksi ke server PeerJS gagal. Cek internet kamu, lalu refresh.");
-        }
-      });
-
       peer.on("connection", function (conn) {
         if (blockedIds.includes(conn.peer)) { conn.close(); return; }
         setupConnection(conn);
       });
-
       peer.on("call", async function (call) {
         if (blockedIds.includes(call.peer)) { call.close(); return; }
         const accept = confirm("Panggilan masuk dari " + (contacts[call.peer]?.username || call.peer) + ". Terima?");
@@ -663,34 +848,55 @@
 
     function setupConnection(conn) {
       dataConnections[conn.peer] = conn;
-
       conn.on("open", function () {
-        checkMyNoteExpiry();
-        conn.send({ type: "hello", username: myProfile.username, avatar: myProfile.avatar, note: myNote, noteAudio: myNoteAudio });
+        checkExpiries();
+        conn.send({
+          type: "hello",
+          username: myProfile.username,
+          avatar: myProfile.avatar,
+          note: canPeerSee(myNote, conn.peer) ? myNote : null,
+          story: canPeerSee(myStory, conn.peer) ? myStory : null
+        });
       });
-
       conn.on("data", function (data) {
         if (blockedIds.includes(conn.peer)) return;
 
         if (data.type === "hello") {
           contacts[conn.peer] = { id: conn.peer, username: data.username || conn.peer, avatar: data.avatar || "👤" };
           safeSaveStorage("noireContacts", JSON.stringify(contacts));
-          if (data.note !== undefined || data.noteAudio !== undefined) {
-            friendNotes[conn.peer] = { text: data.note || "", audio: data.noteAudio || "" };
-          }
+          friendNotes[conn.peer] = data.note || null;
+          friendStories[conn.peer] = data.story || null;
+          renderStories();
           renderNotes();
           renderChatList();
           if (activeChatId === conn.peer) openChat(conn.peer);
         } else if (data.type === "note") {
-          friendNotes[conn.peer] = { text: data.note || "", audio: data.noteAudio || "" };
+          friendNotes[conn.peer] = data.note || null;
           renderNotes();
+        } else if (data.type === "story") {
+          friendStories[conn.peer] = data.story || null;
+          renderStories();
+        } else if (data.type === "group_sync") {
+          groups[data.group.id] = data.group;
+          safeSaveStorage("noireGroups", JSON.stringify(groups));
+          renderChatList();
+        } else if (data.type === "game_ttt") {
+          tttState = data.board;
+          tttTurn = data.turn;
+          renderTTT();
+          if (data.chatId === activeChatId) openModal("gameModal");
+        } else if (data.type === "game_rps") {
+          oppRpsMove = data.move;
+          evaluateRPS();
         } else if (["chat", "sticker", "image", "video", "audio", "file"].includes(data.type)) {
-          if (!contacts[conn.peer]) {
+          const targetChat = data.groupId || conn.peer;
+          if (!data.groupId && !contacts[conn.peer]) {
             contacts[conn.peer] = { id: conn.peer, username: conn.peer, avatar: "👤" };
             safeSaveStorage("noireContacts", JSON.stringify(contacts));
           }
-          pushMessage(conn.peer, {
+          pushMessage(targetChat, {
             sender: "them",
+            senderName: data.senderName || contacts[conn.peer]?.username || conn.peer,
             type: data.type,
             text: data.text,
             dataUrl: data.dataUrl,
@@ -699,21 +905,13 @@
           });
         }
       });
-
-      conn.on("error", function (err) {
-        console.warn("Conn error ke " + conn.peer + ":", err);
-      });
-
-      conn.on("close", function () {
-        console.log("Koneksi ke " + conn.peer + " ditutup");
-        delete dataConnections[conn.peer];
-      });
     }
 
-    function sendToPeer(chatId, payload) {
-      let conn = dataConnections[chatId];
+    function sendToPeer(peerId, payload) {
+      if (peerId === myProfile.id) return;
+      let conn = dataConnections[peerId];
       if (!conn || !conn.open) {
-        conn = peer.connect(chatId);
+        conn = peer.connect(peerId);
         setupConnection(conn);
         conn.on("open", function () { conn.send(payload); });
       } else {
@@ -721,91 +919,220 @@
       }
     }
 
+    function dispatchMessagePayload(chatId, payload) {
+      if (groups[chatId]) {
+        const g = groups[chatId];
+        payload.groupId = g.id;
+        payload.senderName = myProfile.username;
+        g.members.forEach(function (mid) {
+          if (mid !== myProfile.id) sendToPeer(mid, payload);
+        });
+      } else if (chatId !== AI_ID) {
+        sendToPeer(chatId, payload);
+      }
+    }
+
     function addFriend() {
       const fid = document.getElementById("friendIdInput").value.trim().toUpperCase();
-      if (!fid) return alert("Isi ID teman dulu!");
-      if (fid === myProfile.id) return alert("Itu ID kamu sendiri 😅");
-      if (blockedIds.includes(fid)) return alert("ID ini ada di daftar blokir kamu. Buka dulu di Pengaturan.");
-
-      closeModal("addFriendModal");
-      document.getElementById("friendIdInput").value = "";
-
+      if (!fid || fid === myProfile.id) return alert("ID tidak valid!");
+      if (blockedIds.includes(fid)) return alert("ID ini ada di daftar blokir kamu. Buka blokir dulu di Pengaturan.");
       if (!contacts[fid]) {
         contacts[fid] = { id: fid, username: fid, avatar: "👤" };
         safeSaveStorage("noireContacts", JSON.stringify(contacts));
       }
-
       const conn = peer.connect(fid);
-      let opened = false;
-
-      const timeout = setTimeout(function () {
-        if (!opened) {
-          try { conn.close(); } catch (e) {}
-          delete dataConnections[fid];
-          delete contacts[fid];
-          safeSaveStorage("noireContacts", JSON.stringify(contacts));
-          renderChatList();
-          alert(
-            "❌ Tidak bisa terhubung ke " + fid + "\n\n" +
-            "Kemungkinan:\n" +
-            "1. ID salah ketik\n" +
-            "2. Aplikasi temanmu sedang TIDAK DIBUKA\n" +
-            "3. Temanmu belum buka NOIRÉ di browser-nya\n\n" +
-            "PeerJS hanya bisa connect kalau kedua sisi sama-sama online."
-          );
-        }
-      }, 8000);
-
-      conn.on("open", function () {
-        opened = true;
-        clearTimeout(timeout);
-      });
-
       setupConnection(conn);
+      closeModal("addFriendModal");
+      document.getElementById("friendIdInput").value = "";
       renderChatList();
       openChat(fid);
     }
 
-    function checkMyNoteExpiry() {
-      if ((myNote || myNoteAudio) && myNoteExpiry && Date.now() > myNoteExpiry) {
-        myNote = "";
-        myNoteAudio = "";
-        myNoteExpiry = 0;
-        localStorage.removeItem("noireMyNote");
-        localStorage.removeItem("noireMyNoteAudio");
-        localStorage.removeItem("noireMyNoteExpiry");
+    /* ================= GROUP CHAT ================= */
+    function openCreateGroupModal() {
+      document.getElementById("groupNameInput").value = "";
+      populatePrivacyCheckboxes("groupMembersList", []);
+      openModal("createGroupModal");
+    }
+
+    function createGroup() {
+      const gName = document.getElementById("groupNameInput").value.trim();
+      if (!gName) return alert("Isi nama grup dulu!");
+      const selected = getSelectedPrivacyIds("groupMembersList");
+      if (selected.length === 0) return alert("Pilih minimal 1 teman untuk masuk grup!");
+
+      const members = [myProfile.id].concat(selected);
+      const gid = "GRP-" + Math.floor(1000 + Math.random() * 9000);
+      const grp = { id: gid, name: gName.slice(0, 25), members: members };
+      groups[gid] = grp;
+      safeSaveStorage("noireGroups", JSON.stringify(groups));
+
+      selected.forEach(function (mid) {
+        sendToPeer(mid, { type: "group_sync", group: grp });
+      });
+
+      closeModal("createGroupModal");
+      renderChatList();
+      openChat(gid);
+    }
+
+    /* ================= EXPIRY CHECK ================= */
+    function checkExpiries() {
+      const now = Date.now();
+      if (myNote && myNote.expiry && now > myNote.expiry) {
+        myNote = null;
+        localStorage.removeItem("noireMyNoteObj");
+      }
+      if (myStory && myStory.expiry && now > myStory.expiry) {
+        myStory = null;
+        localStorage.removeItem("noireMyStoryObj");
       }
     }
 
+    /* ================= STORY ALA IG ================= */
+    function openStoryUploadModal() {
+      checkExpiries();
+      tempStoryFile = null;
+      document.getElementById("storyFileInput").value = "";
+      document.getElementById("storyCaptionInput").value = myStory ? (myStory.caption || "") : "";
+      document.getElementById("storyPrivacyMode").value = myStory ? myStory.privacy : "public";
+      populatePrivacyCheckboxes("storyPrivacyList", myStory ? myStory.allowed : []);
+      togglePrivacyList("storyPrivacyList", document.getElementById("storyPrivacyMode").value);
+      document.getElementById("btnDeleteStory").style.display = myStory ? "inline-block" : "none";
+      openModal("storyUploadModal");
+    }
+
+    function handleStoryFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (file.size > 5 * 1024 * 1024) return alert("Ukuran foto/video maksimal 5 MB!");
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        tempStoryFile = {
+          mediaType: file.type.startsWith("video/") ? "video" : "image",
+          dataUrl: ev.target.result
+        };
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveMyStory() {
+      if (!tempStoryFile && !myStory) return alert("Pilih foto atau video dulu!");
+      const hours = Number(document.getElementById("storyDuration").value || 24);
+      const privacy = document.getElementById("storyPrivacyMode").value;
+      const allowed = privacy === "custom" ? getSelectedPrivacyIds("storyPrivacyList") : [];
+      const caption = document.getElementById("storyCaptionInput").value.trim();
+
+      myStory = {
+        mediaType: tempStoryFile ? tempStoryFile.mediaType : myStory.mediaType,
+        dataUrl: tempStoryFile ? tempStoryFile.dataUrl : myStory.dataUrl,
+        caption: caption,
+        privacy: privacy,
+        allowed: allowed,
+        expiry: Date.now() + hours * 60 * 60 * 1000
+      };
+      safeSaveStorage("noireMyStoryObj", JSON.stringify(myStory));
+      broadcastStory();
+      renderStories();
+      closeModal("storyUploadModal");
+    }
+
+    function deleteMyStory() {
+      myStory = null;
+      localStorage.removeItem("noireMyStoryObj");
+      broadcastStory();
+      renderStories();
+      closeModal("storyUploadModal");
+    }
+
+    function broadcastStory() {
+      Object.keys(dataConnections).forEach(function (pid) {
+        const conn = dataConnections[pid];
+        if (conn && conn.open) {
+          conn.send({ type: "story", story: canPeerSee(myStory, pid) ? myStory : null });
+        }
+      });
+    }
+
+    function renderStories() {
+      checkExpiries();
+      const container = document.getElementById("storiesList");
+      container.innerHTML = "";
+
+      // My Story
+      const myDiv = document.createElement("div");
+      myDiv.className = "note-item";
+      myDiv.onclick = function () {
+        if (myStory) viewStory("Story Kamu", myStory, true);
+        else openStoryUploadModal();
+      };
+      myDiv.innerHTML = '<div class="avatar' + (myStory ? ' story-ring' : '') + '" id="storyMyAv"></div><div class="note-name">' + (myStory ? 'Story Kamu' : '+ Story') + '</div>';
+      container.appendChild(myDiv);
+      renderAvatarEl(myDiv.querySelector("#storyMyAv"), myProfile.avatar || myProfile.username[0]);
+
+      // Friends Stories
+      Object.keys(friendStories).forEach(function (fid) {
+        const st = friendStories[fid];
+        if (!st || blockedIds.includes(fid)) return;
+        const c = contacts[fid] || { username: fid, avatar: "👤" };
+        const div = document.createElement("div");
+        div.className = "note-item";
+        div.onclick = function () { viewStory(c.username, st, false); };
+        div.innerHTML = '<div class="avatar story-ring"></div><div class="note-name">' + escapeHtml(c.username) + '</div>';
+        renderAvatarEl(div.querySelector(".avatar"), c.avatar);
+        container.appendChild(div);
+      });
+    }
+
+    function viewStory(title, st, isMine) {
+      document.getElementById("viewerStoryName").textContent = title;
+      document.getElementById("viewerStoryBadge").textContent = st.privacy === "custom" ? "🔒 Teman Pilihan" : "🌍 Publik";
+      const mediaBox = document.getElementById("viewerStoryMedia");
+      if (st.mediaType === "video") {
+        mediaBox.innerHTML = '<video class="story-media" src="' + st.dataUrl + '" controls autoplay></video>';
+      } else {
+        mediaBox.innerHTML = '<img class="story-media" src="' + st.dataUrl + '" />';
+      }
+      document.getElementById("viewerStoryCaption").textContent = st.caption || "";
+      document.getElementById("btnViewerDeleteMyStory").style.display = isMine ? "inline-block" : "none";
+      openModal("storyViewerModal");
+    }
+
+    /* ================= NOTES ALA IG (TEKS, VOICE & PRIVASI) ================= */
     function renderNotes() {
-      checkMyNoteExpiry();
+      checkExpiries();
       const container = document.getElementById("notesList");
       container.innerHTML = "";
 
       const myDiv = document.createElement("div");
       myDiv.className = "note-item";
       myDiv.onclick = function () {
-        checkMyNoteExpiry();
-        tempNoteAudioData = myNoteAudio;
-        document.getElementById("myNoteInput").value = myNote;
+        checkExpiries();
+        tempNoteAudioData = myNote ? (myNote.audio || "") : "";
+        document.getElementById("myNoteInput").value = myNote ? (myNote.text || "") : "";
+        document.getElementById("notePrivacyMode").value = myNote ? myNote.privacy : "public";
+        populatePrivacyCheckboxes("notePrivacyList", myNote ? myNote.allowed : []);
+        togglePrivacyList("notePrivacyList", document.getElementById("notePrivacyMode").value);
+
         const preview = document.getElementById("noteVoicePreview");
-        if (myNoteAudio) {
-          preview.src = myNoteAudio;
+        if (tempNoteAudioData) {
+          preview.src = tempNoteAudioData;
           preview.style.display = "block";
           document.getElementById("noteVoiceStatus").textContent = "Voice Note tersimpan";
         } else {
           preview.style.display = "none";
           document.getElementById("noteVoiceStatus").textContent = "";
         }
-        document.getElementById("btnDeleteNote").style.display = (myNote || myNoteAudio) ? "inline-block" : "none";
+        document.getElementById("btnDeleteNote").style.display = myNote ? "inline-block" : "none";
         openModal("noteModal");
       };
       let myLabel = "+ Note...";
-      if (myNoteAudio && myNote) myLabel = "🎙️ " + escapeHtml(myNote);
-      else if (myNoteAudio) myLabel = "🎙️ Voice Note";
-      else if (myNote) myLabel = escapeHtml(myNote);
-
-      myDiv.innerHTML = '<div class="note-bubble' + (myNoteAudio ? ' voice-note' : '') + '">' + myLabel + '</div><div class="avatar" id="noteMyAv"></div><div class="note-name">Kamu</div>';
+      if (myNote) {
+        if (myNote.audio && myNote.text) myLabel = "🎙️ " + escapeHtml(myNote.text);
+        else if (myNote.audio) myLabel = "🎙️ Voice";
+        else myLabel = escapeHtml(myNote.text);
+      }
+      myDiv.innerHTML = '<div class="note-bubble' + (myNote && myNote.audio ? ' voice-note' : '') + '">' + myLabel + '</div><div class="avatar" id="noteMyAv"></div><div class="note-name">Kamu</div>';
       container.appendChild(myDiv);
       renderAvatarEl(myDiv.querySelector("#noteMyAv"), myProfile.avatar || myProfile.username[0]);
 
@@ -875,65 +1202,82 @@
       if (!text && !tempNoteAudioData) return deleteMyNote();
 
       const hours = Number(document.getElementById("myNoteDuration").value || 24);
-      myNote = text;
-      myNoteAudio = tempNoteAudioData;
-      myNoteExpiry = Date.now() + hours * 60 * 60 * 1000;
-      safeSaveStorage("noireMyNote", myNote);
-      safeSaveStorage("noireMyNoteAudio", myNoteAudio);
-      safeSaveStorage("noireMyNoteExpiry", String(myNoteExpiry));
+      const privacy = document.getElementById("notePrivacyMode").value;
+      const allowed = privacy === "custom" ? getSelectedPrivacyIds("notePrivacyList") : [];
 
+      myNote = {
+        text: text,
+        audio: tempNoteAudioData,
+        privacy: privacy,
+        allowed: allowed,
+        expiry: Date.now() + hours * 60 * 60 * 1000
+      };
+      safeSaveStorage("noireMyNoteObj", JSON.stringify(myNote));
+      broadcastNote();
       renderNotes();
-      Object.values(dataConnections).forEach(function (conn) {
-        if (conn && conn.open) conn.send({ type: "note", note: myNote, noteAudio: myNoteAudio });
-      });
       closeModal("noteModal");
     }
 
     function deleteMyNote() {
-      myNote = "";
-      myNoteAudio = "";
+      myNote = null;
       tempNoteAudioData = "";
-      myNoteExpiry = 0;
-      localStorage.removeItem("noireMyNote");
-      localStorage.removeItem("noireMyNoteAudio");
-      localStorage.removeItem("noireMyNoteExpiry");
-
+      localStorage.removeItem("noireMyNoteObj");
+      broadcastNote();
       renderNotes();
-      Object.values(dataConnections).forEach(function (conn) {
-        if (conn && conn.open) conn.send({ type: "note", note: "", noteAudio: "" });
-      });
       closeModal("noteModal");
     }
 
-    setInterval(renderNotes, 60000);
+    function broadcastNote() {
+      Object.keys(dataConnections).forEach(function (pid) {
+        const conn = dataConnections[pid];
+        if (conn && conn.open) {
+          conn.send({ type: "note", note: canPeerSee(myNote, pid) ? myNote : null });
+        }
+      });
+    }
+
+    setInterval(function () { renderNotes(); renderStories(); }, 60000);
+
+    /* ================= CHAT, MEDIA & VOICE NOTE ================= */
+    function getPreviewText(chatId) {
+      const msgs = chatHistory[chatId] || [];
+      if (!msgs.length) return "";
+      const lm = msgs[msgs.length - 1];
+      if (lm.type === "sticker") return "✨ Stiker";
+      if (lm.type === "image") return "📷 Foto";
+      if (lm.type === "video") return "🎬 Video";
+      if (lm.type === "audio") return "🎤 Voice Note";
+      if (lm.type === "file") return "📎 " + (lm.fileName || "File");
+      return lm.text || "";
+    }
 
     function renderChatList() {
       const list = document.getElementById("chatList");
       list.innerHTML = "";
 
+      // NOIRÉ AI
       const aiItem = document.createElement("div");
       aiItem.className = "chat-item" + (activeChatId === AI_ID ? " active" : "");
       aiItem.onclick = function () { openChat(AI_ID); };
       aiItem.innerHTML = '<div class="avatar">✦</div><div class="chat-meta"><div class="chat-name-row"><span class="chat-name">NOIRÉ AI</span><span class="badge-ai">AI</span></div><div class="chat-preview">' + (geminiKey ? "Siap ngobrol kapan aja!" : "Isi API Key di ⚙️ → NOIRÉ AI") + '</div></div>';
       list.appendChild(aiItem);
 
+      // Groups
+      Object.values(groups).forEach(function (g) {
+        const item = document.createElement("div");
+        item.className = "chat-item" + (activeChatId === g.id ? " active" : "");
+        item.onclick = function () { openChat(g.id); };
+        item.innerHTML = '<div class="avatar">👥</div><div class="chat-meta"><div class="chat-name-row"><span class="chat-name">' + escapeHtml(g.name) + '</span><span class="badge-grp">GRUP</span></div><div class="chat-preview">' + escapeHtml(getPreviewText(g.id)) + '</div></div>';
+        list.appendChild(item);
+      });
+
+      // Contacts
       Object.values(contacts).forEach(function (c) {
         if (blockedIds.includes(c.id)) return;
-        const msgs = chatHistory[c.id] || [];
-        let last = "Mulai obrolan...";
-        if (msgs.length) {
-          const lm = msgs[msgs.length - 1];
-          if (lm.type === "sticker") last = "✨ Stiker";
-          else if (lm.type === "image") last = "📷 Foto";
-          else if (lm.type === "video") last = "🎬 Video";
-          else if (lm.type === "audio") last = "🎤 Voice Note";
-          else if (lm.type === "file") last = "📎 " + (lm.fileName || "File");
-          else last = lm.text;
-        }
         const item = document.createElement("div");
         item.className = "chat-item" + (activeChatId === c.id ? " active" : "");
         item.onclick = function () { openChat(c.id); };
-        item.innerHTML = '<div class="avatar"></div><div class="chat-meta"><div class="chat-name">' + escapeHtml(c.username) + '</div><div class="chat-preview">' + escapeHtml(last) + '</div></div>';
+        item.innerHTML = '<div class="avatar"></div><div class="chat-meta"><div class="chat-name">' + escapeHtml(c.username) + '</div><div class="chat-preview">' + escapeHtml(getPreviewText(c.id)) + '</div></div>';
         renderAvatarEl(item.querySelector(".avatar"), c.avatar);
         list.appendChild(item);
       });
@@ -942,14 +1286,19 @@
     function openChat(id) {
       activeChatId = id;
       const isAi = id === AI_ID;
-      document.getElementById("btnVoiceCall").style.display = isAi ? "none" : "flex";
-      document.getElementById("btnVideoCall").style.display = isAi ? "none" : "flex";
-      document.getElementById("btnBlockUser").style.display = isAi ? "none" : "flex";
+      const isGrp = Boolean(groups[id]);
+      document.getElementById("btnVoiceCall").style.display = (!isAi && !isGrp) ? "flex" : "none";
+      document.getElementById("btnVideoCall").style.display = (!isAi && !isGrp) ? "flex" : "none";
+      document.getElementById("btnBlockUser").style.display = (!isAi && !isGrp) ? "flex" : "none";
 
       if (isAi) {
         renderAvatarEl(document.getElementById("activeAvatar"), "✦");
         document.getElementById("activeName").textContent = "NOIRÉ AI";
         document.getElementById("activeStatus").textContent = "● Online — Selalu fast respon";
+      } else if (isGrp) {
+        renderAvatarEl(document.getElementById("activeAvatar"), "👥");
+        document.getElementById("activeName").textContent = groups[id].name;
+        document.getElementById("activeStatus").textContent = groups[id].members.length + " anggota";
       } else {
         const c = contacts[id] || { username: id, avatar: "👤" };
         renderAvatarEl(document.getElementById("activeAvatar"), c.avatar);
@@ -964,21 +1313,24 @@
       const box = document.getElementById("messagesContainer");
       box.innerHTML = "";
       const msgs = chatHistory[activeChatId] || [];
+      const isGrp = Boolean(groups[activeChatId]);
       msgs.forEach(function (m) {
         const div = document.createElement("div");
         div.className = "msg " + m.sender + (m.type === "sticker" ? " sticker-msg" : "");
+        const senderTag = (isGrp && m.sender === "them" && m.senderName) ? '<div class="msg-sender-name">' + escapeHtml(m.senderName) + '</div>' : '';
+
         if (m.type === "sticker") {
-          div.innerHTML = '<img src="' + m.dataUrl + '" /><div class="msg-time">' + m.time + '</div>';
+          div.innerHTML = senderTag + '<img src="' + m.dataUrl + '" /><div class="msg-time">' + m.time + '</div>';
         } else if (m.type === "image") {
-          div.innerHTML = '<img class="chat-photo" src="' + m.dataUrl + '" /><div class="msg-time">' + m.time + '</div>';
+          div.innerHTML = senderTag + '<img class="chat-photo" src="' + m.dataUrl + '" /><div class="msg-time">' + m.time + '</div>';
         } else if (m.type === "video") {
-          div.innerHTML = '<video class="chat-video" src="' + m.dataUrl + '" controls></video><div class="msg-time">' + m.time + '</div>';
+          div.innerHTML = senderTag + '<video class="chat-video" src="' + m.dataUrl + '" controls></video><div class="msg-time">' + m.time + '</div>';
         } else if (m.type === "audio") {
-          div.innerHTML = '<audio class="chat-audio" src="' + m.dataUrl + '" controls></audio><div class="msg-time">' + m.time + '</div>';
+          div.innerHTML = senderTag + '<audio class="chat-audio" src="' + m.dataUrl + '" controls></audio><div class="msg-time">' + m.time + '</div>';
         } else if (m.type === "file") {
-          div.innerHTML = '<a class="file-card" href="' + m.dataUrl + '" download="' + escapeHtml(m.fileName || "file") + '"><span>📄</span><span>' + escapeHtml(m.fileName || "Download File") + '</span></a><div class="msg-time">' + m.time + '</div>';
+          div.innerHTML = senderTag + '<a class="file-card" href="' + m.dataUrl + '" download="' + escapeHtml(m.fileName || "file") + '"><span>📄</span><span>' + escapeHtml(m.fileName || "Download File") + '</span></a><div class="msg-time">' + m.time + '</div>';
         } else {
-          div.innerHTML = '<div>' + escapeHtml(m.text).replace(/\n/g, "<br>") + '</div><div class="msg-time">' + m.time + '</div>';
+          div.innerHTML = senderTag + '<div>' + escapeHtml(m.text).replace(/\n/g, "<br>") + '</div><div class="msg-time">' + m.time + '</div>';
         }
         box.appendChild(div);
       });
@@ -1009,7 +1361,7 @@
       if (activeChatId === AI_ID) {
         await askGeminiAI(text);
       } else {
-        sendToPeer(activeChatId, { type: "chat", text: text, time: time });
+        dispatchMessagePayload(activeChatId, { type: "chat", text: text, time: time });
       }
     }
 
@@ -1017,9 +1369,7 @@
       const file = e.target.files[0];
       e.target.value = "";
       if (!file) return;
-      if (file.size > 5 * 1024 * 1024) {
-        return alert("Ukuran file maksimal 5 MB ya biar cepat terkirim!");
-      }
+      if (file.size > 5 * 1024 * 1024) return alert("Ukuran file maksimal 5 MB ya!");
       const reader = new FileReader();
       reader.onload = function (ev) {
         const dataUrl = ev.target.result;
@@ -1031,7 +1381,7 @@
         const time = getTimeNow();
         const payload = { type: msgType, dataUrl: dataUrl, fileName: file.name, time: time };
         pushMessage(activeChatId, Object.assign({ sender: "me" }, payload));
-        if (activeChatId !== AI_ID) sendToPeer(activeChatId, payload);
+        dispatchMessagePayload(activeChatId, payload);
       };
       reader.readAsDataURL(file);
     }
@@ -1057,7 +1407,7 @@
             const time = getTimeNow();
             const payload = { type: "audio", dataUrl: reader.result, time: time };
             pushMessage(activeChatId, Object.assign({ sender: "me" }, payload));
-            if (activeChatId !== AI_ID) sendToPeer(activeChatId, payload);
+            dispatchMessagePayload(activeChatId, payload);
           };
           reader.readAsDataURL(blob);
         };
@@ -1071,42 +1421,35 @@
 
     async function askGeminiAI(userText) {
       if (!geminiKey) {
-        pushMessage(AI_ID, { sender: "them", type: "chat",
-          text: "API Key Gemini belum diisi. Klik ⚙️ → tab NOIRÉ AI buat masukin API Key ya!\n\nAmbil gratis di: https://aistudio.google.com/apikey",
-          time: getTimeNow() });
+        pushMessage(AI_ID, { sender: "them", type: "chat", text: "API Key Gemini belum diisi. Klik ⚙️ → tab NOIRÉ AI buat masukin API Key ya!", time: getTimeNow() });
         return;
       }
-
       document.getElementById("activeStatus").textContent = "● NOIRÉ AI sedang mengetik...";
       try {
-        const res = await fetch(
-          "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=" + encodeURIComponent(geminiKey),
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              systemInstruction: { parts: [{ text: aiPersona }] },
-              contents: [{ role: "user", parts: [{ text: userText }] }],
-            }),
-          }
-        );
-
+        const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent?key=" + encodeURIComponent(geminiKey), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: aiPersona }] },
+            contents: [{ role: "user", parts: [{ text: userText }] }],
+            safetySettings: [
+              { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_NONE" },
+              { category: "HARM_CATEGORY_HATE_SPEECH", threshold: "BLOCK_NONE" },
+              { category: "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold: "BLOCK_NONE" },
+              { category: "HARM_CATEGORY_DANGEROUS_CONTENT", threshold: "BLOCK_NONE" }
+            ]
+          })
+        });
         const data = await res.json();
-
         if (data.error) {
-          pushMessage(AI_ID, { sender: "them", type: "chat",
-            text: "⚠️ Error API: " + data.error.message + "\n\nCek API Key kamu valid & masih punya quota.",
-            time: getTimeNow() });
+          pushMessage(AI_ID, { sender: "them", type: "chat", text: "Error API: " + data.error.message, time: getTimeNow() });
         } else {
           const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "Hmm, aku bingung mau jawab apa.";
           pushMessage(AI_ID, { sender: "them", type: "chat", text: reply, time: getTimeNow() });
         }
       } catch (e) {
-        pushMessage(AI_ID, { sender: "them", type: "chat",
-          text: "Gagal terhubung ke server Gemini: " + e.message,
-          time: getTimeNow() });
+        pushMessage(AI_ID, { sender: "them", type: "chat", text: "Gagal terhubung ke server Gemini.", time: getTimeNow() });
       }
-
       document.getElementById("activeStatus").textContent = "● Online — Selalu fast respon";
     }
 
@@ -1118,10 +1461,86 @@
       renderChatList();
     }
 
-    function toggleSpotify() {
-      document.getElementById("spotifyBox").classList.toggle("open");
+    /* ================= MABAR GAME ================= */
+    function openGameModal() {
+      renderTTT();
+      openModal("gameModal");
     }
 
+    function switchGameTab(tab) {
+      ["ttt", "rps"].forEach(function (t) {
+        document.getElementById("gameTab-" + t).classList.toggle("active", t === tab);
+        document.getElementById("gamePanel-" + t).classList.toggle("active", t === tab);
+      });
+    }
+
+    function checkTTTWinner(b) {
+      const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+      for (let i = 0; i < lines.length; i++) {
+        const [a, c, d] = lines[i];
+        if (b[a] && b[a] === b[c] && b[a] === b[d]) return b[a];
+      }
+      return b.every(Boolean) ? "SERI" : "";
+    }
+
+    function renderTTT() {
+      const boardEl = document.getElementById("tttBoard");
+      boardEl.innerHTML = "";
+      const win = checkTTTWinner(tttState);
+      document.getElementById("tttStatus").textContent = win ? (win === "SERI" ? "Hasil: SERI! 🤝" : "Pemenang: " + win + " 🏆") : "Giliran: " + tttTurn;
+
+      tttState.forEach(function (val, idx) {
+        const cell = document.createElement("div");
+        cell.className = "ttt-cell";
+        cell.textContent = val;
+        cell.onclick = function () {
+          if (val || win) return;
+          tttState[idx] = tttTurn;
+          tttTurn = tttTurn === "X" ? "O" : "X";
+          renderTTT();
+          dispatchMessagePayload(activeChatId, { type: "game_ttt", board: tttState, turn: tttTurn, chatId: activeChatId });
+        };
+        boardEl.appendChild(cell);
+      });
+    }
+
+    function resetTTT(sync) {
+      tttState = Array(9).fill("");
+      tttTurn = "X";
+      renderTTT();
+      if (sync) dispatchMessagePayload(activeChatId, { type: "game_ttt", board: tttState, turn: tttTurn, chatId: activeChatId });
+    }
+
+    function playRPS(move) {
+      myRpsMove = move;
+      if (activeChatId === AI_ID) {
+        const opts = ["✊", "✌️", "✋"];
+        oppRpsMove = opts[Math.floor(Math.random() * 3)];
+        evaluateRPS();
+      } else {
+        document.getElementById("rpsStatus").textContent = "Kamu pilih " + move + ". Menunggu lawan...";
+        dispatchMessagePayload(activeChatId, { type: "game_rps", move: move });
+        if (oppRpsMove) evaluateRPS();
+      }
+    }
+
+    function evaluateRPS() {
+      if (!myRpsMove || !oppRpsMove) return;
+      let res = "SERI! 🤝";
+      if ((myRpsMove === "✊" && oppRpsMove === "✌️") || (myRpsMove === "✌️" && oppRpsMove === "✋") || (myRpsMove === "✋" && oppRpsMove === "✊")) {
+        res = "KAMU MENANG! 🏆";
+      } else if (myRpsMove !== oppRpsMove) {
+        res = "KAMU KALAH! 😅";
+      }
+      const txt = "🎮 Suit: Kamu " + myRpsMove + " vs Lawan " + oppRpsMove + " → " + res;
+      document.getElementById("rpsStatus").textContent = txt;
+      pushMessage(activeChatId, { sender: "me", type: "chat", text: txt, time: getTimeNow() });
+      myRpsMove = "";
+      oppRpsMove = "";
+    }
+
+    /* ================= SPOTIFY MINI PLAYER ================= */
+    function toggleSpotify() { document.getElementById("spotifyBox").classList.toggle("open"); }
     function loadSpotify() {
       const url = document.getElementById("spotifyUrlInput").value.trim();
       const match = url.match(/spotify\.com\/(track|playlist|album)\/([a-zA-Z0-9]+)/);
@@ -1130,6 +1549,7 @@
       document.getElementById("spotifyUrlInput").value = "";
     }
 
+    /* ================= STICKER MAKER HYPE ================= */
     function initDefaultStickers() {
       if (customStickers.length === 0) {
         const defaults = [
@@ -1155,10 +1575,7 @@
       renderStickerGrid();
     }
 
-    function toggleStickerDrawer() {
-      document.getElementById("stickerDrawer").classList.toggle("open");
-    }
-
+    function toggleStickerDrawer() { document.getElementById("stickerDrawer").classList.toggle("open"); }
     function renderStickerGrid() {
       const grid = document.getElementById("stickerGrid");
       grid.innerHTML = "";
@@ -1175,7 +1592,7 @@
       document.getElementById("stickerDrawer").classList.remove("open");
       const time = getTimeNow();
       pushMessage(activeChatId, { sender: "me", type: "sticker", dataUrl: dataUrl, time: time });
-      if (activeChatId !== AI_ID) sendToPeer(activeChatId, { type: "sticker", dataUrl: dataUrl, time: time });
+      dispatchMessagePayload(activeChatId, { type: "sticker", dataUrl: dataUrl, time: time });
     }
 
     function openStickerMaker() {
@@ -1205,7 +1622,6 @@
       ctx.clearRect(0, 0, c.width, c.height);
       ctx.fillStyle = document.getElementById("stickerBgColor").value;
       ctx.beginPath(); ctx.roundRect(8, 8, 224, 224, 30); ctx.fill();
-
       if (stickerUploadedImg) {
         ctx.save();
         ctx.beginPath(); ctx.roundRect(8, 8, 224, 224, 30); ctx.clip();
@@ -1233,6 +1649,7 @@
       toggleStickerDrawer();
     }
 
+    /* ================= SETTINGS ================= */
     function openSettings(tabName) {
       tempAvatarData = myProfile.avatar;
       document.getElementById("editUsernameInput").value = myProfile.username;
@@ -1279,15 +1696,25 @@
       myProfile.avatar = tempAvatarData || myProfile.avatar;
       safeSaveStorage("noireUserProfile", JSON.stringify(myProfile));
       updateMyProfileUI();
+      renderStories();
       renderNotes();
-      Object.values(dataConnections).forEach(function (conn) {
-        if (conn && conn.open) conn.send({ type: "hello", username: myProfile.username, avatar: myProfile.avatar, note: myNote, noteAudio: myNoteAudio });
+      Object.keys(dataConnections).forEach(function (pid) {
+        const conn = dataConnections[pid];
+        if (conn && conn.open) {
+          conn.send({
+            type: "hello",
+            username: myProfile.username,
+            avatar: myProfile.avatar,
+            note: canPeerSee(myNote, pid) ? myNote : null,
+            story: canPeerSee(myStory, pid) ? myStory : null
+          });
+        }
       });
       closeModal("settingsModal");
     }
 
     function blockActiveUser() {
-      if (activeChatId === AI_ID) return;
+      if (activeChatId === AI_ID || groups[activeChatId]) return;
       if (!confirm("Blokir " + (contacts[activeChatId]?.username || activeChatId) + "?")) return;
       if (!blockedIds.includes(activeChatId)) {
         blockedIds.push(activeChatId);
@@ -1295,6 +1722,7 @@
       }
       if (dataConnections[activeChatId]) dataConnections[activeChatId].close();
       openChat(AI_ID);
+      renderStories();
       renderNotes();
       renderChatList();
     }
@@ -1319,6 +1747,7 @@
       safeSaveStorage("noireBlocked", JSON.stringify(blockedIds));
       renderBlockedList();
       renderChatList();
+      renderStories();
       renderNotes();
     }
 
@@ -1332,8 +1761,9 @@
       alert("Setting NOIRÉ AI berhasil disimpan!");
     }
 
+    /* ================= CALLING ================= */
     async function startCall(isVideo) {
-      if (activeChatId === AI_ID) return;
+      if (activeChatId === AI_ID || groups[activeChatId]) return;
       try {
         localStream = await navigator.mediaDevices.getUserMedia({ video: isVideo, audio: true });
         showCallUI("Memanggil " + (contacts[activeChatId]?.username || activeChatId) + "...");
@@ -1362,6 +1792,7 @@
       document.getElementById("callOverlay").classList.remove("open");
     }
 
+    /* ================= UTILS ================= */
     function openModal(id) { document.getElementById(id).classList.add("open"); }
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
     function escapeHtml(str) {
