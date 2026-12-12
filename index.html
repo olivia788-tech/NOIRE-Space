@@ -361,7 +361,8 @@
         <div class="brand">NOIRÉ</div>
         <div class="header-actions">
           <button class="icon-btn" onclick="openChat(ANON_ID)" title="Anonymous Chat (Acak)">🎭</button>
-          <button class="icon-btn" onclick="openModal('addFriendModal')" title="Tambah Teman">+</button>
+          <button class="icon-btn" onclick="openSearchUser()" title="Cari Teman">🔍</button>
+          <button class="icon-btn" onclick="openModal('addFriendModal')" title="Tambah via ID">+</button>
           <button class="icon-btn" onclick="openCreateGroupModal()" title="Buat Grup Baru">👥</button>
           <button class="icon-btn" onclick="toggleSpotify()" title="Spotify Mini-Player">🎵</button>
           <button class="icon-btn" onclick="openSettings()" title="Pengaturan">⚙️</button>
@@ -470,6 +471,18 @@
         <button class="btn-primary" onclick="sendMessage()">Kirim</button>
       </div>
     </main>
+  </div>
+
+  <!-- Modal Search User -->
+  <div class="modal-bg" id="searchUserModal">
+    <div class="modal">
+      <h3>🔍 Cari Teman</h3>
+      <input type="text" id="searchUserInput" class="input-field" placeholder="Ketik username..." oninput="debounceSearch()" />
+      <div id="searchResults" style="max-height:300px; overflow-y:auto;"></div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+        <button class="btn-secondary" onclick="closeModal('searchUserModal')">Tutup</button>
+      </div>
+    </div>
   </div>
 
   <!-- Modal Tambah Teman -->
@@ -702,10 +715,10 @@
   <script>
     const SUPABASE_URL = "https://ufplgpxoznwtyyylmjxw.supabase.co";
     const SUPABASE_KEY = "sb_publishable_0KnajItU1KETaPaBiSmGlg_L9ZEkEUG";
-    let supabase = null;
+    let supabaseClient = null;
     try {
       if (window.supabase && typeof window.supabase.createClient === "function") {
-        supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
       }
     } catch (e) {
       console.warn("Supabase init skipped:", e);
@@ -2119,6 +2132,85 @@
     }
     function escapeHtml(str) {
       return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    // ===== FITUR SEARCH TEMAN =====
+    let searchTimeout = null;
+    function debounceSearch() {
+      clearTimeout(searchTimeout);
+      searchTimeout = setTimeout(doSearchUser, 400);
+    }
+
+    function openSearchUser() {
+      document.getElementById("searchUserInput").value = "";
+      document.getElementById("searchResults").innerHTML = '<p style="font-size:12px; color:var(--text-muted); text-align:center; padding:12px;">Ketik username untuk mencari...</p>';
+      openModal("searchUserModal");
+      setTimeout(function() { document.getElementById("searchUserInput").focus(); }, 100);
+    }
+
+    async function doSearchUser() {
+      const q = document.getElementById("searchUserInput").value.trim();
+      const box = document.getElementById("searchResults");
+
+      if (!supabaseClient) {
+        box.innerHTML = '<p style="font-size:12px; color:var(--text-muted); text-align:center; padding:12px;">Pencarian online belum aktif saat ini.</p>';
+        return;
+      }
+
+      if (q.length < 2) {
+        box.innerHTML = '<p style="font-size:12px; color:var(--text-muted); text-align:center; padding:12px;">Minimal 2 huruf...</p>';
+        return;
+      }
+      box.innerHTML = '<p style="font-size:12px; color:var(--text-muted); text-align:center; padding:12px;">Mencari...</p>';
+
+      try {
+        const res = await supabaseClient.rpc("search_users", { query: q });
+        if (res.error) throw res.error;
+
+        const myId = myProfile ? myProfile.id : "";
+        const results = (res.data || []).filter(function(u) {
+          return u.id !== myId && !blockedIds.includes(u.id);
+        });
+
+        if (results.length === 0) {
+          box.innerHTML = '<p style="font-size:12px; color:var(--text-muted); text-align:center; padding:12px;">Tidak ada user ditemukan 😔</p>';
+          return;
+        }
+
+        box.innerHTML = "";
+        results.forEach(function(u) {
+          const row = document.createElement("div");
+          row.className = "blocked-row";
+          row.style.cursor = "pointer";
+
+          const avatarStr = u.avatar || u.username[0];
+          const htmlStr = '<div style="display:flex; align-items:center; gap:10px; flex:1;">' +
+                          '<div class="avatar" style="width:34px; height:34px; font-size:13px;">' + escapeHtml(avatarStr) + '</div>' +
+                          '<div><div style="font-weight:600; font-size:13px;">' + escapeHtml(u.username) + '</div>' +
+                          '<div style="font-size:10px; color:var(--text-muted);">' + escapeHtml(u.id) + '</div></div></div>' +
+                          '<button class="btn-primary" style="padding:5px 12px; font-size:11px;">Chat</button>';
+
+          row.innerHTML = htmlStr;
+          row.onclick = function () { connectToUser(u.id, u.username); };
+          box.appendChild(row);
+        });
+      } catch (e) {
+        box.innerHTML = '<p style="font-size:12px; color:var(--danger); text-align:center; padding:12px;">Error: ' + escapeHtml(e.message) + '</p>';
+      }
+    }
+
+    function connectToUser(fid, uname) {
+      closeModal("searchUserModal");
+      if (contacts[fid]) { openChat(fid); return; }
+      document.getElementById("friendIdInput").value = fid;
+      addFriend();
+      if (uname) {
+        contacts[fid] = contacts[fid] || { id: fid, username: fid, avatar: "👤" };
+        contacts[fid].username = uname;
+        safeSaveStorage("noireContacts", JSON.stringify(contacts));
+        renderChatList();
+        if (activeChatId === fid) openChat(fid);
+      }
     }
   </script>
 </body>
