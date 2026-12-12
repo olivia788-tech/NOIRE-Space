@@ -361,8 +361,7 @@
         <div class="brand">NOIRÉ</div>
         <div class="header-actions">
           <button class="icon-btn" onclick="openChat(ANON_ID)" title="Anonymous Chat (Acak)">🎭</button>
-          <button class="icon-btn" onclick="openSearchUser()" title="Cari Teman">🔍</button>
-<button class="icon-btn" onclick="openModal('addFriendModal')" title="Tambah via ID">+</button>
+          <button class="icon-btn" onclick="openModal('addFriendModal')" title="Tambah Teman">+</button>
           <button class="icon-btn" onclick="openCreateGroupModal()" title="Buat Grup Baru">👥</button>
           <button class="icon-btn" onclick="toggleSpotify()" title="Spotify Mini-Player">🎵</button>
           <button class="icon-btn" onclick="openSettings()" title="Pengaturan">⚙️</button>
@@ -474,17 +473,6 @@
   </div>
 
   <!-- Modal Tambah Teman -->
-  <!-- Modal Search User -->
-  <div class="modal-bg" id="searchUserModal">
-    <div class="modal">
-      <h3>🔍 Cari Teman</h3>
-      <input type="text" id="searchUserInput" class="input-field" placeholder="Ketik username..." oninput="debounceSearch()" />
-      <div id="searchResults" style="max-height:300px; overflow-y:auto;"></div>
-      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
-        <button class="btn-secondary" onclick="closeModal('searchUserModal')">Tutup</button>
-      </div>
-    </div>
-  </div>
   <div class="modal-bg" id="addFriendModal">
     <div class="modal">
       <h3>Tambah Teman</h3>
@@ -731,7 +719,7 @@
     const SUPABASE_KEY = "sb_publishable_0KnajItU1KETaPaBiSmGlg_L9ZEkEUG";
     const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
     const AI_ID = "NOIRE_AI";
-    const ANON_ID = "NOIRE_ANON";
+  const ANON_ID = "NOIRE_ANON";
 
     let myProfile = JSON.parse(localStorage.getItem("noireUserProfile") || "null");
     let geminiKey = localStorage.getItem("noireGeminiKey") || "";
