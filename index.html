@@ -74,7 +74,6 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
     body { background: var(--bg-main); color: var(--text-main); height: 100vh; overflow: hidden; display: flex; }
 
-    /* Login Overlay */
     #loginOverlay {
       position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 999;
       display: flex; align-items: center; justify-content: center; backdrop-filter: blur(8px);
@@ -103,7 +102,6 @@
       border-radius: 10px; cursor: pointer; font-size: 12px; font-weight: 600;
     }
 
-    /* Layout */
     .app-container { display: flex; width: 100%; height: 100vh; }
     .sidebar {
       width: 340px; background: var(--bg-sidebar); border-right: 1px solid var(--border);
@@ -125,7 +123,6 @@
     .icon-btn.recording { background: var(--danger); color: #fff; border-color: var(--danger); animation: pulse 1s infinite; }
     @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.08); } 100% { transform: scale(1); } }
 
-    /* Profile Card */
     .profile-bar {
       padding: 12px 16px; display: flex; align-items: center; justify-content: space-between;
       background: var(--bg-card); margin: 10px 14px 6px; border-radius: 14px; gap: 10px;
@@ -145,7 +142,6 @@
       padding: 6px 10px; border-radius: 8px; font-size: 11px; cursor: pointer; font-weight: 600;
     }
 
-    /* Notes Bar (ala IG) */
     .notes-section { padding: 8px 14px; border-bottom: 1px solid var(--border); }
     .notes-title { font-size: 11px; color: var(--text-muted); margin-bottom: 8px; font-weight: 600; letter-spacing: 0.5px; }
     .notes-list { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 4px; }
@@ -163,7 +159,6 @@
     .note-bubble.voice-note { border-color: var(--accent); color: var(--accent); font-weight: 600; }
     .note-name { font-size: 11px; color: var(--text-muted); margin-top: 4px; max-width: 68px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-    /* Chat List */
     .chat-list { flex: 1; overflow-y: auto; padding: 8px 10px; }
     .chat-item {
       display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 14px;
@@ -176,7 +171,6 @@
     .badge-ai { background: var(--accent); color: var(--accent-text); font-size: 10px; padding: 2px 6px; border-radius: 6px; font-weight: 700; }
     .chat-preview { font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
 
-    /* Spotify Mini Player */
     .spotify-box {
       margin: 8px 12px; background: var(--bg-card); border: 1px solid var(--border);
       border-radius: 14px; padding: 10px; display: none; flex-direction: column; gap: 8px;
@@ -193,7 +187,6 @@
     }
     #spotifyFrame { width: 100%; height: 80px; border-radius: 10px; border: none; }
 
-    /* Theme Bar */
     .theme-bar {
       padding: 10px 16px; border-top: 1px solid var(--border); display: flex;
       align-items: center; justify-content: space-between; font-size: 12px; color: var(--text-muted);
@@ -206,7 +199,6 @@
     .dot-ig { background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045); }
     .dot-light { background: #ffffff; border-color: #999; }
 
-    /* Main Chat Area */
     .chat-area { flex: 1; display: flex; flex-direction: column; background: var(--bg-main); position: relative; }
     .chat-header {
       padding: 14px 20px; border-bottom: 1px solid var(--border); background: var(--bg-sidebar);
@@ -232,7 +224,6 @@
     }
     .msg-time { font-size: 10px; opacity: 0.65; margin-top: 4px; text-align: right; }
 
-    /* Input & Sticker Drawer */
     .input-bar {
       padding: 14px 18px; border-top: 1px solid var(--border); background: var(--bg-sidebar);
       display: flex; gap: 8px; align-items: center;
@@ -255,7 +246,6 @@
     }
     .sticker-thumb:hover { transform: scale(1.08); background: var(--bg-hover); }
 
-    /* Modals */
     .modal-bg {
       position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 200;
       display: none; align-items: center; justify-content: center; backdrop-filter: blur(4px);
@@ -286,7 +276,6 @@
       padding: 8px 12px; background: var(--bg-card); border-radius: 10px; margin-bottom: 8px; font-size: 13px;
     }
 
-    /* Call Overlay */
     #callOverlay {
       position: fixed; inset: 0; background: rgba(10,10,14,0.95); z-index: 300;
       display: none; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
@@ -303,7 +292,6 @@
 </head>
 <body>
 
-  <!-- Login -->
   <div id="loginOverlay">
     <div class="login-box">
       <h1>NOIRÉ</h1>
@@ -313,7 +301,6 @@
     </div>
   </div>
 
-  <!-- Main App -->
   <div class="app-container">
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
@@ -339,16 +326,13 @@
         </div>
       </div>
 
-      <!-- Notes ala IG (Teks & Voice Note) -->
       <div class="notes-section">
         <div class="notes-title">NOTES</div>
         <div class="notes-list" id="notesList"></div>
       </div>
 
-      <!-- Chat List -->
       <div class="chat-list" id="chatList"></div>
 
-      <!-- Spotify Mini Player -->
       <div class="spotify-box" id="spotifyBox">
         <div class="spotify-top">
           <input type="text" id="spotifyUrlInput" placeholder="Tempel link lagu/playlist Spotify..." />
@@ -357,7 +341,6 @@
         <iframe id="spotifyFrame" src="https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
       </div>
 
-      <!-- Theme Switcher -->
       <div class="theme-bar">
         <span>Tema</span>
         <div class="theme-dots">
@@ -369,7 +352,6 @@
       </div>
     </aside>
 
-    <!-- Chat Area -->
     <main class="chat-area">
       <div class="chat-header">
         <div class="chat-header-left">
@@ -389,7 +371,6 @@
 
       <div class="messages" id="messagesContainer"></div>
 
-      <!-- Sticker Drawer -->
       <div class="sticker-drawer" id="stickerDrawer">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <strong style="font-size:13px;">Stiker Hype</strong>
@@ -398,7 +379,6 @@
         <div class="sticker-grid" id="stickerGrid"></div>
       </div>
 
-      <!-- Hidden File Input -->
       <input type="file" id="chatFileInput" style="display:none" onchange="handleChatFile(event)" />
 
       <div class="input-bar">
@@ -411,11 +391,11 @@
     </main>
   </div>
 
-  <!-- Modal Tambah Teman -->
   <div class="modal-bg" id="addFriendModal">
     <div class="modal">
       <h3>Tambah Teman</h3>
-      <input type="text" id="friendIdInput" class="input-field" placeholder="Masukkan Nomor ID teman (misal: NOIRE-1234)" />
+      <input type="text" id="friendIdInput" class="input-field" placeholder="Masukkan Nomor ID teman (misal: NOIRE-123456)" />
+      <p style="font-size:11px; color:var(--text-muted); margin-bottom:12px;">⚠️ Temanmu HARUS sedang membuka aplikasi NOIRÉ agar bisa terhubung.</p>
       <div style="display:flex; justify-content:flex-end; gap:8px;">
         <button class="btn-secondary" onclick="closeModal('addFriendModal')">Batal</button>
         <button class="btn-primary" onclick="addFriend()">Tambah & Chat</button>
@@ -423,7 +403,6 @@
     </div>
   </div>
 
-  <!-- Modal Note (Teks & Voice Note) -->
   <div class="modal-bg" id="noteModal">
     <div class="modal">
       <h3>Update Note Kamu</h3>
@@ -454,7 +433,6 @@
     </div>
   </div>
 
-  <!-- Modal Putar Voice Note Teman -->
   <div class="modal-bg" id="playNoteModal">
     <div class="modal">
       <h3 id="playNoteTitle">Voice Note</h3>
@@ -466,7 +444,6 @@
     </div>
   </div>
 
-  <!-- Modal Setting (Profil, Blokir, AI) -->
   <div class="modal-bg" id="settingsModal">
     <div class="modal">
       <h3>Pengaturan NOIRÉ</h3>
@@ -476,7 +453,6 @@
         <button class="tab-btn" id="tabBtn-ai" onclick="switchSettingTab('ai')">NOIRÉ AI</button>
       </div>
 
-      <!-- Tab Profil -->
       <div class="tab-panel active" id="tabPanel-profil">
         <label style="font-size:12px; color:var(--text-muted);">Username</label>
         <input type="text" id="editUsernameInput" class="input-field" maxlength="20" />
@@ -498,7 +474,6 @@
         </div>
       </div>
 
-      <!-- Tab Blokir -->
       <div class="tab-panel" id="tabPanel-blokir">
         <div id="blockedListContainer" style="margin-bottom:14px;"></div>
         <div style="display:flex; justify-content:flex-end;">
@@ -506,7 +481,6 @@
         </div>
       </div>
 
-      <!-- Tab AI -->
       <div class="tab-panel" id="tabPanel-ai">
         <label style="font-size:12px; color:var(--text-muted);">Gemini API Key</label>
         <input type="password" id="apiKeyInput" class="input-field" placeholder="Tempel API Key (AIza...)" />
@@ -523,7 +497,6 @@
     </div>
   </div>
 
-  <!-- Modal Sticker Maker -->
   <div class="modal-bg" id="stickerMakerModal">
     <div class="modal">
       <h3>Bikin Stiker Hype ✨</h3>
@@ -543,7 +516,6 @@
     </div>
   </div>
 
-  <!-- Call Overlay -->
   <div id="callOverlay">
     <h2 id="callStatusText">Menghubungkan...</h2>
     <div class="video-grid">
@@ -576,7 +548,6 @@
     let tempAvatarData = null;
     let stickerUploadedImg = null;
 
-    // Voice Recorder states
     let chatRecorder = null;
     let chatAudioChunks = [];
     let noteRecorder = null;
@@ -598,7 +569,7 @@
     function initAccount() {
       const name = document.getElementById("loginUsername").value.trim();
       if (!name) return alert("Isi username dulu ya!");
-      const randomNum = Math.floor(1000 + Math.random() * 9000);
+      const randomNum = Math.floor(100000 + Math.random() * 900000);
       myProfile = { id: "NOIRE-" + randomNum, username: name.slice(0, 20), avatar: name[0].toUpperCase() };
       safeSaveStorage("noireUserProfile", JSON.stringify(myProfile));
       document.getElementById("loginOverlay").style.display = "none";
@@ -638,13 +609,38 @@
       safeSaveStorage("noireTheme", themeClass);
     }
 
-    /* ================= PEERJS ================= */
     function initPeer() {
       peer = new Peer(myProfile.id);
+
+      peer.on("error", function (err) {
+        console.warn("Peer error:", err.type, err);
+
+        if (err.type === "unavailable-id") {
+          alert("ID kamu bentrok dengan user lain. Membuat ID baru otomatis...");
+          const newNum = Math.floor(100000 + Math.random() * 900000);
+          myProfile.id = "NOIRE-" + newNum;
+          safeSaveStorage("noireUserProfile", JSON.stringify(myProfile));
+          updateMyProfileUI();
+          try { peer.destroy(); } catch (e) {}
+          setTimeout(initPeer, 800);
+          return;
+        }
+
+        if (err.type === "peer-unavailable") {
+          alert("Teman dengan ID itu TIDAK ONLINE atau ID-nya salah.\n\nPastikan:\n• ID teman benar\n• Aplikasi NOIRÉ temanmu sedang terbuka");
+          return;
+        }
+
+        if (err.type === "network" || err.type === "server-error") {
+          alert("Koneksi ke server PeerJS gagal. Cek internet kamu, lalu refresh.");
+        }
+      });
+
       peer.on("connection", function (conn) {
         if (blockedIds.includes(conn.peer)) { conn.close(); return; }
         setupConnection(conn);
       });
+
       peer.on("call", async function (call) {
         if (blockedIds.includes(call.peer)) { call.close(); return; }
         const accept = confirm("Panggilan masuk dari " + (contacts[call.peer]?.username || call.peer) + ". Terima?");
@@ -667,12 +663,15 @@
 
     function setupConnection(conn) {
       dataConnections[conn.peer] = conn;
+
       conn.on("open", function () {
         checkMyNoteExpiry();
         conn.send({ type: "hello", username: myProfile.username, avatar: myProfile.avatar, note: myNote, noteAudio: myNoteAudio });
       });
+
       conn.on("data", function (data) {
         if (blockedIds.includes(conn.peer)) return;
+
         if (data.type === "hello") {
           contacts[conn.peer] = { id: conn.peer, username: data.username || conn.peer, avatar: data.avatar || "👤" };
           safeSaveStorage("noireContacts", JSON.stringify(contacts));
@@ -700,6 +699,15 @@
           });
         }
       });
+
+      conn.on("error", function (err) {
+        console.warn("Conn error ke " + conn.peer + ":", err);
+      });
+
+      conn.on("close", function () {
+        console.log("Koneksi ke " + conn.peer + " ditutup");
+        delete dataConnections[conn.peer];
+      });
     }
 
     function sendToPeer(chatId, payload) {
@@ -715,21 +723,49 @@
 
     function addFriend() {
       const fid = document.getElementById("friendIdInput").value.trim().toUpperCase();
-      if (!fid || fid === myProfile.id) return alert("ID tidak valid!");
-      if (blockedIds.includes(fid)) return alert("ID ini ada di daftar blokir kamu. Buka blokir dulu di Pengaturan.");
+      if (!fid) return alert("Isi ID teman dulu!");
+      if (fid === myProfile.id) return alert("Itu ID kamu sendiri 😅");
+      if (blockedIds.includes(fid)) return alert("ID ini ada di daftar blokir kamu. Buka dulu di Pengaturan.");
+
+      closeModal("addFriendModal");
+      document.getElementById("friendIdInput").value = "";
+
       if (!contacts[fid]) {
         contacts[fid] = { id: fid, username: fid, avatar: "👤" };
         safeSaveStorage("noireContacts", JSON.stringify(contacts));
       }
+
       const conn = peer.connect(fid);
+      let opened = false;
+
+      const timeout = setTimeout(function () {
+        if (!opened) {
+          try { conn.close(); } catch (e) {}
+          delete dataConnections[fid];
+          delete contacts[fid];
+          safeSaveStorage("noireContacts", JSON.stringify(contacts));
+          renderChatList();
+          alert(
+            "❌ Tidak bisa terhubung ke " + fid + "\n\n" +
+            "Kemungkinan:\n" +
+            "1. ID salah ketik\n" +
+            "2. Aplikasi temanmu sedang TIDAK DIBUKA\n" +
+            "3. Temanmu belum buka NOIRÉ di browser-nya\n\n" +
+            "PeerJS hanya bisa connect kalau kedua sisi sama-sama online."
+          );
+        }
+      }, 8000);
+
+      conn.on("open", function () {
+        opened = true;
+        clearTimeout(timeout);
+      });
+
       setupConnection(conn);
-      closeModal("addFriendModal");
-      document.getElementById("friendIdInput").value = "";
       renderChatList();
       openChat(fid);
     }
 
-    /* ================= NOTES ALA IG (TEKS & VOICE) ================= */
     function checkMyNoteExpiry() {
       if ((myNote || myNoteAudio) && myNoteExpiry && Date.now() > myNoteExpiry) {
         myNote = "";
@@ -746,7 +782,6 @@
       const container = document.getElementById("notesList");
       container.innerHTML = "";
 
-      // My Note
       const myDiv = document.createElement("div");
       myDiv.className = "note-item";
       myDiv.onclick = function () {
@@ -774,7 +809,6 @@
       container.appendChild(myDiv);
       renderAvatarEl(myDiv.querySelector("#noteMyAv"), myProfile.avatar || myProfile.username[0]);
 
-      // Friends Notes
       Object.keys(friendNotes).forEach(function (fid) {
         const fn = friendNotes[fid];
         if (!fn || (!fn.text && !fn.audio) || blockedIds.includes(fid)) return;
@@ -873,7 +907,6 @@
 
     setInterval(renderNotes, 60000);
 
-    /* ================= CHAT, MEDIA & VOICE NOTE ================= */
     function renderChatList() {
       const list = document.getElementById("chatList");
       list.innerHTML = "";
@@ -1038,35 +1071,42 @@
 
     async function askGeminiAI(userText) {
       if (!geminiKey) {
-        pushMessage(AI_ID, { sender: "them", type: "chat", text: "API Key Gemini belum diisi. Klik ⚙️ → tab NOIRÉ AI buat masukin API Key ya!", time: getTimeNow() });
+        pushMessage(AI_ID, { sender: "them", type: "chat",
+          text: "API Key Gemini belum diisi. Klik ⚙️ → tab NOIRÉ AI buat masukin API Key ya!\n\nAmbil gratis di: https://aistudio.google.com/apikey",
+          time: getTimeNow() });
         return;
       }
+
       document.getElementById("activeStatus").textContent = "● NOIRÉ AI sedang mengetik...";
       try {
-        const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent?key=" + encodeURIComponent(geminiKey), {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: aiPersona }] },
-            contents: [{ role: "user", parts: [{ text: userText }] }],
-            safetySettings: [
-              { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_NONE" },
-              { category: "HARM_CATEGORY_HATE_SPEECH", threshold: "BLOCK_NONE" },
-              { category: "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold: "BLOCK_NONE" },
-              { category: "HARM_CATEGORY_DANGEROUS_CONTENT", threshold: "BLOCK_NONE" }
-            ]
-          })
-        });
+        const res = await fetch(
+          "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=" + encodeURIComponent(geminiKey),
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: aiPersona }] },
+              contents: [{ role: "user", parts: [{ text: userText }] }],
+            }),
+          }
+        );
+
         const data = await res.json();
+
         if (data.error) {
-          pushMessage(AI_ID, { sender: "them", type: "chat", text: "Error API: " + data.error.message, time: getTimeNow() });
+          pushMessage(AI_ID, { sender: "them", type: "chat",
+            text: "⚠️ Error API: " + data.error.message + "\n\nCek API Key kamu valid & masih punya quota.",
+            time: getTimeNow() });
         } else {
           const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "Hmm, aku bingung mau jawab apa.";
           pushMessage(AI_ID, { sender: "them", type: "chat", text: reply, time: getTimeNow() });
         }
       } catch (e) {
-        pushMessage(AI_ID, { sender: "them", type: "chat", text: "Gagal terhubung ke server Gemini.", time: getTimeNow() });
+        pushMessage(AI_ID, { sender: "them", type: "chat",
+          text: "Gagal terhubung ke server Gemini: " + e.message,
+          time: getTimeNow() });
       }
+
       document.getElementById("activeStatus").textContent = "● Online — Selalu fast respon";
     }
 
@@ -1078,7 +1118,6 @@
       renderChatList();
     }
 
-    /* ================= SPOTIFY MINI PLAYER ================= */
     function toggleSpotify() {
       document.getElementById("spotifyBox").classList.toggle("open");
     }
@@ -1091,7 +1130,6 @@
       document.getElementById("spotifyUrlInput").value = "";
     }
 
-    /* ================= STICKER MAKER HYPE ================= */
     function initDefaultStickers() {
       if (customStickers.length === 0) {
         const defaults = [
@@ -1195,7 +1233,6 @@
       toggleStickerDrawer();
     }
 
-    /* ================= SETTINGS (PROFIL, BLOKIR, AI) ================= */
     function openSettings(tabName) {
       tempAvatarData = myProfile.avatar;
       document.getElementById("editUsernameInput").value = myProfile.username;
@@ -1295,7 +1332,6 @@
       alert("Setting NOIRÉ AI berhasil disimpan!");
     }
 
-    /* ================= CALLING ================= */
     async function startCall(isVideo) {
       if (activeChatId === AI_ID) return;
       try {
@@ -1326,7 +1362,6 @@
       document.getElementById("callOverlay").classList.remove("open");
     }
 
-    /* ================= UTILS ================= */
     function openModal(id) { document.getElementById(id).classList.add("open"); }
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
     function escapeHtml(str) {
