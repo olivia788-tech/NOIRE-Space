@@ -751,7 +751,6 @@
     if (!Array.isArray(blockedIds)) blockedIds = [];
     if (!Array.isArray(customStickers)) customStickers = [];
 
-    // Auto-bersihkan kontak rusak
     (function sanitizeContacts() {
       let changed = false;
       Object.keys(contacts).forEach(function (k) {
@@ -778,19 +777,16 @@
     let stickerUploadedImg = null;
     let tempStoryFile = null;
 
-    // Anonymous Chat states
     let anonLobbyPeer = null;
     let anonConn = null;
-    let anonState = "idle"; // idle, searching, connected
+    let anonState = "idle";
 
-    // Voice Recorder states
     let chatRecorder = null;
     let chatAudioChunks = [];
     let noteRecorder = null;
     let noteAudioChunks = [];
     let tempNoteAudioData = "";
 
-    // Quiz Bank (Nasional & Internasional)
     const QUIZ_BANK = [
       { cat: "nasional", q: "Ibu kota Provinsi Kalimantan Timur adalah...", opts: ["Balikpapan", "Samarinda", "Bontang", "Tarakan"], ans: 1 },
       { cat: "nasional", q: "Siapakah pencipta lagu kebangsaan Indonesia Raya?", opts: ["Ismail Marzuki", "W.R. Supratman", "Kusbini", "Ibu Sud"], ans: 1 },
@@ -881,7 +877,7 @@
       safeSaveStorage("noireTheme", themeClass);
     }
 
-    /* ================= ANONYMOUS CHAT (SERVERLESS LOBBY) ================= */
+    /* ================= ANONYMOUS CHAT ================= */
     function updateAnonUI() {
       const label = document.getElementById("anonStatusLabel");
       const btnFind = document.getElementById("btnAnonFind");
@@ -1626,21 +1622,18 @@
       const list = document.getElementById("chatList");
       list.innerHTML = "";
 
-      // NOIRÉ AI
       const aiItem = document.createElement("div");
       aiItem.className = "chat-item" + (activeChatId === AI_ID ? " active" : "");
       aiItem.onclick = function () { openChat(AI_ID); };
       aiItem.innerHTML = '<div class="avatar">✦</div><div class="chat-meta"><div class="chat-name-row"><span class="chat-name">NOIRÉ AI</span><span class="badge-ai">AI</span></div><div class="chat-preview">' + escapeHtml(getPreviewText(AI_ID) || "Siap ngobrol kapan aja!") + '</div></div>';
       list.appendChild(aiItem);
 
-      // Anonymous Chat
       const anonItem = document.createElement("div");
       anonItem.className = "chat-item" + (activeChatId === ANON_ID ? " active" : "");
       anonItem.onclick = function () { openChat(ANON_ID); };
       anonItem.innerHTML = '<div class="avatar">🎭</div><div class="chat-meta"><div class="chat-name-row"><span class="chat-name">Anonymous Chat</span><span class="badge-anon">ACAK</span></div><div class="chat-preview">Chat online tanpa perlu ID</div></div>';
       list.appendChild(anonItem);
 
-      // Groups
       Object.values(groups).forEach(function (g) {
         if (!g || !g.id || !g.name) return;
         const item = document.createElement("div");
@@ -1650,7 +1643,6 @@
         list.appendChild(item);
       });
 
-      // Contacts
       Object.values(contacts).forEach(function (c) {
         if (!c || !c.id || !c.username || blockedIds.includes(c.id)) return;
         const item = document.createElement("div");
@@ -1821,7 +1813,7 @@
 
       try {
         const controller = new AbortController();
-        const timeoutId = setTimeout(function () { controller.abort(); }, 15000);
+        const timeoutId = setTimeout(function () { controller.abort(); }, 30000);
 
         const res = await fetch(WORKER_URL, {
           method: "POST",
@@ -1831,7 +1823,7 @@
             systemInstruction: { parts: [{ text: aiPersona }] },
             contents: [{ role: "user", parts: [{ text: userText }] }],
             generationConfig: {
-              maxOutputTokens: 300,
+              maxOutputTokens: 800,
               temperature: 0.7
             }
           })
@@ -2121,7 +2113,7 @@
       document.getElementById("callOverlay").classList.remove("open");
     }
 
-    /* ================= UTILS ================= */
+    /* ================= UTILS & SEARCH ================= */
     function openModal(id) {
       const el = document.getElementById(id);
       if (el) el.classList.add("open");
@@ -2134,7 +2126,6 @@
       return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
-    // ===== FITUR SEARCH TEMAN =====
     let searchTimeout = null;
     function debounceSearch() {
       clearTimeout(searchTimeout);
