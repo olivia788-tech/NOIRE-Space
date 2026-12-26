@@ -8,75 +8,32 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg-main: #0e0e11;
-      --bg-sidebar: #16161b;
-      --bg-card: #1f1f27;
-      --bg-hover: #292934;
-      --text-main: #f3f3f6;
-      --text-muted: #9a9aa8;
-      --accent: #e5b869;
-      --accent-text: #111111;
-      --bubble-me: #e5b869;
-      --bubble-me-text: #111111;
-      --bubble-them: #24242e;
-      --bubble-them-text: #f3f3f6;
-      --border: #2c2c38;
-      --danger: #ff4d6d;
-      --success: #00b894;
+      --bg-main: #0e0e11; --bg-sidebar: #16161b; --bg-card: #1f1f27; --bg-hover: #292934;
+      --text-main: #f3f3f6; --text-muted: #9a9aa8; --accent: #e5b869; --accent-text: #111111;
+      --bubble-me: #e5b869; --bubble-me-text: #111111; --bubble-them: #24242e; --bubble-them-text: #f3f3f6;
+      --border: #2c2c38; --danger: #ff4d6d; --success: #00b894;
     }
-
     body.theme-wa {
-      --bg-main: #0b141a;
-      --bg-sidebar: #111b21;
-      --bg-card: #202c33;
-      --bg-hover: #2a3942;
-      --text-main: #e9edef;
-      --text-muted: #8696a0;
-      --accent: #00a884;
-      --accent-text: #ffffff;
-      --bubble-me: #005c4b;
-      --bubble-me-text: #e9edef;
-      --bubble-them: #202c33;
-      --bubble-them-text: #e9edef;
+      --bg-main: #0b141a; --bg-sidebar: #111b21; --bg-card: #202c33; --bg-hover: #2a3942;
+      --text-main: #e9edef; --text-muted: #8696a0; --accent: #00a884; --accent-text: #ffffff;
+      --bubble-me: #005c4b; --bubble-me-text: #e9edef; --bubble-them: #202c33; --bubble-them-text: #e9edef;
       --border: #222e35;
     }
-
     body.theme-ig {
-      --bg-main: #000000;
-      --bg-sidebar: #121212;
-      --bg-card: #1e1e1e;
-      --bg-hover: #2a2a2a;
-      --text-main: #ffffff;
-      --text-muted: #a8a8a8;
-      --accent: #ff2e63;
-      --accent-text: #ffffff;
-      --bubble-me: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
-      --bubble-me-text: #ffffff;
-      --bubble-them: #262626;
-      --bubble-them-text: #ffffff;
-      --border: #262626;
+      --bg-main: #000000; --bg-sidebar: #121212; --bg-card: #1e1e1e; --bg-hover: #2a2a2a;
+      --text-main: #ffffff; --text-muted: #a8a8a8; --accent: #ff2e63; --accent-text: #ffffff;
+      --bubble-me: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045); --bubble-me-text: #ffffff;
+      --bubble-them: #262626; --bubble-them-text: #ffffff; --border: #262626;
     }
-
     body.theme-light {
-      --bg-main: #f4f5f7;
-      --bg-sidebar: #ffffff;
-      --bg-card: #eef0f4;
-      --bg-hover: #e2e5ec;
-      --text-main: #18181b;
-      --text-muted: #6b7280;
-      --accent: #18181b;
-      --accent-text: #ffffff;
-      --bubble-me: #18181b;
-      --bubble-me-text: #ffffff;
-      --bubble-them: #ffffff;
-      --bubble-them-text: #18181b;
+      --bg-main: #f4f5f7; --bg-sidebar: #ffffff; --bg-card: #eef0f4; --bg-hover: #e2e5ec;
+      --text-main: #18181b; --text-muted: #6b7280; --accent: #18181b; --accent-text: #ffffff;
+      --bubble-me: #18181b; --bubble-me-text: #ffffff; --bubble-them: #ffffff; --bubble-them-text: #18181b;
       --border: #e5e7eb;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
     body { background: var(--bg-main); color: var(--text-main); height: 100vh; overflow: hidden; display: flex; }
 
-    /* Login Overlay */
     #loginOverlay {
       position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 999;
       display: flex; align-items: center; justify-content: center; backdrop-filter: blur(8px);
@@ -93,9 +50,8 @@
     }
     .btn-primary {
       background: var(--accent); color: var(--accent-text); border: none; padding: 10px 16px;
-      border-radius: 12px; font-weight: 600; cursor: pointer; font-size: 13px; transition: 0.2s;
+      border-radius: 12px; font-weight: 600; cursor: pointer; font-size: 13px;
     }
-    .btn-primary:hover { opacity: 0.9; }
     .btn-secondary {
       background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border);
       padding: 8px 12px; border-radius: 12px; cursor: pointer; font-size: 12px;
@@ -105,7 +61,6 @@
       border-radius: 10px; cursor: pointer; font-size: 12px; font-weight: 600;
     }
 
-    /* Layout */
     .app-container { display: flex; width: 100%; height: 100vh; }
     .sidebar {
       width: 356px; background: var(--bg-sidebar); border-right: 1px solid var(--border);
@@ -120,19 +75,14 @@
     .icon-btn {
       width: 33px; height: 33px; border-radius: 10px; border: 1px solid var(--border);
       background: var(--bg-card); color: var(--text-main); cursor: pointer;
-      display: flex; align-items: center; justify-content: center; font-size: 14px; transition: 0.2s;
-      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0;
     }
-    .icon-btn:hover { background: var(--bg-hover); }
-    .icon-btn.recording { background: var(--danger); color: #fff; border-color: var(--danger); animation: pulse 1s infinite; }
-    @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.08); } 100% { transform: scale(1); } }
-
+    .icon-btn.recording { background: var(--danger); color: #fff; border-color: var(--danger); }
     .lang-select {
       background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border);
       border-radius: 10px; padding: 6px 8px; font-size: 12px; font-weight: 600; cursor: pointer; outline: none;
     }
 
-    /* Profile Card */
     .profile-bar {
       padding: 10px 14px; display: flex; align-items: center; justify-content: space-between;
       background: var(--bg-card); margin: 10px 12px 6px; border-radius: 14px; gap: 8px;
@@ -141,14 +91,10 @@
     .avatar {
       width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--accent-text);
       display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px;
-      flex-shrink: 0; overflow: hidden; object-fit: cover;
+      flex-shrink: 0; overflow: hidden;
     }
     .avatar img { width: 100%; height: 100%; object-fit: cover; }
-    .avatar.story-ring {
-      border: 2.5px solid #ff2e63; padding: 2px; background: var(--bg-sidebar);
-      box-shadow: 0 0 8px rgba(255, 46, 99, 0.5);
-    }
-    .profile-info { min-width: 0; }
+    .avatar.story-ring { border: 2.5px solid #ff2e63; padding: 2px; background: var(--bg-sidebar); }
     .profile-name { font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .profile-id { font-size: 11px; color: var(--accent); font-family: monospace; }
     .copy-id-btn {
@@ -156,27 +102,21 @@
       padding: 5px 9px; border-radius: 8px; font-size: 11px; cursor: pointer; font-weight: 600;
     }
 
-    /* Stories & Notes Bar */
     .strip-section { padding: 8px 12px; border-bottom: 1px solid var(--border); }
     .strip-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
     .strip-title { font-size: 10px; color: var(--text-muted); font-weight: 700; letter-spacing: 0.8px; }
     .strip-list { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; }
-    .note-item {
-      display: flex; flex-direction: column; align-items: center; width: 68px; flex-shrink: 0; cursor: pointer;
-    }
+    .note-item { display: flex; flex-direction: column; align-items: center; width: 68px; flex-shrink: 0; cursor: pointer; }
     .note-bubble {
-      background: var(--bg-card); border: 1px solid var(--border); color: var(--text-main);
-      font-size: 10px; padding: 3px 6px; border-radius: 10px; max-width: 68px;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 4px; text-align: center;
+      background: var(--bg-card); border: 1px solid var(--border); font-size: 10px; padding: 3px 6px;
+      border-radius: 10px; max-width: 68px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 4px;
     }
-    .note-bubble.voice-note { border-color: var(--accent); color: var(--accent); font-weight: 600; }
     .note-name { font-size: 11px; color: var(--text-muted); margin-top: 3px; max-width: 66px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-    /* Chat List */
     .chat-list { flex: 1; overflow-y: auto; padding: 8px 10px; }
     .chat-item {
       display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px;
-      cursor: pointer; transition: 0.15s; margin-bottom: 4px;
+      cursor: pointer; margin-bottom: 4px;
     }
     .chat-item:hover, .chat-item.active { background: var(--bg-hover); }
     .chat-meta { flex: 1; min-width: 0; }
@@ -187,7 +127,6 @@
     .badge-anon { background: #ff2e63; color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 6px; font-weight: 700; }
     .chat-preview { font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; min-height: 15px; }
 
-    /* Spotify Mini Player */
     .spotify-box {
       margin: 6px 12px; background: var(--bg-card); border: 1px solid var(--border);
       border-radius: 14px; padding: 8px; display: none; flex-direction: column; gap: 6px;
@@ -198,25 +137,19 @@
       flex: 1; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border);
       background: var(--bg-main); color: var(--text-main); font-size: 11px; outline: none;
     }
-    .spotify-top button {
-      background: #1DB954; color: #000; border: none; border-radius: 8px; padding: 0 10px;
-      font-weight: 700; font-size: 11px; cursor: pointer;
-    }
+    .spotify-top button { background: #1DB954; color: #000; border: none; border-radius: 8px; padding: 0 10px; font-weight: 700; font-size: 11px; cursor: pointer; }
     #spotifyFrame { width: 100%; height: 80px; border-radius: 10px; border: none; }
 
-    /* Theme Bar */
     .theme-bar {
       padding: 10px 14px; border-top: 1px solid var(--border); display: flex;
       align-items: center; justify-content: space-between; font-size: 12px; color: var(--text-muted);
     }
     .theme-dots { display: flex; gap: 8px; }
     .dot { width: 18px; height: 18px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; }
-    .dot-gold { background: #e5b869; }
-    .dot-wa { background: #00a884; }
+    .dot-gold { background: #e5b869; } .dot-wa { background: #00a884; }
     .dot-ig { background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045); }
     .dot-light { background: #ffffff; border-color: #999; }
 
-    /* Main Chat Area */
     .chat-area { flex: 1; display: flex; flex-direction: column; background: var(--bg-main); position: relative; min-width: 0; }
     .chat-header {
       padding: 12px 18px; border-bottom: 1px solid var(--border); background: var(--bg-sidebar);
@@ -230,33 +163,19 @@
     }
     .anon-banner.open { display: flex; }
     .messages { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
-    .msg {
-      max-width: 72%; padding: 10px 14px; border-radius: 16px; font-size: 14px; line-height: 1.45;
-      word-wrap: break-word; position: relative;
-    }
+    .msg { max-width: 72%; padding: 10px 14px; border-radius: 16px; font-size: 14px; line-height: 1.45; word-wrap: break-word; }
     .msg.me { align-self: flex-end; background: var(--bubble-me); color: var(--bubble-me-text); border-bottom-right-radius: 4px; }
     .msg.them { align-self: flex-start; background: var(--bubble-them); color: var(--bubble-them-text); border-bottom-left-radius: 4px; }
-    .msg.system-msg {
-      align-self: center; background: var(--bg-card); color: var(--text-muted);
-      font-size: 12px; padding: 6px 14px; border-radius: 20px; max-width: 90%; text-align: center;
-    }
+    .msg.system-msg { align-self: center; background: var(--bg-card); color: var(--text-muted); font-size: 12px; padding: 6px 14px; border-radius: 20px; }
     .msg-sender-name { font-size: 11px; font-weight: 700; color: var(--accent); margin-bottom: 3px; }
-    .msg-translated {
-      margin-top: 6px; padding-top: 5px; border-top: 1px dashed rgba(255,255,255,0.18);
-      font-size: 12px; opacity: 0.88; font-style: italic;
-    }
+    .msg-translated { margin-top: 6px; padding-top: 5px; border-top: 1px dashed rgba(255,255,255,0.18); font-size: 12px; opacity: 0.88; font-style: italic; }
     .msg.sticker-msg { background: transparent !important; padding: 2px; }
     .msg.sticker-msg img { width: 140px; height: 140px; object-fit: contain; border-radius: 12px; }
     .msg img.chat-photo { max-width: 260px; max-height: 260px; border-radius: 10px; display: block; margin-bottom: 4px; }
-    .msg video.chat-video { max-width: 280px; max-height: 240px; border-radius: 10px; display: block; margin-bottom: 4px; background: #000; }
     .msg audio.chat-audio { width: 220px; max-width: 100%; height: 36px; display: block; }
     .msg-time { font-size: 10px; opacity: 0.65; margin-top: 4px; text-align: right; }
 
-    /* Input & Sticker Drawer */
-    .input-bar {
-      padding: 12px 16px; border-top: 1px solid var(--border); background: var(--bg-sidebar);
-      display: flex; gap: 8px; align-items: center;
-    }
+    .input-bar { padding: 12px 16px; border-top: 1px solid var(--border); background: var(--bg-sidebar); display: flex; gap: 8px; align-items: center; }
     .input-bar input[type="text"] {
       flex: 1; padding: 11px 16px; border-radius: 24px; border: 1px solid var(--border);
       background: var(--bg-card); color: var(--text-main); outline: none; font-size: 14px;
@@ -265,61 +184,32 @@
       position: absolute; bottom: 68px; left: 16px; width: 320px; max-height: 280px;
       background: var(--bg-sidebar); border: 1px solid var(--border); border-radius: 16px;
       padding: 12px; display: none; flex-direction: column; gap: 10px; z-index: 50;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
     }
     .sticker-drawer.open { display: flex; }
     .sticker-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; overflow-y: auto; max-height: 190px; }
-    .sticker-thumb {
-      width: 100%; aspect-ratio: 1; border-radius: 10px; background: var(--bg-card);
-      cursor: pointer; object-fit: contain; padding: 4px;
-    }
+    .sticker-thumb { width: 100%; aspect-ratio: 1; border-radius: 10px; background: var(--bg-card); cursor: pointer; object-fit: contain; padding: 4px; }
 
-    /* Modals */
-    .modal-bg {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.78); z-index: 200;
-      display: none; align-items: center; justify-content: center; backdrop-filter: blur(4px);
-    }
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.78); z-index: 200; display: none; align-items: center; justify-content: center; }
     .modal-bg.open { display: flex; }
-    .modal {
-      background: var(--bg-sidebar); border: 1px solid var(--border); border-radius: 18px;
-      width: 92%; max-width: 440px; padding: 22px; max-height: 90vh; overflow-y: auto;
-    }
+    .modal { background: var(--bg-sidebar); border: 1px solid var(--border); border-radius: 18px; width: 92%; max-width: 440px; padding: 22px; max-height: 90vh; overflow-y: auto; }
     .modal h3 { margin-bottom: 14px; color: var(--accent); }
     .tabs { display: flex; gap: 6px; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
-    .tab-btn {
-      flex: 1; padding: 8px; border-radius: 10px; border: none; background: var(--bg-card);
-      color: var(--text-muted); cursor: pointer; font-weight: 600; font-size: 12px;
-    }
+    .tab-btn { flex: 1; padding: 8px; border-radius: 10px; border: none; background: var(--bg-card); color: var(--text-muted); cursor: pointer; font-weight: 600; font-size: 12px; }
     .tab-btn.active { background: var(--accent); color: var(--accent-text); }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
+    .tab-panel { display: none; } .tab-panel.active { display: block; }
     .avatar-presets { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 14px; }
-    .preset-opt {
-      width: 38px; height: 38px; border-radius: 50%; background: var(--bg-card);
-      display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 18px;
-    }
-    .blocked-row, .check-row {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 8px 12px; background: var(--bg-card); border-radius: 10px; margin-bottom: 6px; font-size: 13px;
-    }
+    .preset-opt { width: 38px; height: 38px; border-radius: 50%; background: var(--bg-card); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 18px; }
+    .check-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: var(--bg-card); border-radius: 10px; margin-bottom: 6px; font-size: 13px; }
 
-    /* Quiz */
     .quiz-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 12px; }
     .quiz-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--accent); margin-bottom: 8px; font-weight: 700; }
     .quiz-question { font-size: 15px; font-weight: 600; line-height: 1.45; margin-bottom: 14px; }
     .quiz-options { display: flex; flex-direction: column; gap: 8px; }
-    .quiz-opt-btn {
-      width: 100%; text-align: left; padding: 10px 14px; border-radius: 10px;
-      background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border); cursor: pointer; font-size: 13px;
-    }
+    .quiz-opt-btn { width: 100%; text-align: left; padding: 10px 14px; border-radius: 10px; background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border); cursor: pointer; font-size: 13px; }
     .quiz-opt-btn.correct { background: var(--success); color: #fff; border-color: var(--success); }
     .quiz-opt-btn.wrong { background: var(--danger); color: #fff; border-color: var(--danger); }
 
-    /* Call Overlay */
-    #callOverlay {
-      position: fixed; inset: 0; background: rgba(10,10,14,0.95); z-index: 300;
-      display: none; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
-    }
+    #callOverlay { position: fixed; inset: 0; background: rgba(10,10,14,0.95); z-index: 300; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
     #callOverlay.open { display: flex; }
     .video-grid { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
     video#localVideo, video#remoteVideo { width: 320px; max-width: 90vw; border-radius: 16px; background: #000; border: 2px solid var(--border); }
@@ -332,33 +222,31 @@
 </head>
 <body>
 
-  <!-- Login -->
   <div id="loginOverlay">
     <div class="login-box">
       <h1>NOIRÉ</h1>
-      <p id="loginDesc">Chat privat & Anonymous tanpa nomor HP. Story, Notes, Grup, Asah Otak, Musik & AI.</p>
+      <p data-i18n="loginDesc"></p>
       <select class="lang-select" style="width:100%; margin-bottom:12px;" onchange="setLanguage(this.value)">
         <option value="id">🇮🇩 Bahasa Indonesia</option>
         <option value="en">🇬🇧 English</option>
-        <option value="ja">🇯🇵 日本語 (Japanese)</option>
-        <option value="ko">🇰🇷 한국어 (Korean)</option>
-        <option value="ar">🇸🇦 العربية (Arabic)</option>
-        <option value="es">🇪🇸 Español (Spanish)</option>
-        <option value="fr">🇫🇷 Français (French)</option>
-        <option value="de">🇩🇪 Deutsch (German)</option>
+        <option value="ja">🇯🇵 日本語</option>
+        <option value="ko">🇰🇷 한국어</option>
+        <option value="ar">🇸🇦 العربية</option>
+        <option value="es">🇪🇸 Español</option>
+        <option value="fr">🇫🇷 Français</option>
+        <option value="de">🇩🇪 Deutsch</option>
       </select>
-      <input type="text" id="loginUsername" class="input-field" placeholder="Masukkan username kamu..." maxlength="20" onkeypress="if(event.key==='Enter') initAccount()" />
-      <button class="btn-primary" id="loginBtn" style="width:100%" onclick="initAccount()">Masuk & Buat ID</button>
+      <input type="text" id="loginUsername" class="input-field" onkeypress="if(event.key==='Enter') initAccount()" />
+      <button class="btn-primary" style="width:100%" data-i18n="loginBtn" onclick="initAccount()"></button>
     </div>
   </div>
 
-  <!-- Main App -->
   <div class="app-container">
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
         <div class="brand">NOIRÉ</div>
         <div class="header-actions">
-          <select id="langSelect" class="lang-select" onchange="setLanguage(this.value)" title="Language">
+          <select id="langSelect" class="lang-select" onchange="setLanguage(this.value)">
             <option value="id">🇮🇩 ID</option>
             <option value="en">🇬🇧 EN</option>
             <option value="ja">🇯🇵 JA</option>
@@ -368,11 +256,11 @@
             <option value="fr">🇫🇷 FR</option>
             <option value="de">🇩🇪 DE</option>
           </select>
-          <button class="icon-btn" onclick="openChat(ANON_ID)" title="Anon">🎭</button>
-          <button class="icon-btn" onclick="openModal('addFriendModal')" title="Add ID">+</button>
-          <button class="icon-btn" onclick="openCreateGroupModal()" title="Group">👥</button>
-          <button class="icon-btn" onclick="toggleSpotify()" title="Spotify">🎵</button>
-          <button class="icon-btn" onclick="openSettings()" title="Settings">⚙️</button>
+          <button class="icon-btn" onclick="openChat(ANON_ID)">🎭</button>
+          <button class="icon-btn" onclick="openModal('addFriendModal')">+</button>
+          <button class="icon-btn" onclick="openCreateGroupModal()">👥</button>
+          <button class="icon-btn" onclick="toggleSpotify()">🎵</button>
+          <button class="icon-btn" onclick="openSettings()">⚙️</button>
         </div>
       </div>
 
@@ -386,22 +274,22 @@
         </div>
         <div style="display:flex; gap:5px; flex-shrink:0;">
           <button class="copy-id-btn" onclick="openSettings('profil')">✏️</button>
-          <button class="copy-id-btn" id="copyIdBtn" onclick="copyMyId()">Salin ID</button>
+          <button class="copy-id-btn" data-i18n="copyId" onclick="copyMyId()"></button>
         </div>
       </div>
 
       <div class="strip-section">
         <div class="strip-header">
-          <span class="strip-title" id="storyTitle">STORY</span>
-          <button class="copy-id-btn" style="padding:2px 7px; font-size:10px;" onclick="openModal('storyUploadModal')">+ Story</button>
+          <span class="strip-title" data-i18n="storyTitle"></span>
+          <button class="copy-id-btn" style="padding:2px 7px; font-size:10px;" data-i18n="addStory" onclick="openModal('storyUploadModal')"></button>
         </div>
         <div class="strip-list" id="storiesList"></div>
       </div>
 
       <div class="strip-section">
         <div class="strip-header">
-          <span class="strip-title" id="notesTitle">NOTES</span>
-          <button class="copy-id-btn" style="padding:2px 7px; font-size:10px;" onclick="openModal('noteModal')">+ Note</button>
+          <span class="strip-title" data-i18n="notesTitle"></span>
+          <button class="copy-id-btn" style="padding:2px 7px; font-size:10px;" data-i18n="addNote" onclick="openModal('noteModal')"></button>
         </div>
         <div class="strip-list" id="notesList"></div>
       </div>
@@ -410,19 +298,19 @@
 
       <div class="spotify-box" id="spotifyBox">
         <div class="spotify-top">
-          <input type="text" id="spotifyUrlInput" placeholder="Spotify track/playlist URL..." />
-          <button onclick="loadSpotify()">Play</button>
+          <input type="text" id="spotifyUrlInput" />
+          <button data-i18n="playBtn" onclick="loadSpotify()"></button>
         </div>
         <iframe id="spotifyFrame" src="https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
       </div>
 
       <div class="theme-bar">
-        <span id="themeLabel">Tema</span>
+        <span data-i18n="themeLabel"></span>
         <div class="theme-dots">
-          <div class="dot dot-gold" onclick="setTheme('')" title="Noiré Gold"></div>
-          <div class="dot dot-wa" onclick="setTheme('theme-wa')" title="WhatsApp"></div>
-          <div class="dot dot-ig" onclick="setTheme('theme-ig')" title="Instagram"></div>
-          <div class="dot dot-light" onclick="setTheme('theme-light')" title="Light"></div>
+          <div class="dot dot-gold" onclick="setTheme('')"></div>
+          <div class="dot dot-wa" onclick="setTheme('theme-wa')"></div>
+          <div class="dot dot-ig" onclick="setTheme('theme-ig')"></div>
+          <div class="dot dot-light" onclick="setTheme('theme-light')"></div>
         </div>
       </div>
     </aside>
@@ -430,7 +318,7 @@
     <main class="chat-area">
       <div class="chat-header">
         <div class="chat-header-left">
-          <button class="icon-btn" onclick="toggleSidebarMobile()" title="Menu">☰</button>
+          <button class="icon-btn" onclick="toggleSidebarMobile()">☰</button>
           <div class="avatar" id="activeAvatar">✦</div>
           <div>
             <div class="chat-name" id="activeName">NOIRÉ AI</div>
@@ -438,7 +326,7 @@
           </div>
         </div>
         <div class="header-actions">
-          <button class="btn-secondary" id="btnAutoTranslate" onclick="toggleAutoTranslate()">🌐 Auto-Translate: OFF</button>
+          <button class="btn-secondary" id="btnAutoTranslate" onclick="toggleAutoTranslate()"></button>
           <button class="icon-btn" id="btnVoiceCall" style="display:none" onclick="startCall(false)">📞</button>
           <button class="icon-btn" id="btnVideoCall" style="display:none" onclick="startCall(true)">📹</button>
           <button class="icon-btn" onclick="clearCurrentChat()">🗑️</button>
@@ -446,10 +334,10 @@
       </div>
 
       <div class="anon-banner" id="anonBanner">
-        <span id="anonStatusLabel">Klik "Cari Partner" untuk ngobrol acak tanpa ID.</span>
+        <span data-i18n="anonHint"></span>
         <div style="display:flex; gap:6px; flex-shrink:0;">
-          <button class="btn-primary" id="btnAnonFind" style="padding:6px 12px; font-size:12px;" onclick="startAnonMatch()">🔍 Cari Partner</button>
-          <button class="btn-danger" id="btnAnonStop" style="display:none; padding:6px 12px; font-size:12px;" onclick="stopAnonChat()">Akhiri</button>
+          <button class="btn-primary" id="btnAnonFind" style="padding:6px 12px; font-size:12px;" data-i18n="findPartner" onclick="startAnonMatch()"></button>
+          <button class="btn-danger" id="btnAnonStop" style="display:none; padding:6px 12px; font-size:12px;" data-i18n="stopAnon" onclick="stopAnonChat()"></button>
         </div>
       </div>
 
@@ -457,8 +345,8 @@
 
       <div class="sticker-drawer" id="stickerDrawer">
         <div style="display:flex; justify-content:space-between; align-items:center;">
-          <strong style="font-size:13px;">Stiker</strong>
-          <button class="btn-primary" style="padding:5px 10px; font-size:11px;" onclick="openModal('stickerMakerModal')">+ Bikin</button>
+          <strong style="font-size:13px;" data-i18n="stickerTitle"></strong>
+          <button class="btn-primary" style="padding:5px 10px; font-size:11px;" data-i18n="makeSticker" onclick="openModal('stickerMakerModal')"></button>
         </div>
         <div class="sticker-grid" id="stickerGrid"></div>
       </div>
@@ -470,148 +358,137 @@
         <button class="icon-btn" onclick="document.getElementById('chatFileInput').click()">📎</button>
         <button class="icon-btn" id="btnChatVoice" onclick="toggleChatVoiceRecord()">🎤</button>
         <button class="icon-btn" onclick="openQuizModal()">🎮</button>
-        <input type="text" id="messageInput" placeholder="Ketik pesan..." onkeypress="if(event.key==='Enter') sendMessage()" />
-        <button class="btn-primary" id="sendBtn" onclick="sendMessage()">Kirim</button>
+        <input type="text" id="messageInput" onkeypress="if(event.key==='Enter') sendMessage()" />
+        <button class="btn-primary" data-i18n="sendBtn" onclick="sendMessage()"></button>
       </div>
     </main>
   </div>
 
-  <!-- Add Friend Modal -->
+  <!-- Modals -->
   <div class="modal-bg" id="addFriendModal">
     <div class="modal">
-      <h3>Tambah Teman</h3>
+      <h3 data-i18n="addFriendTitle"></h3>
       <input type="text" id="friendIdInput" class="input-field" placeholder="NOIRE-1234" />
       <div style="display:flex; justify-content:flex-end; gap:8px;">
-        <button class="btn-secondary" onclick="closeModal('addFriendModal')">Batal</button>
-        <button class="btn-primary" onclick="addFriend()">Tambah</button>
+        <button class="btn-secondary" data-i18n="cancelBtn" onclick="closeModal('addFriendModal')"></button>
+        <button class="btn-primary" data-i18n="addBtn" onclick="addFriend()"></button>
       </div>
     </div>
   </div>
 
-  <!-- Create Group Modal -->
   <div class="modal-bg" id="createGroupModal">
     <div class="modal">
-      <h3>Buat Grup</h3>
-      <input type="text" id="groupNameInput" class="input-field" placeholder="Nama grup..." maxlength="25" />
+      <h3 data-i18n="createGroupTitle"></h3>
+      <input type="text" id="groupNameInput" class="input-field" maxlength="25" />
       <div id="groupMembersList" style="max-height:160px; overflow-y:auto; margin-bottom:14px;"></div>
       <div style="display:flex; justify-content:flex-end; gap:8px;">
-        <button class="btn-secondary" onclick="closeModal('createGroupModal')">Batal</button>
-        <button class="btn-primary" onclick="createGroup()">Buat</button>
+        <button class="btn-secondary" data-i18n="cancelBtn" onclick="closeModal('createGroupModal')"></button>
+        <button class="btn-primary" data-i18n="createBtn" onclick="createGroup()"></button>
       </div>
     </div>
   </div>
 
-  <!-- Story Upload Modal -->
   <div class="modal-bg" id="storyUploadModal">
     <div class="modal">
-      <h3>Buat Story</h3>
+      <h3 data-i18n="storyModalTitle"></h3>
       <input type="file" id="storyFileInput" accept="image/*,video/*" class="input-field" onchange="handleStoryFile(event)" />
-      <input type="text" id="storyCaptionInput" class="input-field" placeholder="Caption..." maxlength="80" />
+      <input type="text" id="storyCaptionInput" class="input-field" maxlength="80" />
       <div style="display:flex; justify-content:flex-end; gap:8px;">
-        <button class="btn-secondary" onclick="closeModal('storyUploadModal')">Batal</button>
-        <button class="btn-primary" onclick="saveMyStory()">Upload</button>
+        <button class="btn-secondary" data-i18n="cancelBtn" onclick="closeModal('storyUploadModal')"></button>
+        <button class="btn-primary" data-i18n="uploadBtn" onclick="saveMyStory()"></button>
       </div>
     </div>
   </div>
 
-  <!-- Note Modal -->
   <div class="modal-bg" id="noteModal">
     <div class="modal">
-      <h3>Update Note</h3>
-      <input type="text" id="myNoteInput" class="input-field" placeholder="Note singkat (maks 40 huruf)..." maxlength="40" />
+      <h3 data-i18n="noteModalTitle"></h3>
+      <input type="text" id="myNoteInput" class="input-field" maxlength="40" />
       <div style="display:flex; justify-content:flex-end; gap:8px;">
-        <button class="btn-secondary" onclick="closeModal('noteModal')">Batal</button>
-        <button class="btn-primary" onclick="saveMyNote()">Simpan</button>
+        <button class="btn-secondary" data-i18n="cancelBtn" onclick="closeModal('noteModal')"></button>
+        <button class="btn-primary" data-i18n="saveBtn" onclick="saveMyNote()"></button>
       </div>
     </div>
   </div>
 
-  <!-- Sticker Maker Modal -->
   <div class="modal-bg" id="stickerMakerModal">
     <div class="modal">
-      <h3>Bikin Stiker Teks</h3>
-      <input type="text" id="stickerTextInput" class="input-field" placeholder="Teks stiker (misal: GAS!)" maxlength="16" />
+      <h3 data-i18n="stickerMakerTitle"></h3>
+      <input type="text" id="stickerTextInput" class="input-field" maxlength="16" />
       <div style="display:flex; justify-content:flex-end; gap:8px;">
-        <button class="btn-secondary" onclick="closeModal('stickerMakerModal')">Batal</button>
-        <button class="btn-primary" onclick="createCustomSticker()">Simpan & Kirim</button>
+        <button class="btn-secondary" data-i18n="cancelBtn" onclick="closeModal('stickerMakerModal')"></button>
+        <button class="btn-primary" data-i18n="saveSendBtn" onclick="createCustomSticker()"></button>
       </div>
     </div>
   </div>
 
-  <!-- Quiz Modal -->
   <div class="modal-bg" id="quizModal">
     <div class="modal">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3 id="quizTitle" style="margin:0;">Asah Otak 🧠</h3>
+        <h3 data-i18n="quizTitle" style="margin:0;"></h3>
         <span style="font-size:12px; font-weight:700; color:var(--accent);">
-          <span id="quizScoreLabel">Skor</span>: <span id="quizScoreDisplay">0</span>
+          <span data-i18n="quizScore"></span>: <span id="quizScoreDisplay">0</span>
         </span>
       </div>
       <div class="tabs">
-        <button class="tab-btn active" id="qTab-all" onclick="setQuizCategory('all')">Campuran</button>
-        <button class="tab-btn" id="qTab-nasional" onclick="setQuizCategory('nasional')">🇮🇩 Nasional</button>
-        <button class="tab-btn" id="qTab-internasional" onclick="setQuizCategory('internasional')">🌍 Internasional</button>
+        <button class="tab-btn active" id="qTab-all" data-i18n="quizAll" onclick="setQuizCategory('all')"></button>
+        <button class="tab-btn" id="qTab-nasional" data-i18n="quizNational" onclick="setQuizCategory('nasional')"></button>
+        <button class="tab-btn" id="qTab-internasional" data-i18n="quizIntl" onclick="setQuizCategory('internasional')"></button>
       </div>
       <div class="quiz-card">
-        <div class="quiz-meta">
-          <span id="quizCatLabel">NASIONAL</span>
-          <span id="quizFeedback"></span>
-        </div>
-        <div class="quiz-question" id="quizQuestionText">Memuat pertanyaan...</div>
+        <div class="quiz-meta"><span id="quizCatLabel"></span><span id="quizFeedback"></span></div>
+        <div class="quiz-question" id="quizQuestionText"></div>
         <div class="quiz-options" id="quizOptions"></div>
       </div>
       <div style="display:flex; justify-content:space-between; gap:8px;">
-        <button class="btn-secondary" id="btnQuizNext" onclick="nextQuizQuestion()">Soal Berikutnya</button>
-        <button class="btn-primary" id="btnQuizClose" onclick="closeModal('quizModal')">Selesai</button>
+        <button class="btn-secondary" data-i18n="quizNext" onclick="nextQuizQuestion()"></button>
+        <button class="btn-primary" data-i18n="quizDone" onclick="closeModal('quizModal')"></button>
       </div>
     </div>
   </div>
 
-  <!-- Settings Modal -->
   <div class="modal-bg" id="settingsModal">
     <div class="modal">
-      <h3>Pengaturan</h3>
+      <h3 data-i18n="settingsTitle"></h3>
       <div class="tabs">
-        <button class="tab-btn active" data-tab="profil" onclick="switchSettingsTab('profil')">Profil</button>
-        <button class="tab-btn" data-tab="bahasa" onclick="switchSettingsTab('bahasa')">Bahasa</button>
+        <button class="tab-btn active" data-tab="profil" data-i18n="tabProfile" onclick="switchSettingsTab('profil')"></button>
+        <button class="tab-btn" data-tab="bahasa" data-i18n="tabLang" onclick="switchSettingsTab('bahasa')"></button>
       </div>
       <div class="tab-panel active" id="tab-profil">
-        <input type="text" id="editUsernameInput" class="input-field" placeholder="Username baru..." maxlength="20" />
+        <input type="text" id="editUsernameInput" class="input-field" maxlength="20" />
         <div class="avatar-presets">
           <div class="preset-opt" onclick="setPresetAvatar('🦊')">🦊</div>
           <div class="preset-opt" onclick="setPresetAvatar('🐻')">🐻</div>
           <div class="preset-opt" onclick="setPresetAvatar('🦉')">🦉</div>
           <div class="preset-opt" onclick="setPresetAvatar('⚡')">⚡</div>
         </div>
-        <button class="btn-primary" onclick="saveProfile()">Simpan Profil</button>
+        <button class="btn-primary" data-i18n="saveBtn" onclick="saveProfile()"></button>
       </div>
       <div class="tab-panel" id="tab-bahasa">
-        <label style="font-size:12px; color:var(--text-muted); display:block; margin-bottom:6px;">Bahasa Aplikasi & Terjemahan</label>
         <select class="lang-select" style="width:100%; margin-bottom:12px;" onchange="setLanguage(this.value)">
-          <option value="id">🇮🇩 Bahasa Indonesia (id)</option>
-          <option value="en">🇬🇧 English (en)</option>
-          <option value="ja">🇯🇵 日本語 (ja)</option>
-          <option value="ko">🇰🇷 한국어 (ko)</option>
-          <option value="ar">🇸🇦 العربية (ar)</option>
-          <option value="es">🇪🇸 Español (es)</option>
-          <option value="fr">🇫🇷 Français (fr)</option>
-          <option value="de">🇩🇪 Deutsch (de)</option>
+          <option value="id">🇮🇩 Bahasa Indonesia</option>
+          <option value="en">🇬🇧 English</option>
+          <option value="ja">🇯🇵 日本語</option>
+          <option value="ko">🇰🇷 한국어</option>
+          <option value="ar">🇸🇦 العربية</option>
+          <option value="es">🇪🇸 Español</option>
+          <option value="fr">🇫🇷 Français</option>
+          <option value="de">🇩🇪 Deutsch</option>
         </select>
       </div>
       <div style="display:flex; justify-content:flex-end; margin-top:14px;">
-        <button class="btn-secondary" onclick="closeModal('settingsModal')">Tutup</button>
+        <button class="btn-secondary" data-i18n="closeBtn" onclick="closeModal('settingsModal')"></button>
       </div>
     </div>
   </div>
 
-  <!-- Call Overlay -->
   <div id="callOverlay">
-    <h3 id="callStatusText">Menghubungkan...</h3>
+    <h3 id="callStatusText"></h3>
     <div class="video-grid">
       <video id="localVideo" autoplay muted playsinline></video>
       <video id="remoteVideo" autoplay playsinline></video>
     </div>
-    <button class="btn-danger" onclick="endCall()">Tutup Panggilan</button>
+    <button class="btn-danger" data-i18n="endCall" onclick="endCall()"></button>
   </div>
 
   <script>
@@ -620,312 +497,261 @@
 
     const I18N = {
       id: {
-        dir: 'ltr',
-        loginDesc: 'Chat privat & Anonymous tanpa nomor HP. Story, Notes, Grup, Asah Otak, Musik & AI.',
-        loginPlaceholder: 'Masukkan username kamu...',
-        loginBtn: 'Masuk & Buat ID',
-        copyId: 'Salin ID',
-        storyTitle: 'STORY',
-        notesTitle: 'NOTES',
-        themeLabel: 'Tema',
-        msgPlaceholder: 'Ketik pesan...',
-        sendBtn: 'Kirim',
-        anonHint: 'Klik "Cari Partner" untuk ngobrol acak tanpa ID.',
-        findPartner: '🔍 Cari Partner',
-        stopAnon: 'Akhiri',
-        quizTitle: 'Asah Otak 🧠',
-        quizScore: 'Skor',
-        quizAll: 'Campuran',
-        quizNational: '🇮🇩 Nasional',
-        quizIntl: '🌍 Internasional',
-        quizLoading: 'Memuat pertanyaan...',
-        quizNext: 'Soal Berikutnya',
-        quizDone: 'Selesai',
-        aiGreeting: 'Halo! Aku NOIRÉ AI. Pilih bahasa di pojok kiri atas atau aktifkan Auto-Translate untuk menerjemahkan pesan masuk.'
+        dir: 'ltr', loginDesc: 'Chat privat & Anonymous tanpa nomor HP.', loginPlaceholder: 'Username kamu...',
+        loginBtn: 'Masuk & Buat ID', copyId: 'Salin ID', copied: 'Tersalin!', storyTitle: 'STORY', addStory: '+ Story',
+        notesTitle: 'NOTES', addNote: '+ Note', spotifyPlaceholder: 'Link Spotify...', playBtn: 'Putar',
+        themeLabel: 'Tema', online: '● Online', anonName: 'Anonymous Chat', anonHint: 'Klik Cari Partner untuk ngobrol acak.',
+        findPartner: '🔍 Cari Partner', stopAnon: 'Akhiri', anonConnected: 'Partner anonim terhubung.',
+        anonEnded: 'Sesi anonim berakhir.', autoTranslate: '🌐 Terjemah Otomatis', stickerTitle: 'Stiker',
+        makeSticker: '+ Bikin', msgPlaceholder: 'Ketik pesan...', sendBtn: 'Kirim', addFriendTitle: 'Tambah Teman',
+        addBtn: 'Tambah', createGroupTitle: 'Buat Grup', groupPlaceholder: 'Nama grup...', createBtn: 'Buat',
+        storyModalTitle: 'Buat Story', captionPlaceholder: 'Caption...', uploadBtn: 'Upload',
+        noteModalTitle: 'Update Note', notePlaceholder: 'Note singkat...', saveBtn: 'Simpan',
+        stickerMakerTitle: 'Bikin Stiker', stickerPlaceholder: 'Teks stiker...', saveSendBtn: 'Simpan & Kirim',
+        quizTitle: 'Asah Otak 🧠', quizScore: 'Skor', quizAll: 'Campuran', quizNational: '🇮🇩 Nasional',
+        quizIntl: '🌍 Internasional', quizNext: 'Soal Berikutnya', quizDone: 'Selesai',
+        settingsTitle: 'Pengaturan', tabProfile: 'Profil', tabLang: 'Bahasa', closeBtn: 'Tutup',
+        connecting: 'Menghubungkan...', endCall: 'Tutup Panggilan', noFriends: 'Belum ada teman',
+        aiGreeting: 'Halo! Aku NOIRÉ AI. Semua menu, kuis, dan jawabanku ikut ganti bahasa.',
+        aiReply: (q) => `NOIRÉ AI (ID): Kamu bilang "${q}". Siap bantu!`
       },
       en: {
-        dir: 'ltr',
-        loginDesc: 'Private & Anonymous chat without a phone number. Stories, Notes, Groups, Trivia, Music & AI.',
-        loginPlaceholder: 'Enter your username...',
-        loginBtn: 'Enter & Create ID',
-        copyId: 'Copy ID',
-        storyTitle: 'STORIES',
-        notesTitle: 'NOTES',
-        themeLabel: 'Theme',
-        msgPlaceholder: 'Type a message...',
-        sendBtn: 'Send',
-        anonHint: 'Click "Find Partner" for a random chat without an ID.',
-        findPartner: '🔍 Find Partner',
-        stopAnon: 'End',
-        quizTitle: 'Trivia 🧠',
-        quizScore: 'Score',
-        quizAll: 'Mixed',
-        quizNational: '🇮🇩 National',
-        quizIntl: '🌍 International',
-        quizLoading: 'Loading question...',
-        quizNext: 'Next Question',
-        quizDone: 'Done',
-        aiGreeting: 'Hi! I am NOIRÉ AI. Pick a language at the top-left or enable Auto-Translate for incoming messages.'
+        dir: 'ltr', loginDesc: 'Private & Anonymous chat without a phone number.', loginPlaceholder: 'Your username...',
+        loginBtn: 'Enter & Create ID', copyId: 'Copy ID', copied: 'Copied!', storyTitle: 'STORIES', addStory: '+ Story',
+        notesTitle: 'NOTES', addNote: '+ Note', spotifyPlaceholder: 'Spotify link...', playBtn: 'Play',
+        themeLabel: 'Theme', online: '● Online', anonName: 'Anonymous Chat', anonHint: 'Click Find Partner to chat randomly.',
+        findPartner: '🔍 Find Partner', stopAnon: 'End', anonConnected: 'Anonymous partner connected.',
+        anonEnded: 'Anonymous session ended.', autoTranslate: '🌐 Auto-Translate', stickerTitle: 'Stickers',
+        makeSticker: '+ Create', msgPlaceholder: 'Type a message...', sendBtn: 'Send', addFriendTitle: 'Add Friend',
+        addBtn: 'Add', createGroupTitle: 'Create Group', groupPlaceholder: 'Group name...', createBtn: 'Create',
+        storyModalTitle: 'Create Story', captionPlaceholder: 'Caption...', uploadBtn: 'Upload',
+        noteModalTitle: 'Update Note', notePlaceholder: 'Short note...', saveBtn: 'Save',
+        stickerMakerTitle: 'Sticker Maker', stickerPlaceholder: 'Sticker text...', saveSendBtn: 'Save & Send',
+        quizTitle: 'Trivia 🧠', quizScore: 'Score', quizAll: 'Mixed', quizNational: '🇮🇩 National',
+        quizIntl: '🌍 International', quizNext: 'Next Question', quizDone: 'Done',
+        settingsTitle: 'Settings', tabProfile: 'Profile', tabLang: 'Language', closeBtn: 'Close',
+        connecting: 'Connecting...', endCall: 'End Call', noFriends: 'No friends yet',
+        aiGreeting: 'Hi! I am NOIRÉ AI. Menus, quizzes, and my replies all switch language with you.',
+        aiReply: (q) => `NOIRÉ AI (EN): You said "${q}". Happy to help!`
       },
       ja: {
-        dir: 'ltr',
-        loginDesc: '電話番号不要のプライベート＆匿名チャット。ストーリー、ノート、グループ、クイズ、音楽、AI。',
-        loginPlaceholder: 'ユーザー名を入力...',
-        loginBtn: '参加してID作成',
-        copyId: 'IDコピー',
-        storyTitle: 'ストーリー',
-        notesTitle: 'ノート',
-        themeLabel: 'テーマ',
-        msgPlaceholder: 'メッセージを入力...',
-        sendBtn: '送信',
-        anonHint: 'IDなしでランダムチャットするには「相手を探す」を押してください。',
-        findPartner: '🔍 相手を探す',
-        stopAnon: '終了',
-        quizTitle: 'クイズ 🧠',
-        quizScore: 'スコア',
-        quizAll: 'ミックス',
-        quizNational: '🇮🇩 国内',
-        quizIntl: '🌍 国際',
-        quizLoading: '問題を読み込み中...',
-        quizNext: '次の問題',
-        quizDone: '完了',
-        aiGreeting: 'こんにちは！NOIRÉ AIです。左上で言語を選ぶか、自動翻訳を有効にしてください。'
+        dir: 'ltr', loginDesc: '電話番号不要の匿名＆プライベートチャット。', loginPlaceholder: 'ユーザー名...',
+        loginBtn: '参加してID作成', copyId: 'コピー', copied: '完了!', storyTitle: 'ストーリー', addStory: '+ 投稿',
+        notesTitle: 'ノート', addNote: '+ 追加', spotifyPlaceholder: 'Spotifyリンク...', playBtn: '再生',
+        themeLabel: 'テーマ', online: '● オンライン', anonName: '匿名チャット', anonHint: '相手を探すを押してください。',
+        findPartner: '🔍 相手を探す', stopAnon: '終了', anonConnected: '匿名パートナーと接続しました。',
+        anonEnded: '匿名チャットを終了しました。', autoTranslate: '🌐 自動翻訳', stickerTitle: 'スタンプ',
+        makeSticker: '+ 作成', msgPlaceholder: 'メッセージを入力...', sendBtn: '送信', addFriendTitle: '友達追加',
+        addBtn: '追加', createGroupTitle: 'グループ作成', groupPlaceholder: 'グループ名...', createBtn: '作成',
+        storyModalTitle: 'ストーリー作成', captionPlaceholder: 'キャプション...', uploadBtn: '投稿',
+        noteModalTitle: 'ノート更新', notePlaceholder: '短いメモ...', saveBtn: '保存',
+        stickerMakerTitle: 'スタンプ作成', stickerPlaceholder: '文字...', saveSendBtn: '保存して送信',
+        quizTitle: 'クイズ 🧠', quizScore: 'スコア', quizAll: 'ミックス', quizNational: '🇮🇩 国内',
+        quizIntl: '🌍 国際', quizNext: '次の問題', quizDone: '完了',
+        settingsTitle: '設定', tabProfile: 'プロフィール', tabLang: '言語', closeBtn: '閉じる',
+        connecting: '接続中...', endCall: '通話終了', noFriends: '友達がいません',
+        aiGreeting: 'こんにちは！NOIRÉ AIです。メニューもクイズも返信も選択した言語に切り替わります。',
+        aiReply: (q) => `NOIRÉ AI (JA)：「${q}」ですね。いつでもどうぞ！`
       },
       ko: {
-        dir: 'ltr',
-        loginDesc: '전화번호 없는 프라이빗 & 익명 채팅. 스토리, 노트, 그룹, 퀴즈, 음악, AI.',
-        loginPlaceholder: '사용자 이름을 입력하세요...',
-        loginBtn: '입장 및 ID 생성',
-        copyId: 'ID 복사',
-        storyTitle: '스토리',
-        notesTitle: '노트',
-        themeLabel: '테마',
-        msgPlaceholder: '메시지를 입력하세요...',
-        sendBtn: '전송',
-        anonHint: 'ID 없이 랜덤 채팅하려면 "상대 찾기"를 누르세요.',
-        findPartner: '🔍 상대 찾기',
-        stopAnon: '종료',
-        quizTitle: '퀴즈 🧠',
-        quizScore: '점수',
-        quizAll: '혼합',
-        quizNational: '🇮🇩 국내',
-        quizIntl: '🌍 국제',
-        quizLoading: '질문 불러오는 중...',
-        quizNext: '다음 문제',
-        quizDone: '완료',
-        aiGreeting: '안녕하세요! NOIRÉ AI입니다. 왼쪽 위에서 언어를 선택하거나 자동 번역을 켜보세요.'
+        dir: 'ltr', loginDesc: '전화번호 없는 프라이빗 & 익명 채팅.', loginPlaceholder: '사용자 이름...',
+        loginBtn: '입장 및 ID 생성', copyId: '복사', copied: '복사됨!', storyTitle: '스토리', addStory: '+ 추가',
+        notesTitle: '노트', addNote: '+ 추가', spotifyPlaceholder: 'Spotify 링크...', playBtn: '재생',
+        themeLabel: '테마', online: '● 온라인', anonName: '익명 채팅', anonHint: '상대 찾기를 누르세요.',
+        findPartner: '🔍 상대 찾기', stopAnon: '종료', anonConnected: '익명 상대와 연결되었습니다.',
+        anonEnded: '익명 대화가 종료되었습니다.', autoTranslate: '🌐 자동 번역', stickerTitle: '스티커',
+        makeSticker: '+ 만들기', msgPlaceholder: '메시지 입력...', sendBtn: '전송', addFriendTitle: '친구 추가',
+        addBtn: '추가', createGroupTitle: '그룹 만들기', groupPlaceholder: '그룹 이름...', createBtn: '만들기',
+        storyModalTitle: '스토리 만들기', captionPlaceholder: '설명...', uploadBtn: '업로드',
+        noteModalTitle: '노트 수정', notePlaceholder: '짧은 메모...', saveBtn: '저장',
+        stickerMakerTitle: '스티커 만들기', stickerPlaceholder: '문구...', saveSendBtn: '저장 후 전송',
+        quizTitle: '퀴즈 🧠', quizScore: '점수', quizAll: '혼합', quizNational: '🇮🇩 국내',
+        quizIntl: '🌍 국제', quizNext: '다음 문제', quizDone: '완료',
+        settingsTitle: '설정', tabProfile: '프로필', tabLang: '언어', closeBtn: '닫기',
+        connecting: '연결 중...', endCall: '통화 종료', noFriends: '친구가 없습니다',
+        aiGreeting: '안녕하세요! NOIRÉ AI입니다. 메뉴, 퀴즈, AI 답변까지 모두 선택한 언어로 바뀝니다.',
+        aiReply: (q) => `NOIRÉ AI (KO): "${q}" 말씀이시군요. 도와드릴게요!`
       },
       ar: {
-        dir: 'rtl',
-        loginDesc: 'دردشة خاصة ومجهولة بدون رقم هاتف. قصص، ملاحظات، مجموعات، معلومات، موسيقى وذكاء اصطناعي.',
-        loginPlaceholder: 'أدخل اسم المستخدم...',
-        loginBtn: 'دخول وإنشاء معرّف',
-        copyId: 'نسخ ID',
-        storyTitle: 'القصص',
-        notesTitle: 'الملاحظات',
-        themeLabel: 'المظهر',
-        msgPlaceholder: 'اكتب رسالة...',
-        sendBtn: 'إرسال',
-        anonHint: 'اضغط "بحث عن شريك" للدردشة العشوائية بدون معرّف.',
-        findPartner: '🔍 بحث عن شريك',
-        stopAnon: 'إنهاء',
-        quizTitle: 'تحدي الذكاء 🧠',
-        quizScore: 'النقاط',
-        quizAll: 'متنوع',
-        quizNational: '🇮🇩 وطني',
-        quizIntl: '🌍 دولي',
-        quizLoading: 'جارٍ تحميل السؤال...',
-        quizNext: 'السؤال التالي',
-        quizDone: 'إنهاء',
-        aiGreeting: 'مرحبًا! أنا NOIRÉ AI. اختر لغتك من الأعلى أو فعّل الترجمة التلقائية.'
+        dir: 'rtl', loginDesc: 'دردشة خاصة ومجهولة بدون رقم هاتف.', loginPlaceholder: 'اسم المستخدم...',
+        loginBtn: 'دخول وإنشاء معرّف', copyId: 'نسخ', copied: 'تم النسخ!', storyTitle: 'القصص', addStory: '+ قصة',
+        notesTitle: 'الملاحظات', addNote: '+ ملاحظة', spotifyPlaceholder: 'رابط Spotify...', playBtn: 'تشغيل',
+        themeLabel: 'المظهر', online: '● متصل', anonName: 'دردشة مجهولة', anonHint: 'اضغط بحث عن شريك.',
+        findPartner: '🔍 بحث عن شريك', stopAnon: 'إنهاء', anonConnected: 'تم الاتصال بشريك مجهول.',
+        anonEnded: 'انتهت الجلسة المجهولة.', autoTranslate: '🌐 ترجمة تلقائية', stickerTitle: 'ملصقات',
+        makeSticker: '+ إنشاء', msgPlaceholder: 'اكتب رسالة...', sendBtn: 'إرسال', addFriendTitle: 'إضافة صديق',
+        addBtn: 'إضافة', createGroupTitle: 'إنشاء مجموعة', groupPlaceholder: 'اسم المجموعة...', createBtn: 'إنشاء',
+        storyModalTitle: 'إنشاء قصة', captionPlaceholder: 'تعليق...', uploadBtn: 'رفع',
+        noteModalTitle: 'تحديث ملاحظة', notePlaceholder: 'ملاحظة قصيرة...', saveBtn: 'حفظ',
+        stickerMakerTitle: 'صانع الملصقات', stickerPlaceholder: 'نص الملصق...', saveSendBtn: 'حفظ وإرسال',
+        quizTitle: 'تحدي الذكاء 🧠', quizScore: 'النقاط', quizAll: 'متنوع', quizNational: '🇮🇩 وطني',
+        quizIntl: '🌍 دولي', quizNext: 'السؤال التالي', quizDone: 'إنهاء',
+        settingsTitle: 'الإعدادات', tabProfile: 'الملف', tabLang: 'اللغة', closeBtn: 'إغلاق',
+        connecting: 'جارٍ الاتصال...', endCall: 'إنهاء المكالمة', noFriends: 'لا يوجد أصدقاء',
+        aiGreeting: 'مرحبًا! أنا NOIRÉ AI. القوائم والاختبارات وردودي تتغير حسب لغتك.',
+        aiReply: (q) => `NOIRÉ AI (AR): قلت "${q}". كيف يمكنني مساعدتك؟`
       },
       es: {
-        dir: 'ltr',
-        loginDesc: 'Chat privado y anónimo sin número. Historias, notas, grupos, trivia, música e IA.',
-        loginPlaceholder: 'Escribe tu usuario...',
-        loginBtn: 'Entrar y crear ID',
-        copyId: 'Copiar ID',
-        storyTitle: 'HISTORIAS',
-        notesTitle: 'NOTAS',
-        themeLabel: 'Tema',
-        msgPlaceholder: 'Escribe un mensaje...',
-        sendBtn: 'Enviar',
-        anonHint: 'Pulsa "Buscar pareja" para chatear al azar.',
-        findPartner: '🔍 Buscar pareja',
-        stopAnon: 'Finalizar',
-        quizTitle: 'Trivia 🧠',
-        quizScore: 'Puntos',
-        quizAll: 'Mixto',
-        quizNational: '🇮🇩 Nacional',
-        quizIntl: '🌍 Internacional',
-        quizLoading: 'Cargando pregunta...',
-        quizNext: 'Siguiente',
-        quizDone: 'Listo',
-        aiGreeting: '¡Hola! Soy NOIRÉ AI. Elige un idioma arriba o activa Auto-Translate.'
+        dir: 'ltr', loginDesc: 'Chat privado y anónimo sin número.', loginPlaceholder: 'Tu usuario...',
+        loginBtn: 'Entrar y crear ID', copyId: 'Copiar', copied: '¡Copiado!', storyTitle: 'HISTORIAS', addStory: '+ Historia',
+        notesTitle: 'NOTAS', addNote: '+ Nota', spotifyPlaceholder: 'Enlace Spotify...', playBtn: 'Reproducir',
+        themeLabel: 'Tema', online: '● En línea', anonName: 'Chat Anónimo', anonHint: 'Pulsa Buscar pareja.',
+        findPartner: '🔍 Buscar pareja', stopAnon: 'Finalizar', anonConnected: 'Compañero anónimo conectado.',
+        anonEnded: 'Sesión anónima finalizada.', autoTranslate: '🌐 Traducción auto', stickerTitle: 'Stickers',
+        makeSticker: '+ Crear', msgPlaceholder: 'Escribe un mensaje...', sendBtn: 'Enviar', addFriendTitle: 'Añadir amigo',
+        addBtn: 'Añadir', createGroupTitle: 'Crear grupo', groupPlaceholder: 'Nombre del grupo...', createBtn: 'Crear',
+        storyModalTitle: 'Crear historia', captionPlaceholder: 'Descripción...', uploadBtn: 'Subir',
+        noteModalTitle: 'Actualizar nota', notePlaceholder: 'Nota corta...', saveBtn: 'Guardar',
+        stickerMakerTitle: 'Crear sticker', stickerPlaceholder: 'Texto...', saveSendBtn: 'Guardar y enviar',
+        quizTitle: 'Trivia 🧠', quizScore: 'Puntos', quizAll: 'Mixto', quizNational: '🇮🇩 Nacional',
+        quizIntl: '🌍 Internacional', quizNext: 'Siguiente', quizDone: 'Listo',
+        settingsTitle: 'Ajustes', tabProfile: 'Perfil', tabLang: 'Idioma', closeBtn: 'Cerrar',
+        connecting: 'Conectando...', endCall: 'Colgar', noFriends: 'Sin amigos aún',
+        aiGreeting: '¡Hola! Soy NOIRÉ AI. Menús, trivia y respuestas cambian contigo.',
+        aiReply: (q) => `NOIRÉ AI (ES): Dijiste "${q}". ¡Listo para ayudar!`
       },
       fr: {
-        dir: 'ltr',
-        loginDesc: 'Chat privé et anonyme sans numéro. Stories, notes, groupes, quiz, musique et IA.',
-        loginPlaceholder: 'Nom d’utilisateur...',
-        loginBtn: 'Entrer et créer un ID',
-        copyId: 'Copier ID',
-        storyTitle: 'STORIES',
-        notesTitle: 'NOTES',
-        themeLabel: 'Thème',
-        msgPlaceholder: 'Écrire un message...',
-        sendBtn: 'Envoyer',
-        anonHint: 'Cliquez sur "Chercher" pour un chat aléatoire.',
-        findPartner: '🔍 Chercher',
-        stopAnon: 'Terminer',
-        quizTitle: 'Quiz 🧠',
-        quizScore: 'Score',
-        quizAll: 'Mixte',
-        quizNational: '🇮🇩 National',
-        quizIntl: '🌍 International',
-        quizLoading: 'Chargement...',
-        quizNext: 'Suivant',
-        quizDone: 'Terminer',
-        aiGreeting: 'Salut ! Je suis NOIRÉ AI. Choisissez une langue ou activez Auto-Translate.'
+        dir: 'ltr', loginDesc: 'Chat privé et anonyme sans numéro.', loginPlaceholder: 'Pseudo...',
+        loginBtn: 'Entrer', copyId: 'Copier', copied: 'Copié !', storyTitle: 'STORIES', addStory: '+ Story',
+        notesTitle: 'NOTES', addNote: '+ Note', spotifyPlaceholder: 'Lien Spotify...', playBtn: 'Lire',
+        themeLabel: 'Thème', online: '● En ligne', anonName: 'Chat Anonyme', anonHint: 'Cliquez sur Chercher.',
+        findPartner: '🔍 Chercher', stopAnon: 'Terminer', anonConnected: 'Partenaire anonyme connecté.',
+        anonEnded: 'Session anonyme terminée.', autoTranslate: '🌐 Traduction auto', stickerTitle: 'Stickers',
+        makeSticker: '+ Créer', msgPlaceholder: 'Écrire un message...', sendBtn: 'Envoyer', addFriendTitle: 'Ajouter ami',
+        addBtn: 'Ajouter', createGroupTitle: 'Créer groupe', groupPlaceholder: 'Nom du groupe...', createBtn: 'Créer',
+        storyModalTitle: 'Créer story', captionPlaceholder: 'Légende...', uploadBtn: 'Publier',
+        noteModalTitle: 'Maj note', notePlaceholder: 'Note courte...', saveBtn: 'Enregistrer',
+        stickerMakerTitle: 'Créer sticker', stickerPlaceholder: 'Texte...', saveSendBtn: 'Enregistrer & envoyer',
+        quizTitle: 'Quiz 🧠', quizScore: 'Score', quizAll: 'Mixte', quizNational: '🇮🇩 National',
+        quizIntl: '🌍 International', quizNext: 'Suivant', quizDone: 'Terminer',
+        settingsTitle: 'Paramètres', tabProfile: 'Profil', tabLang: 'Langue', closeBtn: 'Fermer',
+        connecting: 'Connexion...', endCall: 'Raccrocher', noFriends: 'Aucun ami',
+        aiGreeting: 'Salut ! Je suis NOIRÉ AI. Menus, quiz et réponses suivent votre langue.',
+        aiReply: (q) => `NOIRÉ AI (FR) : Vous avez dit « ${q} ». Je vous aide !`
       },
       de: {
-        dir: 'ltr',
-        loginDesc: 'Privater & anonymer Chat ohne Nummer. Stories, Notizen, Gruppen, Quiz, Musik & KI.',
-        loginPlaceholder: 'Benutzername eingeben...',
-        loginBtn: 'Starten & ID erstellen',
-        copyId: 'ID kopieren',
-        storyTitle: 'STORIES',
-        notesTitle: 'NOTIZEN',
-        themeLabel: 'Design',
-        msgPlaceholder: 'Nachricht schreiben...',
-        sendBtn: 'Senden',
-        anonHint: 'Klicke auf "Partner suchen" für einen Zufallschat.',
-        findPartner: '🔍 Partner suchen',
-        stopAnon: 'Beenden',
-        quizTitle: 'Quiz 🧠',
-        quizScore: 'Punkte',
-        quizAll: 'Gemischt',
-        quizNational: '🇮🇩 National',
-        quizIntl: '🌍 International',
-        quizLoading: 'Frage wird geladen...',
-        quizNext: 'Nächste Frage',
-        quizDone: 'Fertig',
-        aiGreeting: 'Hallo! Ich bin NOIRÉ AI. Wähle oben eine Sprache oder aktiviere Auto-Translate.'
+        dir: 'ltr', loginDesc: 'Privater & anonymer Chat ohne Nummer.', loginPlaceholder: 'Benutzername...',
+        loginBtn: 'Starten', copyId: 'Kopieren', copied: 'Kopiert!', storyTitle: 'STORIES', addStory: '+ Story',
+        notesTitle: 'NOTIZEN', addNote: '+ Notiz', spotifyPlaceholder: 'Spotify-Link...', playBtn: 'Abspielen',
+        themeLabel: 'Design', online: '● Online', anonName: 'Anonymer Chat', anonHint: 'Klicke auf Partner suchen.',
+        findPartner: '🔍 Partner suchen', stopAnon: 'Beenden', anonConnected: 'Anonymer Partner verbunden.',
+        anonEnded: 'Anonyme Sitzung beendet.', autoTranslate: '🌐 Auto-Übersetzung', stickerTitle: 'Sticker',
+        makeSticker: '+ Erstellen', msgPlaceholder: 'Nachricht schreiben...', sendBtn: 'Senden', addFriendTitle: 'Freund hinzufügen',
+        addBtn: 'Hinzufügen', createGroupTitle: 'Gruppe erstellen', groupPlaceholder: 'Gruppenname...', createBtn: 'Erstellen',
+        storyModalTitle: 'Story erstellen', captionPlaceholder: 'Bildunterschrift...', uploadBtn: 'Hochladen',
+        noteModalTitle: 'Notiz aktualisieren', notePlaceholder: 'Kurze Notiz...', saveBtn: 'Speichern',
+        stickerMakerTitle: 'Sticker erstellen', stickerPlaceholder: 'Text...', saveSendBtn: 'Speichern & Senden',
+        quizTitle: 'Quiz 🧠', quizScore: 'Punkte', quizAll: 'Gemischt', quizNational: '🇮🇩 National',
+        quizIntl: '🌍 International', quizNext: 'Nächste Frage', quizDone: 'Fertig',
+        settingsTitle: 'Einstellungen', tabProfile: 'Profil', tabLang: 'Sprache', closeBtn: 'Schließen',
+        connecting: 'Verbinde...', endCall: 'Auflegen', noFriends: 'Noch keine Freunde',
+        aiGreeting: 'Hallo! Ich bin NOIRÉ AI. Menüs, Quiz und Antworten wechseln mit.',
+        aiReply: (q) => `NOIRÉ AI (DE): Du sagtest „${q}“. Wie kann ich helfen?`
       }
     };
 
-    const QUIZ_BANK = [
-      { cat: 'nasional', q: 'Ibu kota Nusantara berada di pulau mana?', opts: ['Kalimantan', 'Sulawesi', 'Sumatra', 'Jawa'], ans: 0 },
-      { cat: 'nasional', q: 'Lagu kebangsaan Indonesia diciptakan oleh siapa?', opts: ['Ismail Marzuki', 'W.R. Supratman', 'Ibu Sud', 'Kusbini'], ans: 1 },
-      { cat: 'internasional', q: 'Planet terdekat dengan Matahari adalah?', opts: ['Venus', 'Mars', 'Merkurius', 'Saturnus'], ans: 2 },
-      { cat: 'internasional', q: 'Bahasa resmi di Brasil adalah?', opts: ['Spanyol', 'Portugis', 'Prancis', 'Italia'], ans: 1 }
-    ];
-
-    let state = JSON.parse(localStorage.getItem('noire_state_v2') || 'null') || {
-      lang: 'id',
-      autoTranslate: false,
-      theme: '',
-      me: null,
-      friends: [],
-      groups: [],
-      stories: [],
-      notes: [],
-      stickers: [
-        'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect rx="24" width="120" height="120" fill="%23e5b869"/><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" font-size="28" font-weight="900" fill="%23111">GAS!</text></svg>',
-        'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect rx="24" width="120" height="120" fill="%23ff2e63"/><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" font-size="26" font-weight="900" fill="%23fff">LOL</text></svg>'
+    const QUIZ_BANK = {
+      id: [
+        { cat: 'nasional', q: 'Ibu kota Nusantara berada di pulau mana?', opts: ['Kalimantan', 'Sulawesi', 'Sumatra', 'Jawa'], ans: 0 },
+        { cat: 'internasional', q: 'Planet terdekat dengan Matahari adalah?', opts: ['Venus', 'Mars', 'Merkurius', 'Saturnus'], ans: 2 }
       ],
-      chats: {
-        [AI_ID]: [{ sender: AI_ID, name: 'NOIRÉ AI', text: I18N.id.aiGreeting, time: nowTime(), type: 'text' }]
-      }
+      en: [
+        { cat: 'nasional', q: 'Where is Nusantara located?', opts: ['Borneo', 'Sulawesi', 'Sumatra', 'Java'], ans: 0 },
+        { cat: 'internasional', q: 'Which planet is closest to the Sun?', opts: ['Venus', 'Mars', 'Mercury', 'Saturn'], ans: 2 }
+      ],
+      ja: [
+        { cat: 'nasional', q: 'ヌサンタラがある島はどこですか？', opts: ['カリマンタン島', 'スラウェシ島', 'スマトラ島', 'ジャワ島'], ans: 0 },
+        { cat: 'internasional', q: '太陽に最も近い惑星はどれですか？', opts: ['金星', '火星', '水星', '土星'], ans: 2 }
+      ],
+      ko: [
+        { cat: 'nasional', q: '누산타라가 위치한 섬은 어디인가요?', opts: ['칼리만탄', '술라웨시', '수마트라', '자바'], ans: 0 },
+        { cat: 'internasional', q: '태양에서 가장 가까운 행성은 무엇인가요?', opts: ['금성', '화성', '수성', '토성'], ans: 2 }
+      ],
+      ar: [
+        { cat: 'nasional', q: 'في أي جزيرة تقع نوسانتارا؟', opts: ['كاليمانتان', 'سولاويزي', 'سومطرة', 'جاوة'], ans: 0 },
+        { cat: 'internasional', q: 'ما أقرب كوكب إلى الشمس؟', opts: ['الزهرة', 'المريخ', 'عطارد', 'زحل'], ans: 2 }
+      ],
+      es: [
+        { cat: 'nasional', q: '¿En qué isla está Nusantara?', opts: ['Borneo', 'Célebes', 'Sumatra', 'Java'], ans: 0 },
+        { cat: 'internasional', q: '¿Qué planeta está más cerca del Sol?', opts: ['Venus', 'Marte', 'Mercurio', 'Saturno'], ans: 2 }
+      ],
+      fr: [
+        { cat: 'nasional', q: 'Sur quelle île se situe Nusantara ?', opts: ['Bornéo', 'Sulawesi', 'Sumatra', 'Java'], ans: 0 },
+        { cat: 'internasional', q: 'Quelle planète est la plus proche du Soleil ?', opts: ['Vénus', 'Mars', 'Mercure', 'Saturne'], ans: 2 }
+      ],
+      de: [
+        { cat: 'nasional', q: 'Auf welcher Insel liegt Nusantara?', opts: ['Borneo', 'Sulawesi', 'Sumatra', 'Java'], ans: 0 },
+        { cat: 'internasional', q: 'Welcher Planet ist der Sonne am nächsten?', opts: ['Venus', 'Mars', 'Merkur', 'Saturn'], ans: 2 }
+      ]
     };
 
-    let activeChatId = AI_ID;
-    let pendingStoryMedia = null;
-    let quizCat = 'all';
-    let quizScore = 0;
-    let currentQuiz = null;
-    let peer = null;
-    let activeCall = null;
-    let mediaRecorder = null;
-    let audioChunks = [];
+    let state = JSON.parse(localStorage.getItem('noire_state_v3') || 'null') || {
+      lang: 'id', autoTranslate: false, theme: '', me: null, friends: [], groups: [], stories: [], notes: [],
+      stickers: [
+        'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect rx="24" width="120" height="120" fill="%23e5b869"/><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" font-size="28" font-weight="900" fill="%23111">GAS!</text></svg>'
+      ],
+      chats: { [AI_ID]: [{ sender: AI_ID, name: 'NOIRÉ AI', i18nKey: 'aiGreeting', time: nowTime(), type: 'text' }] }
+    };
 
-    function saveState() {
-      localStorage.setItem('noire_state_v2', JSON.stringify(state));
-    }
+    let activeChatId = AI_ID, pendingStoryMedia = null, quizCat = 'all', quizScore = 0, currentQuizIdx = 0;
+    let peer = null, activeCall = null, mediaRecorder = null, audioChunks = [];
 
-    function nowTime() {
-      return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-    }
+    const t = () => I18N[state.lang] || I18N.id;
+    const saveState = () => localStorage.setItem('noire_state_v3', JSON.stringify(state));
+    const nowTime = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const escapeHtml = (s = '') => s.replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 
     function setLanguage(lang) {
       state.lang = I18N[lang] ? lang : 'id';
-      const d = I18N[state.lang];
+      const d = t();
       document.documentElement.lang = state.lang;
       document.documentElement.dir = d.dir;
-
       document.querySelectorAll('.lang-select').forEach(el => el.value = state.lang);
-      const map = {
-        loginDesc: d.loginDesc,
-        loginBtn: d.loginBtn,
-        copyIdBtn: d.copyId,
-        storyTitle: d.storyTitle,
-        notesTitle: d.notesTitle,
-        themeLabel: d.themeLabel,
-        sendBtn: d.sendBtn,
-        anonStatusLabel: d.anonHint,
-        btnAnonFind: d.findPartner,
-        btnAnonStop: d.stopAnon,
-        quizTitle: d.quizTitle,
-        quizScoreLabel: d.quizScore,
-        'qTab-all': d.quizAll,
-        'qTab-nasional': d.quizNational,
-        'qTab-internasional': d.quizIntl,
-        btnQuizNext: d.quizNext,
-        btnQuizClose: d.quizDone
-      };
-      Object.entries(map).forEach(([id, text]) => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = text;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (d[key]) el.textContent = d[key];
       });
-      const loginInput = document.getElementById('loginUsername');
-      const msgInput = document.getElementById('messageInput');
-      if (loginInput) loginInput.placeholder = d.loginPlaceholder;
-      if (msgInput) msgInput.placeholder = d.msgPlaceholder;
+
+      document.getElementById('loginUsername').placeholder = d.loginPlaceholder;
+      document.getElementById('spotifyUrlInput').placeholder = d.spotifyPlaceholder;
+      document.getElementById('messageInput').placeholder = d.msgPlaceholder;
+      document.getElementById('groupNameInput').placeholder = d.groupPlaceholder;
+      document.getElementById('storyCaptionInput').placeholder = d.captionPlaceholder;
+      document.getElementById('myNoteInput').placeholder = d.notePlaceholder;
+      document.getElementById('stickerTextInput').placeholder = d.stickerPlaceholder;
+      document.getElementById('callStatusText').textContent = d.connecting;
+      document.getElementById('btnAutoTranslate').textContent = `${d.autoTranslate}: ${state.autoTranslate ? 'ON' : 'OFF'}`;
 
       saveState();
+      renderHeader();
+      renderChatList();
       renderMessages();
+      if (document.getElementById('quizModal').classList.contains('open')) renderQuiz();
     }
 
     function toggleAutoTranslate() {
       state.autoTranslate = !state.autoTranslate;
-      document.getElementById('btnAutoTranslate').textContent =
-        `🌐 Auto-Translate: ${state.autoTranslate ? 'ON' : 'OFF'}`;
-      saveState();
-      renderMessages();
+      setLanguage(state.lang);
     }
 
     async function translateText(text, targetLang) {
       if (!text || !state.autoTranslate || activeChatId === AI_ID) return null;
       try {
         const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=autodetect|${encodeURIComponent(targetLang)}`;
-        const res = await fetch(url);
-        const data = await res.json();
-        const translated = data?.responseData?.translatedText;
-        if (translated && translated.toLowerCase() !== text.toLowerCase()) return translated;
+        const data = await (await fetch(url)).json();
+        const tr = data?.responseData?.translatedText;
+        if (tr && tr.toLowerCase() !== text.toLowerCase()) return tr;
       } catch (_) {}
       return null;
     }
 
-    function setTheme(themeClass) {
-      document.body.className = themeClass;
-      state.theme = themeClass;
-      saveState();
-    }
+    function setTheme(themeClass) { document.body.className = themeClass; state.theme = themeClass; saveState(); }
 
     function initAccount() {
       const name = document.getElementById('loginUsername').value.trim();
       if (!name) return;
-      const id = 'NOIRE-' + Math.floor(1000 + Math.random() * 9000);
-      state.me = { id, name, avatar: '🦊' };
+      state.me = { id: 'NOIRE-' + Math.floor(1000 + Math.random() * 9000), name, avatar: '🦊' };
       saveState();
       document.getElementById('loginOverlay').style.display = 'none';
       initPeer();
@@ -941,9 +767,7 @@
           document.getElementById('localVideo').srcObject = stream;
           document.getElementById('callOverlay').classList.add('open');
           call.answer(stream);
-          call.on('stream', remote => {
-            document.getElementById('remoteVideo').srcObject = remote;
-          });
+          call.on('stream', remote => document.getElementById('remoteVideo').srcObject = remote);
         });
       });
     }
@@ -951,46 +775,31 @@
     function copyMyId() {
       if (!state.me) return;
       navigator.clipboard?.writeText(state.me.id);
+      const btn = document.querySelector('[data-i18n="copyId"]');
+      btn.textContent = t().copied;
+      setTimeout(() => btn.textContent = t().copyId, 1200);
     }
 
-    function toggleSidebarMobile() {
-      document.getElementById('sidebar').classList.toggle('hidden-mobile');
-    }
-
+    function toggleSidebarMobile() { document.getElementById('sidebar').classList.toggle('hidden-mobile'); }
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-
-    function toggleSpotify() {
-      document.getElementById('spotifyBox').classList.toggle('open');
-    }
+    function toggleSpotify() { document.getElementById('spotifyBox').classList.toggle('open'); }
 
     function loadSpotify() {
-      const raw = document.getElementById('spotifyUrlInput').value.trim();
-      const match = raw.match(/open\.spotify\.com\/(track|playlist|album)\/([a-zA-Z0-9]+)/);
-      if (match) {
-        document.getElementById('spotifyFrame').src =
-          `https://open.spotify.com/embed/${match[1]}/${match[2]}?utm_source=generator&theme=0`;
-      }
+      const m = document.getElementById('spotifyUrlInput').value.trim().match(/open\.spotify\.com\/(track|playlist|album)\/([a-zA-Z0-9]+)/);
+      if (m) document.getElementById('spotifyFrame').src = `https://open.spotify.com/embed/${m[1]}/${m[2]}?utm_source=generator&theme=0`;
     }
 
     function toggleStickerDrawer() {
       document.getElementById('stickerDrawer').classList.toggle('open');
-      renderStickers();
+      document.getElementById('stickerGrid').innerHTML = state.stickers.map(src =>
+        `<img src="${src}" class="sticker-thumb" onclick="sendSticker('${src.replace(/'/g, '%27')}')" />`
+      ).join('');
     }
 
-    function renderStickers() {
-      const grid = document.getElementById('stickerGrid');
-      grid.innerHTML = '';
-      state.stickers.forEach(src => {
-        const img = document.createElement('img');
-        img.src = src;
-        img.className = 'sticker-thumb';
-        img.onclick = () => {
-          pushMessage({ sender: state.me.id, name: state.me.name, type: 'sticker', src, time: nowTime() });
-          document.getElementById('stickerDrawer').classList.remove('open');
-        };
-        grid.appendChild(img);
-      });
+    function sendSticker(src) {
+      pushMessage({ sender: state.me.id, name: state.me.name, type: 'sticker', src, time: nowTime() });
+      document.getElementById('stickerDrawer').classList.remove('open');
     }
 
     function createCustomSticker() {
@@ -1000,91 +809,86 @@
       state.stickers.unshift(svg);
       saveState();
       closeModal('stickerMakerModal');
-      pushMessage({ sender: state.me.id, name: state.me.name, type: 'sticker', src: svg, time: nowTime() });
+      sendSticker(svg);
     }
 
     function openChat(id) {
       activeChatId = id;
-      const isDirectFriend = state.friends.some(f => f.id === id);
-      document.getElementById('btnVoiceCall').style.display = isDirectFriend ? 'flex' : 'none';
-      document.getElementById('btnVideoCall').style.display = isDirectFriend ? 'flex' : 'none';
+      const isFriend = state.friends.some(f => f.id === id);
+      document.getElementById('btnVoiceCall').style.display = isFriend ? 'flex' : 'none';
+      document.getElementById('btnVideoCall').style.display = isFriend ? 'flex' : 'none';
       document.getElementById('anonBanner').classList.toggle('open', id === ANON_ID);
       if (window.innerWidth <= 768) document.getElementById('sidebar').classList.add('hidden-mobile');
+      renderHeader();
       renderChatList();
       renderMessages();
     }
 
+    function renderHeader() {
+      const d = t();
+      const nameEl = document.getElementById('activeName');
+      const statusEl = document.getElementById('activeStatus');
+      const avatarEl = document.getElementById('activeAvatar');
+      if (activeChatId === AI_ID) { nameEl.textContent = 'NOIRÉ AI'; avatarEl.textContent = '✦'; }
+      else if (activeChatId === ANON_ID) { nameEl.textContent = d.anonName; avatarEl.textContent = '🎭'; }
+      else {
+        const target = state.friends.find(f => f.id === activeChatId) || state.groups.find(g => g.id === activeChatId);
+        nameEl.textContent = target ? target.name : activeChatId;
+        avatarEl.textContent = (nameEl.textContent || 'N')[0];
+      }
+      statusEl.textContent = d.online;
+    }
+
     function renderChatList() {
-      const list = document.getElementById('chatList');
-      list.innerHTML = '';
+      const d = t();
       const entries = [
         { id: AI_ID, name: 'NOIRÉ AI', badge: 'AI', cls: 'badge-ai' },
-        { id: ANON_ID, name: 'Anonymous Chat', badge: 'ANON', cls: 'badge-anon' },
+        { id: ANON_ID, name: d.anonName, badge: 'ANON', cls: 'badge-anon' },
         ...state.friends.map(f => ({ id: f.id, name: f.name, badge: 'ID', cls: 'badge-grp' })),
         ...state.groups.map(g => ({ id: g.id, name: g.name, badge: 'GROUP', cls: 'badge-grp' }))
       ];
-      entries.forEach(item => {
-        const msgs = state.chats[item.id] || [];
-        const last = msgs[msgs.length - 1];
-        const div = document.createElement('div');
-        div.className = 'chat-item' + (item.id === activeChatId ? ' active' : '');
-        div.onclick = () => openChat(item.id);
-        div.innerHTML = `
+      document.getElementById('chatList').innerHTML = entries.map(item => {
+        const last = (state.chats[item.id] || []).slice(-1)[0];
+        const preview = last ? (last.i18nKey ? d[last.i18nKey] : (last.text || `[${last.type}]`)) : '';
+        return `<div class="chat-item ${item.id === activeChatId ? 'active' : ''}" onclick="openChat('${item.id}')">
           <div class="avatar">${item.name[0]}</div>
           <div class="chat-meta">
-            <div class="chat-name-row">
-              <span class="chat-name">${item.name}</span>
-              <span class="${item.cls}">${item.badge}</span>
-            </div>
-            <div class="chat-preview">${last ? (last.text || `[${last.type}]`) : ''}</div>
-          </div>`;
-        list.appendChild(div);
-      });
+            <div class="chat-name-row"><span class="chat-name">${escapeHtml(item.name)}</span><span class="${item.cls}">${item.badge}</span></div>
+            <div class="chat-preview">${escapeHtml(preview)}</div>
+          </div></div>`;
+      }).join('');
     }
 
     async function renderMessages() {
+      const d = t();
       const container = document.getElementById('messagesContainer');
       container.innerHTML = '';
-      const msgs = state.chats[activeChatId] || [];
-
-      for (const m of msgs) {
+      for (const m of (state.chats[activeChatId] || [])) {
         const isMe = m.sender === state.me?.id;
         const div = document.createElement('div');
         div.className = 'msg ' + (m.type === 'system' ? 'system-msg' : (isMe ? 'me' : 'them')) + (m.type === 'sticker' ? ' sticker-msg' : '');
+        const text = m.i18nKey ? d[m.i18nKey] : (m.text || '');
 
-        if (m.type === 'sticker') {
-          div.innerHTML = `<img src="${m.src}" alt="sticker" /><div class="msg-time">${m.time}</div>`;
-        } else if (m.type === 'photo') {
-          div.innerHTML = `<img class="chat-photo" src="${m.src}" /><div class="msg-time">${m.time}</div>`;
-        } else if (m.type === 'audio') {
-          div.innerHTML = `<audio class="chat-audio" controls src="${m.src}"></audio><div class="msg-time">${m.time}</div>`;
-        } else {
-          let translatedHtml = '';
-          if (!isMe && m.text && state.autoTranslate && activeChatId !== AI_ID) {
-            const tr = await translateText(m.text, state.lang);
-            if (tr) translatedHtml = `<div class="msg-translated">${tr}</div>`;
+        if (m.type === 'sticker') div.innerHTML = `<img src="${m.src}" /><div class="msg-time">${m.time}</div>`;
+        else if (m.type === 'photo') div.innerHTML = `<img class="chat-photo" src="${m.src}" /><div class="msg-time">${m.time}</div>`;
+        else if (m.type === 'audio') div.innerHTML = `<audio class="chat-audio" controls src="${m.src}"></audio><div class="msg-time">${m.time}</div>`;
+        else {
+          let trHtml = '';
+          if (!isMe && text && state.autoTranslate && activeChatId !== AI_ID && !m.i18nKey) {
+            const tr = await translateText(text, state.lang);
+            if (tr) trHtml = `<div class="msg-translated">${escapeHtml(tr)}</div>`;
           }
-          div.innerHTML = `
-            ${!isMe && m.name ? `<div class="msg-sender-name">${m.name}</div>` : ''}
-            <div>${escapeHtml(m.text || '')}</div>
-            ${translatedHtml}
-            <div class="msg-time">${m.time}</div>`;
+          div.innerHTML = `${!isMe && m.name ? `<div class="msg-sender-name">${escapeHtml(m.name)}</div>` : ''}<div>${escapeHtml(text)}</div>${trHtml}<div class="msg-time">${m.time}</div>`;
         }
         container.appendChild(div);
       }
       container.scrollTop = container.scrollHeight;
     }
 
-    function escapeHtml(s) {
-      return s.replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
-    }
-
     function pushMessage(msg) {
       if (!state.chats[activeChatId]) state.chats[activeChatId] = [];
       state.chats[activeChatId].push(msg);
-      saveState();
-      renderMessages();
-      renderChatList();
+      saveState(); renderMessages(); renderChatList();
     }
 
     function sendMessage() {
@@ -1095,251 +899,159 @@
       pushMessage({ sender: state.me.id, name: state.me.name, text, time: nowTime(), type: 'text' });
 
       if (activeChatId === AI_ID) {
-        const langName = { id:'Indonesia', en:'English', ja:'Japanese', ko:'Korean', ar:'Arabic', es:'Spanish', fr:'French', de:'German' }[state.lang] || 'Indonesia';
         setTimeout(() => {
-          pushMessage({
-            sender: AI_ID,
-            name: 'NOIRÉ AI',
-            text: `[${langName}] "${text}" — siap dibantu. Fitur multi-bahasa aktif.`,
-            time: nowTime(),
-            type: 'text'
-          });
-        }, 350);
+          pushMessage({ sender: AI_ID, name: 'NOIRÉ AI', text: t().aiReply(text), time: nowTime(), type: 'text' });
+        }, 300);
       }
     }
 
     function handleChatFile(e) {
       const file = e.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const type = file.type.startsWith('image/') ? 'photo' : 'text';
-        pushMessage({
-          sender: state.me.id,
-          name: state.me.name,
-          type,
-          src: type === 'photo' ? reader.result : undefined,
-          text: type === 'text' ? `File: ${file.name}` : '',
-          time: nowTime()
-        });
-      };
-      reader.readAsDataURL(file);
+      const r = new FileReader();
+      r.onload = () => pushMessage({
+        sender: state.me.id, name: state.me.name,
+        type: file.type.startsWith('image/') ? 'photo' : 'text',
+        src: file.type.startsWith('image/') ? r.result : undefined,
+        text: file.type.startsWith('image/') ? '' : `File: ${file.name}`, time: nowTime()
+      });
+      r.readAsDataURL(file);
     }
 
     async function toggleChatVoiceRecord() {
       const btn = document.getElementById('btnChatVoice');
       if (!mediaRecorder || mediaRecorder.state === 'inactive') {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        audioChunks = [];
-        mediaRecorder = new MediaRecorder(stream);
+        audioChunks = []; mediaRecorder = new MediaRecorder(stream);
         mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
         mediaRecorder.onstop = () => {
-          const blob = new Blob(audioChunks, { type: 'audio/webm' });
-          const reader = new FileReader();
-          reader.onload = () => pushMessage({ sender: state.me.id, name: state.me.name, type: 'audio', src: reader.result, time: nowTime() });
-          reader.readAsDataURL(blob);
-          stream.getTracks().forEach(t => t.stop());
+          const r = new FileReader();
+          r.onload = () => pushMessage({ sender: state.me.id, name: state.me.name, type: 'audio', src: r.result, time: nowTime() });
+          r.readAsDataURL(new Blob(audioChunks, { type: 'audio/webm' }));
+          stream.getTracks().forEach(tr => tr.stop());
         };
-        mediaRecorder.start();
-        btn.classList.add('recording');
-      } else {
-        mediaRecorder.stop();
-        btn.classList.remove('recording');
-      }
+        mediaRecorder.start(); btn.classList.add('recording');
+      } else { mediaRecorder.stop(); btn.classList.remove('recording'); }
     }
 
     function addFriend() {
       const id = document.getElementById('friendIdInput').value.trim().toUpperCase();
       if (!id || id === state.me.id) return;
       if (!state.friends.some(f => f.id === id)) state.friends.push({ id, name: id });
-      saveState();
-      closeModal('addFriendModal');
-      openChat(id);
+      saveState(); closeModal('addFriendModal'); openChat(id);
     }
 
     function openCreateGroupModal() {
-      const box = document.getElementById('groupMembersList');
-      box.innerHTML = state.friends.map(f =>
-        `<label class="check-row"><span>${f.name}</span><input type="checkbox" value="${f.id}" class="grp-chk" /></label>`
-      ).join('') || '<div class="check-row">Belum ada teman</div>';
+      document.getElementById('groupMembersList').innerHTML = state.friends.map(f =>
+        `<label class="check-row"><span>${escapeHtml(f.name)}</span><input type="checkbox" value="${f.id}" class="grp-chk" /></label>`
+      ).join('') || `<div class="check-row">${t().noFriends}</div>`;
       openModal('createGroupModal');
     }
 
     function createGroup() {
       const name = document.getElementById('groupNameInput').value.trim();
       if (!name) return;
-      const members = [...document.querySelectorAll('.grp-chk:checked')].map(c => c.value);
       const id = 'GRP-' + Math.floor(1000 + Math.random() * 9000);
-      state.groups.push({ id, name, members });
-      saveState();
-      closeModal('createGroupModal');
-      openChat(id);
+      state.groups.push({ id, name, members: [...document.querySelectorAll('.grp-chk:checked')].map(c => c.value) });
+      saveState(); closeModal('createGroupModal'); openChat(id);
     }
 
-    function handleStoryFile(e) {
-      const f = e.target.files[0];
-      if (!f) return;
-      const r = new FileReader();
-      r.onload = () => pendingStoryMedia = r.result;
-      r.readAsDataURL(f);
-    }
-
+    function handleStoryFile(e) { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => pendingStoryMedia = r.result; r.readAsDataURL(f); }
     function saveMyStory() {
-      const caption = document.getElementById('storyCaptionInput').value.trim();
-      state.stories.unshift({ user: state.me.name, src: pendingStoryMedia, caption });
-      pendingStoryMedia = null;
-      saveState();
-      closeModal('storyUploadModal');
-      renderStories();
+      state.stories.unshift({ user: state.me.name, src: pendingStoryMedia, caption: document.getElementById('storyCaptionInput').value.trim() });
+      pendingStoryMedia = null; saveState(); closeModal('storyUploadModal'); renderStories();
     }
-
     function renderStories() {
-      const el = document.getElementById('storiesList');
-      el.innerHTML = state.stories.map(s => `
-        <div class="note-item" onclick="alert('${escapeHtml(s.caption || s.user)}')">
-          <div class="avatar story-ring">${s.src ? `<img src="${s.src}"/>` : s.user[0]}</div>
-          <div class="note-name">${s.user}</div>
-        </div>`).join('');
+      document.getElementById('storiesList').innerHTML = state.stories.map(s =>
+        `<div class="note-item" onclick="alert('${escapeHtml(s.caption || s.user)}')"><div class="avatar story-ring">${s.src ? `<img src="${s.src}"/>` : s.user[0]}</div><div class="note-name">${escapeHtml(s.user)}</div></div>`
+      ).join('');
     }
-
     function saveMyNote() {
       const text = document.getElementById('myNoteInput').value.trim();
       if (!text) return;
-      state.notes.unshift({ user: state.me.name, text });
-      saveState();
-      closeModal('noteModal');
-      renderNotes();
+      state.notes.unshift({ user: state.me.name, text }); saveState(); closeModal('noteModal'); renderNotes();
     }
-
     function renderNotes() {
-      const el = document.getElementById('notesList');
-      el.innerHTML = state.notes.map(n => `
-        <div class="note-item">
-          <div class="note-bubble">${escapeHtml(n.text)}</div>
-          <div class="note-name">${n.user}</div>
-        </div>`).join('');
+      document.getElementById('notesList').innerHTML = state.notes.map(n =>
+        `<div class="note-item"><div class="note-bubble">${escapeHtml(n.text)}</div><div class="note-name">${escapeHtml(n.user)}</div></div>`
+      ).join('');
     }
 
-    function openQuizModal() {
-      openModal('quizModal');
-      nextQuizQuestion();
-    }
-
+    function openQuizModal() { openModal('quizModal'); nextQuizQuestion(); }
     function setQuizCategory(cat) {
       quizCat = cat;
-      ['all', 'nasional', 'internasional'].forEach(c => {
-        document.getElementById('qTab-' + c).classList.toggle('active', c === cat);
-      });
+      ['all', 'nasional', 'internasional'].forEach(c => document.getElementById('qTab-' + c).classList.toggle('active', c === cat));
       nextQuizQuestion();
     }
-
     function nextQuizQuestion() {
-      const pool = quizCat === 'all' ? QUIZ_BANK : QUIZ_BANK.filter(q => q.cat === quizCat);
-      currentQuiz = pool[Math.floor(Math.random() * pool.length)];
-      document.getElementById('quizCatLabel').textContent = currentQuiz.cat.toUpperCase();
+      const bank = QUIZ_BANK[state.lang] || QUIZ_BANK.id;
+      const pool = quizCat === 'all' ? bank : bank.filter(q => q.cat === quizCat);
+      const picked = pool[Math.floor(Math.random() * pool.length)];
+      currentQuizIdx = bank.indexOf(picked);
       document.getElementById('quizFeedback').textContent = '';
-      document.getElementById('quizQuestionText').textContent = currentQuiz.q;
-      const optBox = document.getElementById('quizOptions');
-      optBox.innerHTML = '';
-      currentQuiz.opts.forEach((opt, idx) => {
+      renderQuiz();
+    }
+    function renderQuiz() {
+      const bank = QUIZ_BANK[state.lang] || QUIZ_BANK.id;
+      const q = bank[currentQuizIdx] || bank[0];
+      document.getElementById('quizCatLabel').textContent = q.cat.toUpperCase();
+      document.getElementById('quizQuestionText').textContent = q.q;
+      const box = document.getElementById('quizOptions');
+      box.innerHTML = '';
+      q.opts.forEach((opt, idx) => {
         const btn = document.createElement('button');
-        btn.className = 'quiz-opt-btn';
-        btn.textContent = opt;
+        btn.className = 'quiz-opt-btn'; btn.textContent = opt;
         btn.onclick = () => {
-          if (idx === currentQuiz.ans) {
-            btn.classList.add('correct');
-            quizScore += 10;
-            document.getElementById('quizScoreDisplay').textContent = quizScore;
-            document.getElementById('quizFeedback').textContent = '+10';
-          } else {
-            btn.classList.add('wrong');
-          }
+          if (idx === q.ans) { btn.classList.add('correct'); quizScore += 10; document.getElementById('quizScoreDisplay').textContent = quizScore; document.getElementById('quizFeedback').textContent = '+10'; }
+          else btn.classList.add('wrong');
         };
-        optBox.appendChild(btn);
+        box.appendChild(btn);
       });
     }
 
     function startAnonMatch() {
       document.getElementById('btnAnonFind').style.display = 'none';
       document.getElementById('btnAnonStop').style.display = 'inline-block';
-      pushMessage({ sender: 'sys', type: 'system', text: 'Anonymous partner connected.', time: nowTime() });
+      pushMessage({ sender: 'sys', type: 'system', i18nKey: 'anonConnected', time: nowTime() });
     }
-
     function stopAnonChat() {
       document.getElementById('btnAnonFind').style.display = 'inline-block';
       document.getElementById('btnAnonStop').style.display = 'none';
-      pushMessage({ sender: 'sys', type: 'system', text: 'Anonymous session ended.', time: nowTime() });
+      pushMessage({ sender: 'sys', type: 'system', i18nKey: 'anonEnded', time: nowTime() });
     }
-
-    function clearCurrentChat() {
-      state.chats[activeChatId] = [];
-      saveState();
-      renderMessages();
-      renderChatList();
-    }
+    function clearCurrentChat() { state.chats[activeChatId] = []; saveState(); renderMessages(); renderChatList(); }
 
     function openSettings(tab = 'profil') {
-      switchSettingsTab(tab);
+      document.querySelectorAll('#settingsModal .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.querySelectorAll('#settingsModal .tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tab));
       if (state.me) document.getElementById('editUsernameInput').value = state.me.name;
       openModal('settingsModal');
     }
-
-    function switchSettingsTab(tab) {
-      document.querySelectorAll('#settingsModal .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-      document.querySelectorAll('#settingsModal .tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tab));
-    }
-
-    function setPresetAvatar(emoji) {
-      if (state.me) state.me.avatar = emoji;
-    }
-
+    function setPresetAvatar(emoji) { if (state.me) state.me.avatar = emoji; }
     function saveProfile() {
       const name = document.getElementById('editUsernameInput').value.trim();
       if (name && state.me) state.me.name = name;
-      saveState();
-      closeModal('settingsModal');
-      renderProfile();
+      saveState(); closeModal('settingsModal'); renderProfile();
     }
-
     async function startCall(video) {
       if (!peer) return;
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video });
       document.getElementById('localVideo').srcObject = stream;
       document.getElementById('callOverlay').classList.add('open');
       activeCall = peer.call(activeChatId, stream);
-      activeCall.on('stream', remote => {
-        document.getElementById('remoteVideo').srcObject = remote;
-      });
+      activeCall.on('stream', remote => document.getElementById('remoteVideo').srcObject = remote);
     }
-
-    function endCall() {
-      activeCall?.close();
-      document.getElementById('callOverlay').classList.remove('open');
-    }
-
+    function endCall() { activeCall?.close(); document.getElementById('callOverlay').classList.remove('open'); }
     function renderProfile() {
       if (!state.me) return;
       document.getElementById('myUsernameDisplay').textContent = state.me.name;
       document.getElementById('myIdDisplay').textContent = 'ID: ' + state.me.id;
       document.getElementById('myAvatarDisplay').textContent = state.me.avatar || state.me.name[0];
     }
-
     function renderAll() {
-      setTheme(state.theme || '');
-      document.getElementById('btnAutoTranslate').textContent =
-        `🌐 Auto-Translate: ${state.autoTranslate ? 'ON' : 'OFF'}`;
-      renderProfile();
-      renderStories();
-      renderNotes();
-      renderChatList();
-      renderMessages();
-      setLanguage(state.lang || 'id');
+      setTheme(state.theme || ''); renderProfile(); renderStories(); renderNotes(); setLanguage(state.lang || 'id');
     }
-
-    if (state.me) {
-      document.getElementById('loginOverlay').style.display = 'none';
-      initPeer();
-    }
+    if (state.me) { document.getElementById('loginOverlay').style.display = 'none'; initPeer(); }
     renderAll();
   </script>
 </body>
